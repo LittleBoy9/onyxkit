@@ -1,0 +1,20 @@
+/**
+ * veil-ui — OKLCH Color Space Overrides
+ * Optional theme layer using OKLCH for perceptually uniform colors.
+ * Import after variables.css to override accent and semantic tokens.
+ */
+
+@layer veil-theme {
+  :root {
+    --veil-accent: oklch(70% 0.1 60);
+    --veil-danger: oklch(65% 0.2 25);
+    --veil-success: oklch(70% 0.15 145);
+    --veil-warning: oklch(75% 0.12 85);
+    --veil-info: oklch(65% 0.1 250);
+    --veil-border-focus: oklch(70% 0.1 60 / 0.4);
+    --veil-ring: oklch(70% 0.1 60 / 0.2);
+    --veil-overlay: oklch(0% 0 0 / 0.6);
+    --veil-overlay-strong: oklch(0% 0 0 / 0.7);
+    --veil-overlay-heavy: oklch(0% 0 0 / 0.9);
+  }
+}

@@ -1,0 +1,72 @@
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from '../../utils/cn';
+
+export const stepperRootVariants = cva(
+  'flex',
+  {
+    variants: {
+      orientation: {
+        horizontal: 'flex-row items-start',
+        vertical: 'flex-col',
+      },
+    },
+    defaultVariants: {
+      orientation: 'horizontal',
+    },
+  }
+);
+
+export const stepperStepVariants = cva(
+  'relative flex',
+  {
+    variants: {
+      orientation: {
+        horizontal: 'flex-1 flex-col items-center gap-2',
+        vertical: 'flex-row items-start gap-4',
+      },
+    },
+    defaultVariants: {
+      orientation: 'horizontal',
+    },
+  }
+);
+
+export type StepperOrientation = VariantProps<typeof stepperRootVariants>['orientation'];
+
+export const stepperIndicatorVariants = cva(
+  'relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-medium transition-colors',
+  {
+    variants: {
+      status: {
+        completed: 'bg-veil-accent text-veil-accent-ink',
+        current: 'bg-veil-surface-elevated text-veil-accent border border-veil-accent/50',
+        pending: 'bg-veil-surface-elevated text-veil-text-muted border border-veil-border-strong',
+      },
+    },
+    defaultVariants: {
+      status: 'pending',
+    },
+  }
+);
+
+export type StepperStatus = VariantProps<typeof stepperIndicatorVariants>['status'];
+
+const titleBase = 'text-sm font-medium';
+
+export function stepperTitleStyles({ status }: { status: StepperStatus }): string {
+  return cn(
+    titleBase,
+    status === 'completed' && 'text-veil-text-primary',
+    status === 'current' && 'text-veil-accent',
+    status === 'pending' && 'text-veil-text-muted'
+  );
+}
+
+export const descriptionBase = 'text-xs text-veil-text-muted mt-0.5';
+
+export const connectorBase = 'absolute bg-veil-surface-elevated';
+
+export const connectorOrientations: Record<string, string> = {
+  horizontal: 'top-4 left-[calc(50%+1rem)] right-[calc(-50%+1rem)] h-px',
+  vertical: 'left-4 top-[calc(100%+0.5rem)] bottom-[calc(-100%+0.5rem)] w-px',
+};

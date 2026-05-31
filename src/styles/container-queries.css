@@ -1,0 +1,51 @@
+/**
+ * veil-ui — Container Query Utilities
+ * Component-level responsive design without media queries.
+ */
+
+@layer veil-utilities {
+  .veil-cq {
+    container-type: inline-size;
+  }
+
+  /* Hide below container width */
+  .veil-cq-hide-xs {
+    display: none;
+  }
+
+  @container (min-width: 20rem) {
+    .veil-cq-hide-xs {
+      display: revert;
+    }
+
+    .veil-cq-hide-sm {
+      display: none;
+    }
+  }
+
+  @container (min-width: 24rem) {
+    .veil-cq-hide-sm {
+      display: revert;
+    }
+
+    .veil-cq-hide-md {
+      display: none;
+    }
+  }
+
+  @container (min-width: 28rem) {
+    .veil-cq-hide-md {
+      display: revert;
+    }
+
+    .veil-cq-hide-lg {
+      display: none;
+    }
+  }
+
+  @container (min-width: 32rem) {
+    .veil-cq-hide-lg {
+      display: revert;
+    }
+  }
+}

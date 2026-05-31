@@ -1,0 +1,22 @@
+/**
+ * veil-ui — Reduced Motion Support
+ * Respects prefers-reduced-motion by collapsing all transitions.
+ * Imported automatically by index.css.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --veil-transition-fast: 0.01ms;
+    --veil-transition-base: 0.01ms;
+    --veil-transition-slow: 0.01ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,66 @@
+/**
+ * veil-ui Design Tokens
+ * Override these CSS variables to theme the entire library.
+ */
+
+:root {
+  /* Backgrounds */
+  --veil-ink: 15, 15, 17;
+  --veil-surface: 24, 24, 27;
+  --veil-surface-elevated: 39, 39, 42;
+
+  /* Text */
+  --veil-text-primary: 244, 244, 245;
+  --veil-text-secondary: 161, 161, 170;
+  --veil-text-muted: 113, 113, 122;
+  --veil-text-placeholder: 82, 82, 91;
+
+  /* Accent — OKLCH for perceptual uniformity */
+  --veil-accent: oklch(70% 0.1 60);
+  --veil-accent-ink: 15, 15, 17;
+
+  /* Semantic — OKLCH */
+  --veil-danger: oklch(65% 0.2 25);
+  --veil-success: oklch(70% 0.15 145);
+  --veil-warning: oklch(75% 0.12 85);
+  --veil-info: oklch(65% 0.1 250);
+
+  /* Borders */
+  --veil-border: rgba(255, 255, 255, 0.08);
+  --veil-border-strong: rgba(255, 255, 255, 0.15);
+  --veil-border-subtle: rgba(255, 255, 255, 0.06);
+  --veil-border-focus: oklch(70% 0.1 60 / 0.4);
+
+  /* Effects */
+  --veil-ring: oklch(70% 0.1 60 / 0.2);
+  --veil-overlay: oklch(0% 0 0 / 0.6);
+  --veil-overlay-strong: oklch(0% 0 0 / 0.7);
+  --veil-overlay-heavy: oklch(0% 0 0 / 0.9);
+
+  /* Radius */
+  --veil-radius: 6px;
+  --veil-radius-lg: 10px;
+
+  /* Motion */
+  --veil-transition-fast: 100ms;
+  --veil-transition-base: 150ms;
+  --veil-transition-slow: 250ms;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --veil-transition-fast: 0.01ms;
+    --veil-transition-base: 0.01ms;
+    --veil-transition-slow: 0.01ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

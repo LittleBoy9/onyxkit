@@ -1,0 +1,38 @@
+import { cva, type VariantProps } from 'class-variance-authority';
+
+export const sliderTrackVariants = cva(
+  'relative grow rounded-full bg-veil-surface-elevated',
+  {
+    variants: {
+      orientation: {
+        horizontal: 'h-1.5 w-full',
+        vertical: 'w-1.5 h-full',
+      },
+    },
+    defaultVariants: {
+      orientation: 'horizontal',
+    },
+  }
+);
+
+export const sliderRangeVariants = cva(
+  'absolute rounded-full bg-veil-accent',
+  {
+    variants: {
+      orientation: {
+        horizontal: 'h-full',
+        vertical: 'w-full bottom-0',
+      },
+    },
+    defaultVariants: {
+      orientation: 'horizontal',
+    },
+  }
+);
+
+export type SliderOrientation = VariantProps<typeof sliderTrackVariants>['orientation'];
+
+export const sliderThumbBase =
+  'block h-4 w-4 rounded-full bg-veil-text-primary border-2 border-veil-accent shadow-md transition-colors focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-veil-ink disabled:pointer-events-none disabled:opacity-40 cursor-pointer hover:bg-veil-text-primary';
+
+export const wrapperBase = 'relative flex w-full touch-none select-none items-center';

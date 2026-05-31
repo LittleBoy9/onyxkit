@@ -1,0 +1,13 @@
+@import './variables.css';
+@import './reduced-motion.css';
+@import './modern-animations.css';
+@import './container-queries.css';
+
+@layer veil-reset, veil-base, veil-components, veil-utilities, veil-animations, veil-theme;
+
+@layer veil-reset {
+  /* Minimal reset for veil-ui components */
+  [data-veil-component] {
+    box-sizing: border-box;
+  }
+}
