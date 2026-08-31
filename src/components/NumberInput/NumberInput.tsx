@@ -33,6 +33,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
       className,
       classNames,
       disabled,
+      onBlur,
       ...props
     },
     ref
@@ -54,14 +55,40 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
       onValueChange?.(clamped);
     };
 
-    const increment = () => update(value + step);
-    const decrement = () => update(value - step);
+    const increment = () => { setDraft(null); update(value + step); };
+    const decrement = () => { setDraft(null); update(value - step); };
+
+    /*
+     * The field is typed as a string until it is committed.
+     *
+     * It used to bind straight to the number and drop anything that did not
+     * parse, which made the control unusable in two ways: clearing it snapped
+     * the old value straight back, so you could never select-all and retype;
+     * and it clamped on every keystroke, so with min={10} typing "5" on the
+     * way to "50" jumped to 10 and swallowed the rest.
+     *
+     * Free typing now, clamped on blur.
+     */
+    const [draft, setDraft] = React.useState<string | null>(null);
+    const shown = draft ?? String(value);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      const parsed = parseFloat(e.target.value);
-      if (!isNaN(parsed)) {
-        update(parsed);
+      const raw = e.target.value;
+      setDraft(raw);
+      const parsed = parseFloat(raw);
+      // Report as they type, but do not clamp yet — that is what blur is for.
+      if (!Number.isNaN(parsed)) {
+        if (!isControlled) setInternalValue(parsed);
+        onValueChange?.(parsed);
       }
+    };
+
+    const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+      const parsed = parseFloat(e.target.value);
+      // An empty or unparseable field falls back to the last good value.
+      update(Number.isNaN(parsed) ? value : parsed);
+      setDraft(null);
+      onBlur?.(e);
     };
 
     const canDecrement = min === undefined || value > min;
@@ -84,8 +111,9 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
         <input
           ref={ref}
           type="number"
-          value={value}
+          value={shown}
           onChange={handleChange}
+          onBlur={handleBlur}
           disabled={disabled}
           data-slot="input"
           className={numberInputStyles(cn(classNames?.input, className))}

@@ -46,6 +46,11 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps & R
     ref
   ) => {
     const [open, setOpen] = React.useState(false);
+    const [activeIndex, setActiveIndex] = React.useState(0);
+    const triggerRef = React.useRef<HTMLButtonElement | null>(null);
+    const listRef = React.useRef<HTMLDivElement>(null);
+    const baseId = React.useId();
+    const listId = `${baseId}-listbox`;
     const isControlled = controlledValue !== undefined;
     const [internalValue, setInternalValue] = React.useState<string[]>(defaultValue);
     const value = isControlled ? controlledValue : internalValue;
@@ -73,6 +78,45 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps & R
       return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [open]);
 
+    // Focus the list when it opens so the arrow keys have somewhere to land.
+    React.useEffect(() => {
+      if (open) listRef.current?.focus();
+      else setActiveIndex(0);
+    }, [open]);
+
+    const enabled = options.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0);
+
+    /** The popup had no keyboard handling at all — it was mouse-only. */
+    const onListKeyDown = (e: React.KeyboardEvent) => {
+      const move = (dir: 1 | -1) => {
+        if (!enabled.length) return;
+        const pos = enabled.indexOf(activeIndex);
+        setActiveIndex(
+          pos === -1
+            ? enabled[dir === 1 ? 0 : enabled.length - 1]
+            : enabled[(pos + dir + enabled.length) % enabled.length]
+        );
+      };
+      switch (e.key) {
+        case 'ArrowDown': e.preventDefault(); return move(1);
+        case 'ArrowUp': e.preventDefault(); return move(-1);
+        case 'Home': e.preventDefault(); return setActiveIndex(enabled[0] ?? 0);
+        case 'End': e.preventDefault(); return setActiveIndex(enabled[enabled.length - 1] ?? 0);
+        case 'Enter':
+        case ' ': {
+          e.preventDefault();
+          const option = options[activeIndex];
+          // Stays open: picking several is the point of a multi select.
+          if (option && !option.disabled) toggleValue(option.value);
+          return;
+        }
+        case 'Escape':
+        case 'Tab':
+          setOpen(false);
+          return triggerRef.current?.focus();
+      }
+    };
+
     const selectedLabels = options
       .filter((o) => value.includes(o.value))
       .map((o) => o.label);
@@ -80,12 +124,23 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps & R
     return (
       <div ref={contentRef} data-slot="base" className={cn('relative w-full', classNames?.base, className)} {...props}>
         <button
+          ref={triggerRef}
           type="button"
+          role="combobox"
           disabled={disabled}
           data-slot="trigger"
+          data-state={open ? 'open' : 'closed'}
           className={cn(multiSelectTriggerStyles(), classNames?.trigger)}
           onClick={() => setOpen((o) => !o)}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              setOpen(true);
+            }
+          }}
           aria-expanded={open}
+          aria-haspopup="listbox"
+          aria-controls={open ? listId : undefined}
         >
           <span data-slot="value" className={cn(value.length === 0 ? placeholderBase : '', classNames?.value)}>
             {selectedLabels.length > 0 ? selectedLabels.join(', ') : placeholder}
@@ -102,17 +157,31 @@ export const MultiSelect = React.forwardRef<HTMLDivElement, MultiSelectProps & R
           </svg>
         </button>
         {open && (
-          <div data-slot="content" className={multiSelectContentStyles(cn('mt-1 absolute z-50 w-full', classNames?.content))}>
-            {options.map((option) => {
+          <div
+            ref={listRef}
+            id={listId}
+            role="listbox"
+            aria-multiselectable="true"
+            tabIndex={-1}
+            onKeyDown={onListKeyDown}
+            aria-activedescendant={`${baseId}-opt-${activeIndex}`}
+            data-slot="content"
+            className={multiSelectContentStyles(cn('mt-1 absolute z-50 w-full focus:outline-none', classNames?.content))}
+          >
+            {options.map((option, i) => {
               const checked = value.includes(option.value);
               return (
                 <div
                   key={option.value}
+                  id={`${baseId}-opt-${i}`}
                   role="option"
                   aria-selected={checked}
+                  aria-disabled={option.disabled || undefined}
                   data-disabled={option.disabled || undefined}
+                  data-active={i === activeIndex}
                   data-slot="item"
                   className={cn(multiSelectItemStyles(), classNames?.item)}
+                  onPointerEnter={() => !option.disabled && setActiveIndex(i)}
                   onClick={() => {
                     if (!option.disabled) toggleValue(option.value);
                   }}
