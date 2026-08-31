@@ -1,7 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
 export const sliderTrackVariants = cva(
-  'relative grow rounded-full bg-veil-surface-elevated',
+  // See Progress: a surface token is invisible as a track in light mode.
+  'relative grow rounded-full bg-veil-text-muted/25',
   {
     variants: {
       orientation: {

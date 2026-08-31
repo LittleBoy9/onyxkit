@@ -107,7 +107,7 @@ export const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuCo
         ref={contentRef}
         role="menu"
         style={{ position: 'fixed', left: position.x, top: position.y }}
-        className={contextMenuContentStyles(className)}
+        data-slot="content" className={contextMenuContentStyles(className)}
         {...props}
       >
         {children}
@@ -145,7 +145,7 @@ export interface ContextMenuSeparatorProps extends React.HTMLAttributes<HTMLDivE
 
 export const ContextMenuSeparator = React.forwardRef<HTMLDivElement, ContextMenuSeparatorProps>(
   ({ className, ...props }, ref) => {
-    return <div ref={ref} role="separator" className={contextMenuSeparatorStyles(className)} {...props} />;
+    return <div ref={ref} role="separator" data-slot="separator" className={contextMenuSeparatorStyles(className)} {...props} />;
   }
 );
 ContextMenuSeparator.displayName = 'ContextMenuSeparator';
@@ -159,7 +159,7 @@ export const ContextMenuLabel = React.forwardRef<HTMLDivElement, ContextMenuLabe
     return (
       <div
         ref={ref}
-        className={cn(contextMenuLabelStyles(className), inset && 'pl-8')}
+        data-slot="label" className={cn(contextMenuLabelStyles(className), inset && 'pl-8')}
         {...props}
       />
     );
@@ -171,7 +171,7 @@ export interface ContextMenuGroupProps extends React.HTMLAttributes<HTMLDivEleme
 
 export const ContextMenuGroup = React.forwardRef<HTMLDivElement, ContextMenuGroupProps>(
   ({ className, ...props }, ref) => {
-    return <div ref={ref} role="group" className={cn(contextMenuGroupStyles(className))} {...props} />;
+    return <div ref={ref} role="group" data-slot="group" className={cn(contextMenuGroupStyles(className))} {...props} />;
   }
 );
 ContextMenuGroup.displayName = 'ContextMenuGroup';

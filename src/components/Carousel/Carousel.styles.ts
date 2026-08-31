@@ -15,7 +15,8 @@ export const dotsBase = 'flex items-center gap-1.5';
 
 export const dotBase = 'h-1.5 w-1.5 rounded-full transition-all duration-200';
 
-export const dotInactive = 'bg-veil-surface-elevated';
+// Inactive dots were #FFFFFF in light mode — only the active dot showed.
+export const dotInactive = 'bg-veil-text-muted/35 hover:bg-veil-text-muted/60';
 
 export const dotActive = 'bg-veil-accent w-4';
 

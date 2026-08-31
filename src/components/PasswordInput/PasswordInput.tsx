@@ -5,25 +5,34 @@ import {
   passwordInputStyles,
   passwordInputToggleStyles,
 } from './PasswordInput.styles';
+import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
 
-export interface PasswordInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
+export type PasswordInputSlot = 'base' | 'input' | 'toggle';
+
+export interface PasswordInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  /** Per-slot class overrides. `input` also merges with `className`. */
+  classNames?: SlotClassNames<PasswordInputSlot>;
+}
 
 export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, classNames, ...props }, ref) => {
     const [visible, setVisible] = React.useState(false);
 
     return (
-      <div className={passwordInputWrapperStyles()}>
+      <div data-slot="base" className={cn(passwordInputWrapperStyles(), classNames?.base)}>
         <input
           ref={ref}
           type={visible ? 'text' : 'password'}
-          className={passwordInputStyles(className)}
+          data-slot="input"
+          className={passwordInputStyles(cn(classNames?.input, className))}
           {...props}
         />
         <button
           type="button"
           tabIndex={-1}
-          className={passwordInputToggleStyles()}
+          data-slot="toggle"
+          className={cn(passwordInputToggleStyles(), classNames?.toggle)}
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? 'Hide password' : 'Show password'}
         >

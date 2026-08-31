@@ -81,7 +81,7 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
       <div
         ref={ref}
         role="tablist"
-        data-slot="base"
+        data-slot="list"
         data-orientation={resolved}
         className={tabsListVariants({ orientation: resolved, className: cn(classNames?.base, className) })}
         {...props}
@@ -108,7 +108,7 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
         role="tab"
         type="button"
         aria-selected={isActive}
-        data-slot="base"
+        data-slot="trigger"
         data-state={isActive ? 'active' : 'inactive'}
         className={tabsTriggerVariants({ active: isActive, className: cn(classNames?.base, className) })}
         onClick={(e) => {
@@ -138,7 +138,7 @@ export const TabsContent = React.forwardRef<HTMLDivElement, TabsContentProps>(
     if (!isActive) return null;
 
     return (
-      <div ref={ref} role="tabpanel" data-slot="base" className={cn(contentBase, classNames?.base, className)} {...props}>
+      <div ref={ref} role="tabpanel" data-slot="content" className={cn(contentBase, classNames?.base, className)} {...props}>
         {children}
       </div>
     );

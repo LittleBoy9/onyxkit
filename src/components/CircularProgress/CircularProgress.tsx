@@ -3,24 +3,30 @@ import {
   circularProgressStyles,
   circularProgressLabelStyles,
 } from './CircularProgress.styles';
+import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type CircularProgressSlot = 'base' | 'svg' | 'track' | 'indicator' | 'label';
 
 export interface CircularProgressProps extends React.HTMLAttributes<HTMLDivElement> {
   value?: number;
   size?: number;
   strokeWidth?: number;
   showValue?: boolean;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<CircularProgressSlot>;
 }
 
 export const CircularProgress = React.forwardRef<HTMLDivElement, CircularProgressProps>(
-  ({ value = 0, size = 40, strokeWidth = 3, showValue = true, className, ...props }, ref) => {
+  ({ value = 0, size = 40, strokeWidth = 3, showValue = true, className, classNames, ...props }, ref) => {
     const radius = (size - strokeWidth) / 2;
     const circumference = 2 * Math.PI * radius;
     const clamped = Math.min(100, Math.max(0, value));
     const offset = circumference - (clamped / 100) * circumference;
 
     return (
-      <div ref={ref} className={circularProgressStyles(className)} {...props}>
-        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
+      <div ref={ref} data-slot="base" className={circularProgressStyles(cn(classNames?.base, className))} {...props}>
+        <svg data-slot="svg" width={size} height={size} viewBox={`0 0 ${size} ${size}`} className={cn('-rotate-90', classNames?.svg)}>
           <circle
             cx={size / 2}
             cy={size / 2}
@@ -28,7 +34,8 @@ export const CircularProgress = React.forwardRef<HTMLDivElement, CircularProgres
             fill="none"
             stroke="currentColor"
             strokeWidth={strokeWidth}
-            className="text-veil-text-primary/[0.06]"
+            data-slot="track"
+            className={cn('text-veil-text-primary/[0.06]', classNames?.track)}
           />
           <circle
             cx={size / 2}
@@ -40,11 +47,12 @@ export const CircularProgress = React.forwardRef<HTMLDivElement, CircularProgres
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={offset}
-            className="text-veil-accent transition-all duration-500 ease-out"
+            data-slot="indicator"
+            className={cn('text-veil-accent transition-all duration-500 ease-out', classNames?.indicator)}
           />
         </svg>
         {showValue && (
-          <span className={circularProgressLabelStyles()}>{Math.round(clamped)}%</span>
+          <span data-slot="label" className={cn(circularProgressLabelStyles(), classNames?.label)}>{Math.round(clamped)}%</span>
         )}
       </div>
     );

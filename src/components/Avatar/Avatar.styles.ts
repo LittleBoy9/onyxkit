@@ -45,7 +45,7 @@ const statusPositions: Record<string, string> = {
 
 const statusColors: Record<AvatarStatus, string> = {
   online: 'bg-veil-success',
-  offline: 'bg-veil-surface-elevated',
+  offline: 'bg-veil-text-muted/60',
   away: 'bg-veil-warning',
   busy: 'bg-veil-danger',
 };

@@ -6,6 +6,10 @@ import {
   tagsInputRemoveStyles,
   tagsInputFieldStyles,
 } from './TagsInput.styles';
+import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type TagsInputSlot = 'base' | 'tag' | 'remove' | 'input';
 
 export interface TagsInputProps extends React.HTMLAttributes<HTMLDivElement> {
   tags?: string[];
@@ -13,6 +17,8 @@ export interface TagsInputProps extends React.HTMLAttributes<HTMLDivElement> {
   onTagsChange?: (tags: string[]) => void;
   placeholder?: string;
   maxTags?: number;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<TagsInputSlot>;
 }
 
 export const TagsInput = React.forwardRef<HTMLDivElement, TagsInputProps>(
@@ -24,6 +30,7 @@ export const TagsInput = React.forwardRef<HTMLDivElement, TagsInputProps>(
       placeholder = 'Add tag...',
       maxTags,
       className,
+      classNames,
       ...props
     },
     ref
@@ -69,13 +76,14 @@ export const TagsInput = React.forwardRef<HTMLDivElement, TagsInputProps>(
     };
 
     return (
-      <div ref={ref} className={tagsInputWrapperStyles(className)} {...props}>
+      <div ref={ref} data-slot="base" className={tagsInputWrapperStyles(cn(classNames?.base, className))} {...props}>
         {tags.map((tag, i) => (
-          <span key={`${tag}-${i}`} className={tagsInputTagStyles()}>
+          <span key={`${tag}-${i}`} data-slot="tag" className={cn(tagsInputTagStyles(), classNames?.tag)}>
             {tag}
             <button
               type="button"
-              className={tagsInputRemoveStyles()}
+              data-slot="remove"
+              className={cn(tagsInputRemoveStyles(), classNames?.remove)}
               onClick={() => removeTag(i)}
               aria-label={`Remove ${tag}`}
             >
@@ -93,7 +101,8 @@ export const TagsInput = React.forwardRef<HTMLDivElement, TagsInputProps>(
             onKeyDown={handleKeyDown}
             onBlur={handleBlur}
             placeholder={tags.length === 0 ? placeholder : ''}
-            className={tagsInputFieldStyles()}
+            data-slot="input"
+            className={cn(tagsInputFieldStyles(), classNames?.input)}
           />
         )}
       </div>

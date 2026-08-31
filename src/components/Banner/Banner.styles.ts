@@ -8,7 +8,7 @@ export const bannerVariants = cva(
       variant: {
         default: 'border-veil-border bg-veil-surface/50 text-veil-text-secondary',
         info: 'border-veil-info/20 bg-veil-info/10 text-veil-info',
-        warning: 'border-veil-accent/20 bg-veil-accent/10 text-veil-accent',
+        warning: 'border-veil-warning/20 bg-veil-warning/10 text-veil-warning',
         success: 'border-veil-success/20 bg-veil-success/10 text-veil-success',
         error: 'border-veil-danger/20 bg-veil-danger/10 text-veil-danger',
       },

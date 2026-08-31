@@ -5,6 +5,10 @@ import {
   numberInputStyles,
   numberInputButtonStyles,
 } from './NumberInput.styles';
+import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type NumberInputSlot = 'base' | 'input' | 'increment' | 'decrement';
 
 export interface NumberInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange'> {
   value?: number;
@@ -13,6 +17,8 @@ export interface NumberInputProps extends Omit<React.InputHTMLAttributes<HTMLInp
   min?: number;
   max?: number;
   step?: number;
+  /** Per-slot class overrides. `input` also merges with `className`. */
+  classNames?: SlotClassNames<NumberInputSlot>;
 }
 
 export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
@@ -25,6 +31,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
       max,
       step = 1,
       className,
+      classNames,
       disabled,
       ...props
     },
@@ -61,11 +68,12 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
     const canIncrement = max === undefined || value < max;
 
     return (
-      <div className={numberInputWrapperStyles()}>
+      <div data-slot="base" className={cn(numberInputWrapperStyles(), classNames?.base)}>
         <button
           type="button"
           disabled={disabled || !canDecrement}
-          className={numberInputButtonStyles({ action: 'decrement' })}
+          data-slot="decrement"
+          className={cn(numberInputButtonStyles({ action: 'decrement' }), classNames?.decrement)}
           onClick={decrement}
           aria-label="Decrease"
         >
@@ -79,7 +87,8 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
           value={value}
           onChange={handleChange}
           disabled={disabled}
-          className={numberInputStyles(className)}
+          data-slot="input"
+          className={numberInputStyles(cn(classNames?.input, className))}
           min={min}
           max={max}
           step={step}
@@ -88,7 +97,8 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
         <button
           type="button"
           disabled={disabled || !canIncrement}
-          className={numberInputButtonStyles({ action: 'increment' })}
+          data-slot="increment"
+          className={cn(numberInputButtonStyles({ action: 'increment' }), classNames?.increment)}
           onClick={increment}
           aria-label="Increase"
         >

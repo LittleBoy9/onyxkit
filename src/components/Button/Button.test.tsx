@@ -10,7 +10,7 @@ describe('Button', () => {
 
   it('applies variant classes', () => {
     const { rerender } = render(<Button variant="default">Default</Button>);
-    expect(screen.getByRole('button')).toHaveClass('bg-veil-text-primary');
+    expect(screen.getByRole('button')).toHaveClass('bg-veil-accent');
 
     rerender(<Button variant="outline">Outline</Button>);
     expect(screen.getByRole('button')).toHaveClass('border');
@@ -31,6 +31,27 @@ describe('Button', () => {
 
     rerender(<Button size="lg">Large</Button>);
     expect(screen.getByRole('button')).toHaveClass('h-11');
+  });
+
+  it('applies radius classes from the token scale', () => {
+    const { rerender } = render(<Button>Default</Button>);
+    expect(screen.getByRole('button')).toHaveClass('rounded-veil');
+
+    rerender(<Button radius="none">None</Button>);
+    expect(screen.getByRole('button')).toHaveClass('rounded-none');
+
+    rerender(<Button radius="full">Pill</Button>);
+    expect(screen.getByRole('button')).toHaveClass('rounded-veil-full');
+
+    rerender(<Button radius="lg">Large</Button>);
+    expect(screen.getByRole('button')).toHaveClass('rounded-veil-lg');
+  });
+
+  it('lets className override the radius variant', () => {
+    render(<Button radius="full" className="rounded-none">Override</Button>);
+    const btn = screen.getByRole('button');
+    expect(btn).toHaveClass('rounded-none');
+    expect(btn).not.toHaveClass('rounded-veil-full');
   });
 
   it('forwards ref correctly', () => {

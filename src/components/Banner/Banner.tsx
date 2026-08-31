@@ -1,6 +1,10 @@
 import * as React from 'react';
 import { bannerVariants, bannerCloseStyles, type BannerVariant } from './Banner.styles';
 export type { BannerVariant } from './Banner.styles';
+import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type BannerSlot = 'base' | 'icon' | 'content' | 'close';
 
 
 
@@ -9,18 +13,21 @@ export interface BannerProps extends React.HTMLAttributes<HTMLDivElement> {
   dismissible?: boolean;
   onDismiss?: () => void;
   icon?: React.ReactNode;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<BannerSlot>;
 }
 
 export const Banner = React.forwardRef<HTMLDivElement, BannerProps>(
-  ({ variant = 'default', dismissible, onDismiss, icon, children, className, ...props }, ref) => {
+  ({ variant = 'default', dismissible, onDismiss, icon, children, className, classNames, ...props }, ref) => {
     return (
-      <div ref={ref} role="alert" className={bannerVariants({ variant, className })} {...props}>
-        {icon && <span className="flex-shrink-0">{icon}</span>}
-        <div className="flex-1">{children}</div>
+      <div ref={ref} role="alert" data-slot="base" className={bannerVariants({ variant, className: cn(classNames?.base, className) })} {...props}>
+        {icon && <span data-slot="icon" className={cn('flex-shrink-0', classNames?.icon)}>{icon}</span>}
+        <div data-slot="content" className={cn('flex-1', classNames?.content)}>{children}</div>
         {dismissible && (
           <button
             type="button"
-            className={bannerCloseStyles()}
+            data-slot="close"
+            className={cn(bannerCloseStyles(), classNames?.close)}
             onClick={onDismiss}
             aria-label="Dismiss"
           >

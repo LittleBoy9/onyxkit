@@ -2,7 +2,10 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../utils/cn';
 
 export const progressTrackVariants = cva(
-  'relative w-full overflow-hidden rounded-full bg-veil-surface-elevated',
+  // A track has to contrast with the page. --veil-surface-elevated is
+  // #FFFFFF under [data-theme="light"], so the track vanished and only the
+  // fill showed. Text-derived neutrals invert with the theme.
+  'relative w-full overflow-hidden rounded-full bg-veil-text-muted/25',
   {
     variants: {
       size: {
@@ -37,13 +40,9 @@ export function progressIndicatorStyles({
   );
 }
 
-export const progressIndeterminateAnimation = `
-@keyframes progress-indeterminate {
-  0% { transform: translateX(-100%) scaleX(0.3); }
-  50% { transform: translateX(0%) scaleX(0.5); }
-  100% { transform: translateX(100%) scaleX(0.3); }
-}
-.animate-progress-indeterminate {
-  animation: progress-indeterminate 1.5s ease-in-out infinite;
-}
-`;
+/*
+ * The keyframes for `animate-progress-indeterminate` used to live here as an
+ * exported template string that nothing ever injected, so the class emitted no
+ * CSS and an indeterminate bar sat perfectly still. They are shipped CSS now —
+ * see styles/index.css.
+ */

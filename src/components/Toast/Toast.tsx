@@ -1,11 +1,18 @@
 "use client";
 import * as React from 'react';
+import type { SlotClassNames } from '../../utils/slots';
 import { createPortal } from 'react-dom';
 import { toastVariants, titleBase, descriptionBase, actionBase, viewportBase, type ToastVariant } from './Toast.styles';
 export type { ToastVariant } from './Toast.styles';
 import { cn } from '../../utils/cn';
 
+export type ToastSlot =
+  | 'base' | 'row' | 'content' | 'title' | 'description' | 'actions' | 'action' | 'close';
+export type ToastViewportSlot = 'base';
+
 export interface ToastProps {
+  /** Per-slot class overrides. */
+  classNames?: SlotClassNames<ToastSlot>;
   id: string;
   variant?: ToastVariant;
   title?: string;
@@ -16,7 +23,7 @@ export interface ToastProps {
 }
 
 export const ToastItem = React.forwardRef<HTMLDivElement, ToastProps>(
-  ({ id, variant = 'default', title, description, action, onDismiss, duration = 5000 }, ref) => {
+  ({ id, variant = 'default', title, description, action, onDismiss, duration = 5000, classNames }, ref) => {
     const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
     React.useEffect(() => {
@@ -31,17 +38,18 @@ export const ToastItem = React.forwardRef<HTMLDivElement, ToastProps>(
     }, [id, duration, onDismiss]);
 
     return (
-      <div ref={ref} className={toastVariants({ variant })} role="status" aria-live="polite">
-        <div className="flex items-start gap-3">
-          <div className="flex-1 min-w-0">
-            {title && <div className={titleBase}>{title}</div>}
-            {description && <div className={descriptionBase}>{description}</div>}
+      <div ref={ref} data-slot="toast" className={toastVariants({ variant, className: classNames?.base })} role="status" aria-live="polite">
+        <div data-slot="row" className={cn('flex items-start gap-3', classNames?.row)}>
+          <div data-slot="content" className={cn('flex-1 min-w-0', classNames?.content)}>
+            {title && <div data-slot="title" className={cn(titleBase, classNames?.title)}>{title}</div>}
+            {description && <div data-slot="description" className={cn(descriptionBase, classNames?.description)}>{description}</div>}
           </div>
-          <div className="flex items-center gap-2">
-            {action && <div className={actionBase}>{action}</div>}
+          <div data-slot="actions" className={cn('flex items-center gap-2', classNames?.actions)}>
+            {action && <div data-slot="action" className={cn(actionBase, classNames?.action)}>{action}</div>}
             <button
               onClick={() => onDismiss?.(id)}
-              className="rounded-veil p-1 text-veil-text-muted hover:text-veil-text-primary hover:bg-veil-text-primary/[0.05] transition-colors"
+              data-slot="close"
+              className={cn('rounded-veil p-1 text-veil-text-muted hover:text-veil-text-primary hover:bg-veil-text-primary/[0.05] transition-colors', classNames?.close)}
               aria-label="Dismiss notification"
             >
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="h-3.5 w-3.5">
@@ -56,11 +64,14 @@ export const ToastItem = React.forwardRef<HTMLDivElement, ToastProps>(
 );
 ToastItem.displayName = 'ToastItem';
 
-export interface ToastViewportProps extends React.HTMLAttributes<HTMLDivElement> {}
+export interface ToastViewportProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<ToastViewportSlot>;
+}
 
 export const ToastViewport = React.forwardRef<HTMLDivElement, ToastViewportProps>(
-  ({ className, ...props }, ref) => {
-    return <div ref={ref} className={cn(viewportBase, className)} {...props} />;
+  ({ className, classNames, ...props }, ref) => {
+    return <div ref={ref} data-slot="viewport" className={cn(viewportBase, classNames?.base, className)} {...props} />;
   }
 );
 ToastViewport.displayName = 'ToastViewport';

@@ -1,7 +1,7 @@
 import { cn } from '../../utils/cn';
 
 export const triggerBase =
-  'flex w-full items-center justify-between rounded-veil border border-veil-border-strong bg-[#141416] px-3 py-2 text-sm text-veil-text-primary placeholder:text-veil-text-placeholder focus:outline-none focus:ring-[1.5px] focus:ring-veil-accent/60 focus:border-veil-accent/30 disabled:cursor-not-allowed disabled:opacity-40 transition-all duration-150';
+  'flex w-full items-center justify-between rounded-veil border border-veil-border-strong bg-veil-surface/50 px-3 py-2 text-sm text-veil-text-primary placeholder:text-veil-text-placeholder focus:outline-none focus:ring-[1.5px] focus:ring-veil-accent/60 focus:border-veil-accent/30 disabled:cursor-not-allowed disabled:opacity-40 transition-all duration-150';
 
 export const contentBase =
   'absolute z-50 w-full mt-1 rounded-veil-lg border border-veil-border bg-veil-surface p-1 shadow-xl shadow-veil-overlay-strong max-h-60 overflow-auto';

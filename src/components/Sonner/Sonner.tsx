@@ -92,7 +92,7 @@ function SonnerToasts() {
   if (toasts.length === 0) return null;
 
   return createPortal(
-    <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 w-[380px] max-w-[calc(100vw-2rem)]">
+    <div data-slot="viewport" className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 w-[380px] max-w-[calc(100vw-2rem)]">
       {toasts.map((toast) => (
         <SonnerToastItem key={toast.id} toast={toast} onDismiss={() => removeToast(toast.id)} />
       ))}
@@ -126,14 +126,15 @@ function SonnerToastItem({ toast, onDismiss }: { toast: SonnerToast; onDismiss: 
   };
 
   return (
-    <div className={sonnerToastStyles()}>
+    <div data-slot="toast" className={sonnerToastStyles()}>
       {iconMap[toast.type]}
-      <div className="flex-1 min-w-0">
-        <p className={sonnerTitleStyles()}>{toast.title}</p>
-        {toast.description && <p className={sonnerDescriptionStyles()}>{toast.description}</p>}
+      <div data-slot="content" className="flex-1 min-w-0">
+        <p data-slot="title" className={sonnerTitleStyles()}>{toast.title}</p>
+        {toast.description && <p data-slot="description" className={sonnerDescriptionStyles()}>{toast.description}</p>}
       </div>
       <button
         type="button"
+        data-slot="close"
         className={sonnerCloseStyles()}
         onClick={onDismiss}
         aria-label="Dismiss"

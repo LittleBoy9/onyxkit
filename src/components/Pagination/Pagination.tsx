@@ -1,6 +1,9 @@
 import * as React from 'react';
 import { paginationItemVariants, ellipsisBase, wrapperBase } from './Pagination.styles';
 import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type PaginationSlot = 'base' | 'item' | 'prev' | 'next' | 'ellipsis';
 
 export interface PaginationProps extends React.HTMLAttributes<HTMLDivElement> {
   currentPage: number;
@@ -8,6 +11,8 @@ export interface PaginationProps extends React.HTMLAttributes<HTMLDivElement> {
   onPageChange: (page: number) => void;
   siblingCount?: number;
   showPreviousNext?: boolean;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<PaginationSlot>;
 }
 
 function range(start: number, end: number): number[] {
@@ -43,18 +48,19 @@ function getPaginationItems(currentPage: number, totalPages: number, siblingCoun
 
 export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
   (
-    { currentPage, totalPages, onPageChange, siblingCount = 1, showPreviousNext = true, className, ...props },
+    { currentPage, totalPages, onPageChange, siblingCount = 1, showPreviousNext = true, className, classNames, ...props },
     ref
   ) => {
     const items = getPaginationItems(currentPage, totalPages, siblingCount);
 
     return (
-      <div ref={ref} role="navigation" aria-label="pagination" className={cn(wrapperBase, className)} {...props}>
+      <div ref={ref} role="navigation" aria-label="pagination" data-slot="base" className={cn(wrapperBase, classNames?.base, className)} {...props}>
         {showPreviousNext && (
           <button
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage <= 1}
-            className={paginationItemVariants({ variant: 'outline' })}
+            data-slot="prev"
+            className={cn(paginationItemVariants({ variant: 'outline' }), classNames?.prev)}
             aria-label="Go to previous page"
           >
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="h-4 w-4">
@@ -66,7 +72,7 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
         {items.map((item, index) => {
           if (item === '...') {
             return (
-              <span key={`ellipsis-${index}`} className={ellipsisBase} aria-hidden="true">
+              <span key={`ellipsis-${index}`} data-slot="ellipsis" className={cn(ellipsisBase, classNames?.ellipsis)} aria-hidden="true">
                 <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="h-4 w-4">
                   <path d="M3.625 7.5C3.625 7.84518 3.34518 8.125 3 8.125C2.65482 8.125 2.375 7.84518 2.375 7.5C2.375 7.15482 2.65482 6.875 3 6.875C3.34518 6.875 3.625 7.15482 3.625 7.5ZM8.125 7.5C8.125 7.84518 7.84518 8.125 7.5 8.125C7.15482 8.125 6.875 7.84518 6.875 7.5C6.875 7.15482 7.15482 6.875 7.5 6.875C7.84518 6.875 8.125 7.15482 8.125 7.5ZM12.625 7.5C12.625 7.84518 12.3452 8.125 12 8.125C11.6548 8.125 11.375 7.84518 11.375 7.5C11.375 7.15482 11.6548 6.875 12 6.875C12.3452 6.875 12.625 7.15482 12.625 7.5Z" fill="currentColor" />
                 </svg>
@@ -81,7 +87,9 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
             <button
               key={page}
               onClick={() => onPageChange(page)}
-              className={paginationItemVariants({ variant: isActive ? 'active' : 'default' })}
+              data-slot="item"
+              data-active={isActive || undefined}
+              className={cn(paginationItemVariants({ variant: isActive ? 'active' : 'default' }), classNames?.item)}
               aria-label={`Go to page ${page}`}
               aria-current={isActive ? 'page' : undefined}
             >
@@ -94,7 +102,8 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
           <button
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage >= totalPages}
-            className={paginationItemVariants({ variant: 'outline' })}
+            data-slot="next"
+            className={cn(paginationItemVariants({ variant: 'outline' }), classNames?.next)}
             aria-label="Go to next page"
           >
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="h-4 w-4">

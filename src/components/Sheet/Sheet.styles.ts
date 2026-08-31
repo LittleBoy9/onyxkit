@@ -3,7 +3,7 @@ import { cn } from '../../utils/cn';
 export type SheetSide = 'left' | 'right' | 'top' | 'bottom';
 
 export const overlayBase =
-  'fixed inset-0 z-50 bg-black/70 backdrop-blur-sm transition-opacity';
+  'fixed inset-0 z-50 bg-veil-overlay-strong backdrop-blur-sm transition-opacity';
 
 const contentBase =
   'fixed z-50 bg-veil-surface border border-veil-border shadow-2xl shadow-veil-overlay-heavy transition-transform duration-300 ease-out p-6';

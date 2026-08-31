@@ -76,7 +76,7 @@ export const RadioItem = React.forwardRef<HTMLInputElement, RadioItemProps>(
     const isChecked = selectedValue === value;
 
     return (
-      <div data-slot="base" className={cn(wrapperBase, classNames?.base)}>
+      <div data-slot="item" className={cn(wrapperBase, classNames?.base)}>
         <div data-slot="control" className={cn('relative flex items-center justify-center', classNames?.control)}>
           <input
             id={itemId}

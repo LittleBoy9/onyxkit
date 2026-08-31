@@ -17,7 +17,7 @@ export interface MenubarProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function Menubar({ children, className, ...props }: MenubarProps) {
   return (
-    <div role="menubar" className={menubarStyles(className)} {...props}>
+    <div role="menubar" data-slot="base" className={menubarStyles(className)} {...props}>
       {children}
     </div>
   );
@@ -56,7 +56,7 @@ export function MenubarMenu({ children }: MenubarMenuProps) {
 
   return (
     <MenuContext.Provider value={{ open, onOpenChange: setOpen }}>
-      <div ref={ref} className="relative">
+      <div ref={ref} data-slot="menu" className="relative">
         {children}
       </div>
     </MenuContext.Provider>
@@ -74,6 +74,7 @@ export const MenubarTrigger = React.forwardRef<HTMLButtonElement, MenubarTrigger
         type="button"
         role="menuitem"
         data-state={open ? 'open' : 'closed'}
+        data-slot="trigger"
         className={menubarTriggerStyles()}
         onClick={(e) => {
           onOpenChange(!open);
@@ -93,7 +94,7 @@ export const MenubarContent = React.forwardRef<HTMLDivElement, MenubarContentPro
     const { open } = useMenu();
     if (!open) return null;
     return (
-      <div ref={ref} role="menu" className={menubarContentStyles('absolute top-full left-0 mt-1')} {...props}>
+      <div ref={ref} role="menu" data-slot="content" className={menubarContentStyles('absolute top-full left-0 mt-1')} {...props}>
         {children}
       </div>
     );
@@ -108,7 +109,7 @@ export interface MenubarItemProps extends React.HTMLAttributes<HTMLDivElement> {
 export const MenubarItem = React.forwardRef<HTMLDivElement, MenubarItemProps>(
   ({ disabled, ...props }, ref) => {
     return (
-      <div ref={ref} role="menuitem" data-disabled={disabled || undefined} className={menubarItemStyles()} {...props} />
+      <div ref={ref} role="menuitem" data-slot="item" data-disabled={disabled || undefined} className={menubarItemStyles()} {...props} />
     );
   }
 );
@@ -117,14 +118,14 @@ MenubarItem.displayName = 'MenubarItem';
 export interface MenubarSeparatorProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 export const MenubarSeparator = React.forwardRef<HTMLDivElement, MenubarSeparatorProps>(
-  (props, ref) => <div ref={ref} role="separator" className={menubarSeparatorStyles()} {...props} />
+  (props, ref) => <div ref={ref} role="separator" data-slot="separator" className={menubarSeparatorStyles()} {...props} />
 );
 MenubarSeparator.displayName = 'MenubarSeparator';
 
 export interface MenubarLabelProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 export const MenubarLabel = React.forwardRef<HTMLDivElement, MenubarLabelProps>(
-  (props, ref) => <div ref={ref} className={menubarLabelStyles()} {...props} />
+  (props, ref) => <div ref={ref} data-slot="label" className={menubarLabelStyles()} {...props} />
 );
 MenubarLabel.displayName = 'MenubarLabel';
 

@@ -1,82 +1,257 @@
-"use client";
+'use client';
+
 import * as React from 'react';
-import { treeStyles, treeItemStyles, treeNodeStyles, treeExpanderStyles, treeChildrenStyles } from './TreeView.styles';
+import {
+  treeRootVariants,
+  nodeVariants,
+  expanderVariants,
+  iconVariants,
+  labelBase,
+  matchBase,
+  trailingBase,
+  checkboxBase,
+  guideBase,
+  emptyBase,
+  type TreeViewSize,
+} from './TreeView.styles';
+import {
+  useTreeView,
+  type TreeNode,
+  type TreeSelectionMode,
+  type FlatNode,
+} from './useTreeView';
+import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
 
-export interface TreeNode {
-  id: string;
-  label: string;
-  children?: TreeNode[];
-}
+export type { TreeNode, TreeSelectionMode } from './useTreeView';
+export type { TreeViewSize } from './TreeView.styles';
 
-export interface TreeViewProps {
+export type TreeViewSlot =
+  | 'base' | 'item' | 'node' | 'expander' | 'checkbox' | 'icon'
+  | 'label' | 'trailing' | 'children' | 'empty';
+
+export interface TreeViewProps extends Omit<React.HTMLAttributes<HTMLUListElement>, 'onSelect'> {
   nodes: TreeNode[];
-  selectedId?: string;
-  onSelect?: (id: string) => void;
+
+  /* selection */
+  selectionMode?: TreeSelectionMode;
+  selectedIds?: string[];
+  defaultSelectedIds?: string[];
+  onSelectionChange?: (ids: string[]) => void;
+  /** In checkbox mode, selecting a branch selects all of its descendants. */
+  cascadeSelection?: boolean;
+
+  /* expansion */
+  expandedIds?: string[];
   defaultExpandedIds?: string[];
-  className?: string;
+  onExpandedChange?: (ids: string[]) => void;
+
+  /* filtering */
+  /** Shows only matching nodes and their ancestors, auto-expanded. */
+  filter?: string;
+
+  /* presentation */
+  size?: TreeViewSize;
+  /** Vertical guide lines marking each level of nesting. */
+  showGuides?: boolean;
+  /** Indentation per level, in px. */
+  indent?: number;
+  emptyMessage?: React.ReactNode;
+
+  classNames?: SlotClassNames<TreeViewSlot>;
 }
 
-export const TreeView = React.forwardRef<HTMLDivElement, TreeViewProps>(
-  ({ nodes, selectedId, onSelect, defaultExpandedIds = [], className }, ref) => {
-    const [expandedIds, setExpandedIds] = React.useState<Set<string>>(new Set(defaultExpandedIds));
+/* ── default glyphs ── */
+const Chevron = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={cn('h-3 w-3', className)}>
+    <path d="m9 5 7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+const FolderGlyph = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className}>
+    <path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 19H4.5A1.5 1.5 0 0 1 3 17.5v-11Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+  </svg>
+);
+const FileGlyph = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className}>
+    <path d="M6 3.5h7L18.5 9v11.5A1 1 0 0 1 17.5 21h-11a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    <path d="M13 3.5V9h5.5" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+  </svg>
+);
 
-    const toggleExpand = (id: string) => {
-      setExpandedIds((prev) => {
-        const next = new Set(prev);
-        if (next.has(id)) {
-          next.delete(id);
-        } else {
-          next.add(id);
-        }
-        return next;
-      });
-    };
+/** Wraps the matched run of a plain-text label so it can be highlighted. */
+function highlight(label: React.ReactNode, query: string) {
+  if (!query.trim() || typeof label !== 'string') return label;
+  const i = label.toLowerCase().indexOf(query.trim().toLowerCase());
+  if (i === -1) return label;
+  return (
+    <>
+      {label.slice(0, i)}
+      <mark className={matchBase}>{label.slice(i, i + query.trim().length)}</mark>
+      {label.slice(i + query.trim().length)}
+    </>
+  );
+}
 
-    const renderNode = (node: TreeNode, depth: number = 0) => {
-      const hasChildren = node.children && node.children.length > 0;
-      const isExpanded = expandedIds.has(node.id);
-      const isSelected = selectedId === node.id;
+export const TreeView = React.forwardRef<HTMLUListElement, TreeViewProps>(
+  (
+    {
+      nodes,
+      selectionMode = 'single',
+      selectedIds,
+      defaultSelectedIds = [],
+      onSelectionChange,
+      cascadeSelection = true,
+      expandedIds,
+      defaultExpandedIds = [],
+      onExpandedChange,
+      filter = '',
+      size = 'md',
+      showGuides = true,
+      indent = 16,
+      emptyMessage = 'No matches.',
+      className,
+      classNames,
+      ...props
+    },
+    ref
+  ) => {
+    const t = useTreeView({
+      nodes,
+      selectionMode,
+      cascadeSelection,
+      selectedIds,
+      defaultSelectedIds,
+      onSelectionChange,
+      expandedIds,
+      defaultExpandedIds,
+      onExpandedChange,
+      filter,
+    });
+
+    const renderNode = (flat: FlatNode) => {
+      const { node, level, expandable, expanded, index, siblingCount } = flat;
+      const selected = t.selected.includes(node.id);
+      const focused = t.activeId === node.id;
+      const indeterminate = t.isIndeterminate(node);
 
       return (
-        <div key={node.id} className={treeItemStyles()}>
+        <li
+          key={node.id}
+          role="treeitem"
+          aria-expanded={expandable ? expanded : undefined}
+          aria-selected={selectionMode === 'none' ? undefined : selected}
+          aria-disabled={node.disabled || undefined}
+          aria-level={level + 1}
+          aria-posinset={index}
+          aria-setsize={siblingCount}
+          data-slot="item"
+          className={cn('relative', classNames?.item)}
+        >
+          {/* guides for each ancestor level */}
+          {showGuides &&
+            Array.from({ length: level }, (_, i) => (
+              <span
+                key={i}
+                aria-hidden="true"
+                className={guideBase}
+                style={{ left: i * indent + indent / 2 }}
+              />
+            ))}
+
           <div
-            className={treeNodeStyles({ active: isSelected })}
-            style={{ paddingLeft: `${depth * 12 + 8}px` }}
+            data-slot="node"
+            data-selected={selected || undefined}
+            tabIndex={focused ? 0 : -1}
+            onFocus={() => t.setFocusedId(node.id)}
             onClick={() => {
-              onSelect?.(node.id);
-              if (hasChildren) toggleExpand(node.id);
+              if (node.disabled) return;
+              t.setFocusedId(node.id);
+              // Selecting and expanding are separate actions: clicking the row
+              // selects it, the chevron expands it.
+              if (selectionMode === 'none' && expandable) t.toggleExpanded(node.id);
+              else t.select(node);
             }}
+            style={{ paddingLeft: level * indent + 4 }}
+            className={cn(
+              nodeVariants({ size, selected, disabled: node.disabled, focused }),
+              classNames?.node
+            )}
           >
-            {hasChildren && (
-              <span className={treeExpanderStyles({ expanded: isExpanded })}>
-                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="h-3 w-3">
-                  <path d="M6.1584 3.13508C6.35985 2.94637 6.67627 2.95642 6.86511 3.15788L10.6151 7.15788C10.7954 7.3502 10.7954 7.64949 10.6151 7.84182L6.86511 11.8418C6.67627 12.0433 6.35985 12.0533 6.1584 11.8646C5.95694 11.6759 5.94689 11.3595 6.13561 11.158L9.565 7.49985L6.13561 3.84182C5.94689 3.64036 5.95694 3.32394 6.1584 3.13508Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
-                </svg>
+            {expandable ? (
+              <button
+                type="button"
+                tabIndex={-1}
+                aria-label={expanded ? 'Collapse' : 'Expand'}
+                data-slot="expander"
+                onClick={(e) => { e.stopPropagation(); t.toggleExpanded(node.id); }}
+                className={cn(expanderVariants({ size, expanded }), classNames?.expander)}
+              >
+                <Chevron />
+              </button>
+            ) : (
+              <span className={cn(expanderVariants({ size }), 'pointer-events-none opacity-0')} aria-hidden="true" />
+            )}
+
+            {selectionMode === 'checkbox' && (
+              <input
+                type="checkbox"
+                tabIndex={-1}
+                aria-label={typeof node.label === 'string' ? node.label : 'Select node'}
+                data-slot="checkbox"
+                className={cn(checkboxBase, classNames?.checkbox)}
+                checked={selected}
+                disabled={node.disabled}
+                ref={(el) => { if (el) el.indeterminate = indeterminate; }}
+                onClick={(e) => e.stopPropagation()}
+                onChange={() => t.select(node)}
+              />
+            )}
+
+            <span data-slot="icon" className={cn(iconVariants({ size }), classNames?.icon)}>
+              {node.icon ?? (expandable ? <FolderGlyph className="h-full w-full" /> : <FileGlyph className="h-full w-full" />)}
+            </span>
+
+            <span data-slot="label" className={cn(labelBase, classNames?.label)}>
+              {highlight(node.label, filter)}
+            </span>
+
+            {node.trailing && (
+              <span data-slot="trailing" className={cn(trailingBase, classNames?.trailing)}>
+                {node.trailing}
               </span>
             )}
-            {!hasChildren && <span className="w-4" />}
-            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="h-4 w-4 text-veil-text-muted">
-              {hasChildren ? (
-                <path d="M3 2.5C3 2.22386 3.22386 2 3.5 2H9.08579C9.21839 2 9.34557 2.05268 9.43934 2.14645L11.8536 4.56066C11.9473 4.65443 12 4.78161 12 4.91421V12.5C12 12.7761 11.7761 13 11.5 13H3.5C3.22386 13 3 12.7761 3 12.5V2.5ZM3.5 3V12H11V5H8.5C8.22386 5 8 4.77614 8 4.5V3H3.5ZM9 3.70711V4H10.2929L9 3.70711Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
-              ) : (
-                <path d="M3 2.5C3 2.22386 3.22386 2 3.5 2H9.08579C9.21839 2 9.34557 2.05268 9.43934 2.14645L11.8536 4.56066C11.9473 4.65443 12 4.78161 12 4.91421V12.5C12 12.7761 11.7761 13 11.5 13H3.5C3.22386 13 3 12.7761 3 12.5V2.5ZM3.5 3V12H11V5H8.5C8.22386 5 8 4.77614 8 4.5V3H3.5ZM9 3.70711V4H10.2929L9 3.70711Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
-              )}
-            </svg>
-            <span className="truncate">{node.label}</span>
           </div>
-          {hasChildren && isExpanded && (
-            <div className={treeChildrenStyles()}>
-              {node.children!.map((child) => renderNode(child, depth + 1))}
-            </div>
-          )}
-        </div>
+
+          {expanded && node.children?.length ? (
+            <ul role="group" data-slot="children" className={classNames?.children}>
+              {t.flat
+                .filter((f) => f.parentId === node.id)
+                .map((child) => renderNode(child))}
+            </ul>
+          ) : null}
+        </li>
       );
     };
 
     return (
-      <div ref={ref} className={treeStyles(className)}>
-        {nodes.map((node) => renderNode(node))}
-      </div>
+      <ul
+        ref={ref}
+        role="tree"
+        aria-multiselectable={selectionMode === 'multiple' || selectionMode === 'checkbox' || undefined}
+        data-slot="base"
+        onKeyDown={t.handleKeyDown}
+        className={cn(treeRootVariants({ size }), classNames?.base, className)}
+        {...props}
+      >
+        {t.flat.length === 0 ? (
+          <li data-slot="empty" className={cn(emptyBase, classNames?.empty)}>
+            {emptyMessage}
+          </li>
+        ) : (
+          t.flat.filter((f) => f.parentId === null).map((f) => renderNode(f))
+        )}
+      </ul>
     );
   }
 );

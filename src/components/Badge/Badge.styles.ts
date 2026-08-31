@@ -6,7 +6,7 @@ export const badgeVariants = cva(
     variants: {
       variant: {
         default: 'border-transparent bg-veil-accent text-veil-accent-ink',
-        secondary: 'border-transparent bg-veil-text-primary/[0.1] text-veil-text-muted',
+        secondary: 'border-transparent bg-veil-accent-secondary text-veil-accent-ink',
         outline: 'border-veil-border text-veil-text-secondary',
         success: 'border-transparent bg-veil-success/10 text-veil-success',
         warning: 'border-transparent bg-veil-warning/10 text-veil-warning',

@@ -1,25 +1,67 @@
-"use client";
+'use client';
+
 import * as React from 'react';
 import {
-  fileUploadDropzoneStyles,
-  fileUploadListStyles,
-  fileUploadItemStyles,
-  fileUploadRemoveStyles,
+  dropzoneVariants, iconVariants, titleVariants, hintVariants,
+  listBase, gridBase, itemBase, gridItemBase, thumbBase, gridThumbBase,
+  fileNameBase, fileSizeBase, removeBase, errorBase,
+  type FileUploadSize,
 } from './FileUpload.styles';
+import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type { FileUploadSize } from './FileUpload.styles';
 
 export interface FileUploadFile {
   id: string;
   name: string;
   size: number;
+  type: string;
+  /** The underlying File, when it came from the picker or a drop. */
+  file?: File;
+  /** Object URL for image previews — revoked automatically on removal. */
+  previewUrl?: string;
 }
 
-export interface FileUploadProps extends React.HTMLAttributes<HTMLDivElement> {
+export type FileRejectionReason = 'type' | 'size' | 'count';
+export interface FileRejection {
+  file: File;
+  reason: FileRejectionReason;
+}
+
+export type FileUploadPreview = 'none' | 'list' | 'grid';
+
+export type FileUploadSlot =
+  | 'base' | 'dropzone' | 'icon' | 'title' | 'hint' | 'input'
+  | 'list' | 'item' | 'thumb' | 'fileName' | 'fileSize' | 'remove' | 'error';
+
+export interface FileUploadProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onError' | 'title'> {
   files?: FileUploadFile[];
   onFilesChange?: (files: FileUploadFile[]) => void;
+  /** Called with anything rejected by `accept`, `maxSize` or `maxFiles`. */
+  onReject?: (rejections: FileRejection[]) => void;
+
   accept?: string;
   multiple?: boolean;
   maxSize?: number;
+  maxFiles?: number;
   disabled?: boolean;
+
+  /** Glyph shown in the dropzone. */
+  icon?: React.ReactNode;
+  /** Headline inside the dropzone. Shadows the native `title` attribute. */
+  title?: React.ReactNode;
+  hint?: React.ReactNode;
+  size?: FileUploadSize;
+  /** Dropzone height — a number (px), any CSS length, or `'auto'`. */
+  height?: number | string;
+  /** Dropzone width. Defaults to filling its container. */
+  width?: number | string;
+  /** How accepted files are listed. `grid` shows image thumbnails. */
+  preview?: FileUploadPreview;
+
+  classNames?: SlotClassNames<FileUploadSlot>;
 }
 
 function formatSize(bytes: number): string {
@@ -28,108 +70,240 @@ function formatSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+/** Matches a File against an `accept` string such as `image/*,.pdf`. */
+function matchesAccept(file: File, accept?: string): boolean {
+  if (!accept) return true;
+  const name = file.name.toLowerCase();
+  return accept.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean).some((rule) => {
+    if (rule.startsWith('.')) return name.endsWith(rule);
+    if (rule.endsWith('/*')) return file.type.startsWith(rule.slice(0, -1));
+    return file.type === rule;
+  });
+}
+
+const DefaultIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className}>
+    <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M3.5 15v3A2.5 2.5 0 0 0 6 20.5h12a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+  </svg>
+);
+
 export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
   (
     {
       files: controlledFiles,
       onFilesChange,
+      onReject,
       accept,
       multiple = false,
       maxSize,
-      disabled,
+      maxFiles,
+      disabled = false,
+      icon,
+      title = 'Click or drag files to upload',
+      hint,
+      size = 'md',
+      height,
+      width,
+      preview = 'list',
       className,
+      classNames,
+      style,
       ...props
     },
     ref
   ) => {
     const isControlled = controlledFiles !== undefined;
     const [internalFiles, setInternalFiles] = React.useState<FileUploadFile[]>([]);
-    const [isDragActive, setIsDragActive] = React.useState(false);
+    const [dragActive, setDragActive] = React.useState(false);
+    const [error, setError] = React.useState<string | null>(null);
     const inputRef = React.useRef<HTMLInputElement>(null);
 
     const files = isControlled ? controlledFiles : internalFiles;
 
-    const addFiles = (newFiles: FileList | null) => {
-      if (!newFiles) return;
-      const added: FileUploadFile[] = [];
-      Array.from(newFiles).forEach((file) => {
-        if (maxSize && file.size > maxSize) return;
-        added.push({ id: Math.random().toString(36).slice(2, 9), name: file.name, size: file.size });
-      });
-      const next = multiple ? [...files, ...added] : added;
+    // Object URLs must be released or the page leaks memory.
+    const createdUrls = React.useRef<string[]>([]);
+    React.useEffect(
+      () => () => { for (const url of createdUrls.current) URL.revokeObjectURL(url); },
+      []
+    );
+
+    const commit = (next: FileUploadFile[]) => {
       if (!isControlled) setInternalFiles(next);
       onFilesChange?.(next);
+    };
+
+    const addFiles = (incoming: FileList | null) => {
+      if (!incoming || disabled) return;
+      const accepted: FileUploadFile[] = [];
+      const rejected: FileRejection[] = [];
+
+      for (const file of Array.from(incoming)) {
+        // Drops bypass the input's own `accept`, so it is enforced here too.
+        if (!matchesAccept(file, accept)) { rejected.push({ file, reason: 'type' }); continue; }
+        if (maxSize && file.size > maxSize) { rejected.push({ file, reason: 'size' }); continue; }
+
+        const isImage = file.type.startsWith('image/');
+        const previewUrl = isImage && preview !== 'none' ? URL.createObjectURL(file) : undefined;
+        if (previewUrl) createdUrls.current.push(previewUrl);
+
+        accepted.push({
+          id: `${file.name}-${file.size}-${Math.random().toString(36).slice(2, 8)}`,
+          name: file.name,
+          size: file.size,
+          type: file.type,
+          file,
+          previewUrl,
+        });
+      }
+
+      let next = multiple ? [...files, ...accepted] : accepted.slice(0, 1);
+      if (maxFiles && next.length > maxFiles) {
+        for (const extra of next.slice(maxFiles)) {
+          if (extra.file) rejected.push({ file: extra.file, reason: 'count' });
+        }
+        next = next.slice(0, maxFiles);
+      }
+
+      if (rejected.length) {
+        const reason = rejected[0].reason;
+        setError(
+          reason === 'type' ? `Only ${accept} files are allowed.`
+          : reason === 'size' ? `Files must be under ${formatSize(maxSize ?? 0)}.`
+          : `You can upload at most ${maxFiles} file${maxFiles === 1 ? '' : 's'}.`
+        );
+        onReject?.(rejected);
+      } else {
+        setError(null);
+      }
+
+      commit(next);
     };
 
     const removeFile = (id: string) => {
-      const next = files.filter((f) => f.id !== id);
-      if (!isControlled) setInternalFiles(next);
-      onFilesChange?.(next);
+      const target = files.find((f) => f.id === id);
+      if (target?.previewUrl) {
+        URL.revokeObjectURL(target.previewUrl);
+        createdUrls.current = createdUrls.current.filter((u) => u !== target.previewUrl);
+      }
+      commit(files.filter((f) => f.id !== id));
+      setError(null);
     };
 
-    const handleDragOver = (e: React.DragEvent) => {
-      e.preventDefault();
-      setIsDragActive(true);
-    };
+    const open = () => { if (!disabled) inputRef.current?.click(); };
 
-    const handleDragLeave = () => {
-      setIsDragActive(false);
-    };
-
-    const handleDrop = (e: React.DragEvent) => {
-      e.preventDefault();
-      setIsDragActive(false);
-      if (!disabled) addFiles(e.dataTransfer.files);
-    };
+    const state = disabled ? 'disabled' : dragActive ? 'active' : error ? 'error' : 'idle';
+    const resolvedHint =
+      hint ?? [accept && `Accepts ${accept}`, maxSize && `up to ${formatSize(maxSize)}`]
+        .filter(Boolean).join(' · ') ?? undefined;
 
     return (
-      <div ref={ref} className={className} {...props}>
+      <div
+        ref={ref}
+        data-slot="base"
+        className={cn('w-full', classNames?.base, className)}
+        style={{ ...style, width }}
+        {...props}
+      >
         <div
-          className={fileUploadDropzoneStyles({ isDragActive })}
-          onDragOver={handleDragOver}
-          onDragLeave={handleDragLeave}
-          onDrop={handleDrop}
-          onClick={() => !disabled && inputRef.current?.click()}
+          data-slot="dropzone"
+          data-drag-active={dragActive || undefined}
           role="button"
           tabIndex={disabled ? -1 : 0}
+          aria-disabled={disabled || undefined}
+          aria-label={typeof title === 'string' ? title : 'Upload files'}
+          onClick={open}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+          }}
+          onDragOver={(e) => { e.preventDefault(); if (!disabled) setDragActive(true); }}
+          onDragLeave={() => setDragActive(false)}
+          onDrop={(e) => { e.preventDefault(); setDragActive(false); addFiles(e.dataTransfer.files); }}
+          style={height === 'auto' ? undefined : { height }}
+          className={cn(dropzoneVariants({ size, state, clickable: !disabled }), classNames?.dropzone)}
         >
-          <svg width="24" height="24" viewBox="0 0 15 15" fill="none" className="mb-2 text-veil-text-muted">
-            <path d="M7.81815 1.53032C7.70118 1.42798 7.52973 1.42798 7.41277 1.53032L1.79543 6.53032C1.67846 6.63266 1.67846 6.7995 1.79543 6.90184L2.35366 7.39112C2.47062 7.49346 2.64207 7.49346 2.75904 7.39112L6.62851 4.03661V11.25C6.62851 11.3881 6.74056 11.5 6.8789 11.5H7.71224C7.85058 11.5 7.96263 11.3881 7.96263 11.25V4.03661L11.8321 7.39112C11.9491 7.49346 12.1205 7.49346 12.2375 7.39112L12.7957 6.90184C12.9127 6.7995 12.9127 6.63266 12.7957 6.53032L7.17839 1.53032H7.81815Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
-            <path d="M1.5 10C1.22386 10 1 10.2239 1 10.5V12.5C1 13.3284 1.67157 14 2.5 14H12.5C13.3284 14 14 13.3284 14 12.5V10.5C14 10.2239 13.7761 10 13.5 10H12.5C12.2239 10 12 10.2239 12 10.5V12H3V10.5C3 10.2239 2.77614 10 2.5 10H1.5Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
-          </svg>
-          <p className="text-sm text-veil-text-secondary font-medium">Click or drag files to upload</p>
-          <p className="text-xs text-veil-text-muted mt-1">{maxSize ? `Max ${formatSize(maxSize)}` : 'Any size'}</p>
+          <span data-slot="icon" className={cn(iconVariants({ size }), classNames?.icon)}>
+            {icon ?? <DefaultIcon className="h-full w-full" />}
+          </span>
+          <p data-slot="title" className={cn(titleVariants({ size }), classNames?.title)}>{title}</p>
+          {resolvedHint && (
+            <p data-slot="hint" className={cn(hintVariants({ size }), classNames?.hint)}>{resolvedHint}</p>
+          )}
+
           <input
             ref={inputRef}
             type="file"
+            data-slot="input"
+            className={cn('hidden', classNames?.input)}
             accept={accept}
             multiple={multiple}
             disabled={disabled}
-            className="hidden"
-            onChange={(e) => addFiles(e.target.files)}
+            onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }}
           />
         </div>
-        {files.length > 0 && (
-          <div className={fileUploadListStyles()}>
-            {files.map((file) => (
-              <div key={file.id} className={fileUploadItemStyles()}>
-                <div className="flex items-center min-w-0">
-                  <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="h-4 w-4 text-veil-text-muted mr-2 flex-shrink-0">
-                    <path d="M3 2.5C3 2.22386 3.22386 2 3.5 2H9.08579C9.21839 2 9.34557 2.05268 9.43934 2.14645L11.8536 4.56066C11.9473 4.65443 12 4.78161 12 4.91421V12.5C12 12.7761 11.7761 13 11.5 13H3.5C3.22386 13 3 12.7761 3 12.5V2.5Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
-                  </svg>
-                  <span className="text-sm text-veil-text-primary truncate">{file.name}</span>
-                  <span className="text-xs text-veil-text-muted ml-2 flex-shrink-0">{formatSize(file.size)}</span>
-                </div>
-                <button
-                  type="button"
-                  className={fileUploadRemoveStyles()}
-                  onClick={() => removeFile(file.id)}
-                  aria-label={`Remove ${file.name}`}
-                >
-                  <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="h-3 w-3">
-                    <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
-                  </svg>
-                </button>
+
+        {error && (
+          <p role="alert" data-slot="error" className={cn(errorBase, classNames?.error)}>{error}</p>
+        )}
+
+        {preview !== 'none' && files.length > 0 && (
+          <div
+            data-slot="list"
+            className={cn(preview === 'grid' ? gridBase : listBase, classNames?.list)}
+          >
+            {files.map((f) => (
+              <div
+                key={f.id}
+                data-slot="item"
+                className={cn(preview === 'grid' ? gridItemBase : itemBase, classNames?.item)}
+              >
+                {f.previewUrl ? (
+                  <img
+                    src={f.previewUrl}
+                    alt={f.name}
+                    data-slot="thumb"
+                    className={cn(preview === 'grid' ? gridThumbBase : thumbBase, classNames?.thumb)}
+                  />
+                ) : preview === 'list' ? (
+                  <span data-slot="thumb" className={cn(thumbBase, 'flex items-center justify-center bg-veil-surface-3 text-veil-text-muted', classNames?.thumb)}>
+                    <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4">
+                      <path d="M6 3.5h7L18.5 9v11.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                      <path d="M13 3.5V9h5.5" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                ) : null}
+
+                {preview === 'list' ? (
+                  <>
+                    <span data-slot="fileName" className={cn(fileNameBase, 'min-w-0 flex-1', classNames?.fileName)}>{f.name}</span>
+                    <span data-slot="fileSize" className={cn(fileSizeBase, classNames?.fileSize)}>{formatSize(f.size)}</span>
+                    <button
+                      type="button" data-slot="remove" aria-label={`Remove ${f.name}`}
+                      onClick={() => removeFile(f.id)}
+                      className={cn(removeBase, classNames?.remove)}
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5">
+                        <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                      </svg>
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <div className="px-2 py-1.5">
+                      <p data-slot="fileName" className={cn(fileNameBase, 'text-xs', classNames?.fileName)}>{f.name}</p>
+                      <p data-slot="fileSize" className={cn(fileSizeBase, classNames?.fileSize)}>{formatSize(f.size)}</p>
+                    </div>
+                    <button
+                      type="button" data-slot="remove" aria-label={`Remove ${f.name}`}
+                      onClick={() => removeFile(f.id)}
+                      className={cn(removeBase, 'absolute right-1 top-1 bg-veil-surface/80 opacity-0 backdrop-blur-sm transition-opacity group-hover/file:opacity-100', classNames?.remove)}
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5">
+                        <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                      </svg>
+                    </button>
+                  </>
+                )}
               </div>
             ))}
           </div>

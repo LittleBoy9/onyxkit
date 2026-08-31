@@ -48,7 +48,7 @@ export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps &
 
     return (
       <DropdownMenuContext.Provider value={{ open, onOpenChange: handleOpenChange }}>
-        <div ref={ref} className={cn('relative inline-block', className)} {...props}>
+        <div ref={ref} data-slot="base" className={cn('relative inline-block', className)} {...props}>
           {children}
         </div>
       </DropdownMenuContext.Provider>
@@ -69,7 +69,7 @@ export const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, DropdownM
         type="button"
         aria-expanded={open}
         aria-haspopup="menu"
-        className={dropdownMenuTriggerStyles(className)}
+        data-slot="trigger" className={dropdownMenuTriggerStyles(className)}
         onClick={(e) => {
           onOpenChange(!open);
           onClick?.(e);
@@ -113,7 +113,7 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
       <div
         ref={contentRef}
         role="menu"
-        className={cn('absolute top-full left-0 mt-1', dropdownMenuContentStyles(className))}
+        data-slot="content" className={cn('absolute top-full left-0 mt-1', dropdownMenuContentStyles(className))}
         {...props}
       >
         {children}
@@ -135,11 +135,11 @@ export const DropdownMenuItem = React.forwardRef<HTMLDivElement, DropdownMenuIte
         ref={ref}
         role="menuitem"
         data-disabled={disabled || undefined}
-        className={dropdownMenuItemStyles(className)}
+        data-slot="item" className={dropdownMenuItemStyles(className)}
         {...props}
       >
         {children}
-        {shortcut && <span className={dropdownMenuShortcutStyles()}>{shortcut}</span>}
+        {shortcut && <span data-slot="shortcut" className={dropdownMenuShortcutStyles()}>{shortcut}</span>}
       </div>
     );
   }
@@ -150,7 +150,7 @@ export interface DropdownMenuSeparatorProps extends React.HTMLAttributes<HTMLDiv
 
 export const DropdownMenuSeparator = React.forwardRef<HTMLDivElement, DropdownMenuSeparatorProps>(
   ({ className, ...props }, ref) => {
-    return <div ref={ref} role="separator" className={dropdownMenuSeparatorStyles(className)} {...props} />;
+    return <div ref={ref} role="separator" data-slot="separator" className={dropdownMenuSeparatorStyles(className)} {...props} />;
   }
 );
 DropdownMenuSeparator.displayName = 'DropdownMenuSeparator';
@@ -159,7 +159,7 @@ export interface DropdownMenuLabelProps extends React.HTMLAttributes<HTMLDivElem
 
 export const DropdownMenuLabel = React.forwardRef<HTMLDivElement, DropdownMenuLabelProps>(
   ({ className, ...props }, ref) => {
-    return <div ref={ref} className={dropdownMenuLabelStyles(className)} {...props} />;
+    return <div ref={ref} data-slot="label" className={dropdownMenuLabelStyles(className)} {...props} />;
   }
 );
 DropdownMenuLabel.displayName = 'DropdownMenuLabel';

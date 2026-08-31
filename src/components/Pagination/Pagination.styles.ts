@@ -6,7 +6,7 @@ export const paginationItemVariants = cva(
     variants: {
       variant: {
         default: 'text-veil-text-secondary hover:bg-veil-text-primary/[0.05] hover:text-veil-text-primary',
-        active: 'bg-veil-accent text-veil-accent-ink hover:bg-veil-accent/90',
+        active: 'bg-veil-accent text-veil-accent-ink hover:bg-veil-accent-hover',
         outline: 'border border-veil-border-strong text-veil-text-secondary hover:bg-veil-text-primary/[0.05] hover:text-veil-text-primary hover:border-veil-border-strong',
       },
     },

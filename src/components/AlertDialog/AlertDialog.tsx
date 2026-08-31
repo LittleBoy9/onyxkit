@@ -1,5 +1,6 @@
 "use client";
 import * as React from 'react';
+import type { SlotClassNames } from '../../utils/slots';
 import { createPortal } from 'react-dom';
 import {
   alertOverlayStyles,
@@ -60,10 +61,15 @@ export const AlertDialogTrigger = React.forwardRef<HTMLButtonElement, AlertDialo
 );
 AlertDialogTrigger.displayName = 'AlertDialogTrigger';
 
-export interface AlertDialogContentProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type AlertDialogContentSlot = 'base' | 'overlay' | 'content';
+
+export interface AlertDialogContentProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Per-slot class overrides. `content` also merges with `className`. */
+  classNames?: SlotClassNames<AlertDialogContentSlot>;
+}
 
 export const AlertDialogContent = React.forwardRef<HTMLDivElement, AlertDialogContentProps>(
-  ({ children, className, ...props }, ref) => {
+  ({ children, className, classNames, ...props }, ref) => {
     const { open, onOpenChange } = useAlertDialog();
 
     React.useEffect(() => {
@@ -85,9 +91,10 @@ export const AlertDialogContent = React.forwardRef<HTMLDivElement, AlertDialogCo
     if (!open) return null;
 
     return createPortal(
-      <div className="fixed inset-0 z-50 flex items-center justify-center">
+      <div data-slot="base" className={cn('fixed inset-0 z-50 flex items-center justify-center', classNames?.base)}>
         <div
-          className={alertOverlayStyles()}
+          data-slot="overlay"
+          className={cn(alertOverlayStyles(), classNames?.overlay)}
           onClick={() => onOpenChange(false)}
           aria-hidden="true"
         />
@@ -95,7 +102,8 @@ export const AlertDialogContent = React.forwardRef<HTMLDivElement, AlertDialogCo
           ref={ref}
           role="alertdialog"
           aria-modal="true"
-          className={alertContentStyles(className)}
+          data-slot="content"
+          className={alertContentStyles(cn(classNames?.content, className))}
           onClick={(e) => e.stopPropagation()}
           {...props}
         >
@@ -112,7 +120,7 @@ export interface AlertDialogHeaderProps extends React.HTMLAttributes<HTMLDivElem
 
 export const AlertDialogHeader = React.forwardRef<HTMLDivElement, AlertDialogHeaderProps>(
   ({ className, ...props }, ref) => {
-    return <div ref={ref} className={cn(headerBase, className)} {...props} />;
+    return <div ref={ref} data-slot="header" className={cn(headerBase, className)} {...props} />;
   }
 );
 AlertDialogHeader.displayName = 'AlertDialogHeader';
@@ -121,7 +129,7 @@ export interface AlertDialogTitleProps extends React.HTMLAttributes<HTMLHeadingE
 
 export const AlertDialogTitle = React.forwardRef<HTMLHeadingElement, AlertDialogTitleProps>(
   ({ className, ...props }, ref) => {
-    return <h2 ref={ref} className={cn(titleBase, className)} {...props} />;
+    return <h2 ref={ref} data-slot="title" className={cn(titleBase, className)} {...props} />;
   }
 );
 AlertDialogTitle.displayName = 'AlertDialogTitle';
@@ -130,7 +138,7 @@ export interface AlertDialogDescriptionProps extends React.HTMLAttributes<HTMLPa
 
 export const AlertDialogDescription = React.forwardRef<HTMLParagraphElement, AlertDialogDescriptionProps>(
   ({ className, ...props }, ref) => {
-    return <p ref={ref} className={cn(descriptionBase, className)} {...props} />;
+    return <p ref={ref} data-slot="description" className={cn(descriptionBase, className)} {...props} />;
   }
 );
 AlertDialogDescription.displayName = 'AlertDialogDescription';
@@ -139,7 +147,7 @@ export interface AlertDialogFooterProps extends React.HTMLAttributes<HTMLDivElem
 
 export const AlertDialogFooter = React.forwardRef<HTMLDivElement, AlertDialogFooterProps>(
   ({ className, ...props }, ref) => {
-    return <div ref={ref} className={cn(footerBase, className)} {...props} />;
+    return <div ref={ref} data-slot="footer" className={cn(footerBase, className)} {...props} />;
   }
 );
 AlertDialogFooter.displayName = 'AlertDialogFooter';

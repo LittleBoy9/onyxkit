@@ -10,7 +10,7 @@ import * as React from 'react';
  */
 export type PolymorphicProps<
   C extends React.ElementType = 'div',
-  Props = {}
+  Props = object
 > = Props &
   Omit<React.ComponentPropsWithoutRef<C>, 'as' | keyof Props> & {
     as?: C;

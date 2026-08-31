@@ -13,6 +13,9 @@ import {
   closeButtonBase,
 } from './Sheet.styles';
 import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type SheetSlot = 'base' | 'overlay';
 
 /* ------------------------------------------------------------------ */
 // Context
@@ -38,9 +41,8 @@ export interface SheetProps {
   open: boolean;
   onClose: () => void;
   children: React.ReactNode;
-  classNames?: {
-    overlay?: string;
-  };
+  /** Per-slot class overrides. */
+  classNames?: SlotClassNames<SheetSlot>;
 }
 
 export function Sheet({ open, onClose, children, classNames }: SheetProps) {
@@ -49,6 +51,11 @@ export function Sheet({ open, onClose, children, classNames }: SheetProps) {
 
   React.useEffect(() => {
     if (open) {
+      // transition: the element must mount first, then flip to its visible state
+      // on the next frame so the CSS transition has a starting value to animate
+      // from. There is no render-time equivalent without @starting-style, whose
+      // browser floor is higher than the rest of the library targets.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- enter/exit
       setMounted(true);
       const raf = requestAnimationFrame(() => {
         requestAnimationFrame(() => setVisible(true));
@@ -79,8 +86,9 @@ export function Sheet({ open, onClose, children, classNames }: SheetProps) {
 
   return createPortal(
     <SheetContext.Provider value={{ open, visible, onClose }}>
-      <div className="fixed inset-0 z-50">
+      <div data-slot="base" className={cn('fixed inset-0 z-50', classNames?.base)}>
         <div
+          data-slot="overlay"
           className={cn(
             overlayBase,
             'transition-opacity duration-veil-slow',
@@ -110,6 +118,7 @@ export const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
     return (
       <div
         ref={ref}
+        data-slot="content"
         role="dialog"
         aria-modal="true"
         className={cn(
@@ -133,7 +142,7 @@ export interface SheetHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
 export const SheetHeader = React.forwardRef<HTMLDivElement, SheetHeaderProps>(
   ({ className, ...props }, ref) => {
     useSheet();
-    return <div ref={ref} className={cn(headerBase, className)} {...props} />;
+    return <div ref={ref} data-slot="header" className={cn(headerBase, className)} {...props} />;
   }
 );
 SheetHeader.displayName = 'SheetHeader';
@@ -146,7 +155,7 @@ export interface SheetTitleProps extends React.HTMLAttributes<HTMLHeadingElement
 export const SheetTitle = React.forwardRef<HTMLHeadingElement, SheetTitleProps>(
   ({ className, ...props }, ref) => {
     useSheet();
-    return <h2 ref={ref} className={cn(titleBase, className)} {...props} />;
+    return <h2 ref={ref} data-slot="title" className={cn(titleBase, className)} {...props} />;
   }
 );
 SheetTitle.displayName = 'SheetTitle';
@@ -159,7 +168,7 @@ export interface SheetDescriptionProps extends React.HTMLAttributes<HTMLParagrap
 export const SheetDescription = React.forwardRef<HTMLParagraphElement, SheetDescriptionProps>(
   ({ className, ...props }, ref) => {
     useSheet();
-    return <p ref={ref} className={cn(descriptionBase, className)} {...props} />;
+    return <p ref={ref} data-slot="description" className={cn(descriptionBase, className)} {...props} />;
   }
 );
 SheetDescription.displayName = 'SheetDescription';
@@ -172,7 +181,7 @@ export interface SheetFooterProps extends React.HTMLAttributes<HTMLDivElement> {
 export const SheetFooter = React.forwardRef<HTMLDivElement, SheetFooterProps>(
   ({ className, ...props }, ref) => {
     useSheet();
-    return <div ref={ref} className={cn(footerBase, className)} {...props} />;
+    return <div ref={ref} data-slot="footer" className={cn(footerBase, className)} {...props} />;
   }
 );
 SheetFooter.displayName = 'SheetFooter';
@@ -191,6 +200,7 @@ export const SheetClose = React.forwardRef<HTMLButtonElement, SheetCloseProps>(
       <button
         ref={ref}
         type="button"
+        data-slot="close"
         className={cn(closeButtonBase, className)}
         onClick={() => {
           onClose?.();

@@ -11,6 +11,9 @@ import {
   drawerPanelStyles,
 } from './Drawer.styles';
 import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type DrawerSlot = 'base' | 'overlay' | 'panel';
 
 /* ------------------------------------------------------------------ */
 // Drawer
@@ -20,10 +23,8 @@ export interface DrawerProps {
   onClose: () => void;
   children: React.ReactNode;
   side?: 'top' | 'right' | 'bottom' | 'left';
-  classNames?: {
-    overlay?: string;
-    panel?: string;
-  };
+  /** Per-slot class overrides. */
+  classNames?: SlotClassNames<DrawerSlot>;
 }
 
 const closedTransforms: Record<string, string> = {
@@ -39,6 +40,11 @@ export function Drawer({ open, onClose, children, side = 'right', classNames }: 
 
   React.useEffect(() => {
     if (open) {
+      // transition: the element must mount first, then flip to its visible state
+      // on the next frame so the CSS transition has a starting value to animate
+      // from. There is no render-time equivalent without @starting-style, whose
+      // browser floor is higher than the rest of the library targets.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- enter/exit
       setMounted(true);
       const raf = requestAnimationFrame(() => {
         requestAnimationFrame(() => setVisible(true));
@@ -68,8 +74,9 @@ export function Drawer({ open, onClose, children, side = 'right', classNames }: 
   if (!mounted) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50">
+    <div data-slot="base" className={cn('fixed inset-0 z-50', classNames?.base)}>
       <div
+        data-slot="overlay"
         className={cn(
           overlayBase,
           'transition-opacity duration-veil-slow',
@@ -80,6 +87,7 @@ export function Drawer({ open, onClose, children, side = 'right', classNames }: 
         aria-hidden="true"
       />
       <div
+        data-slot="panel"
         role="dialog"
         aria-modal="true"
         className={cn(
@@ -103,7 +111,7 @@ export interface DrawerHeaderProps extends React.HTMLAttributes<HTMLDivElement> 
 
 export const DrawerHeader = React.forwardRef<HTMLDivElement, DrawerHeaderProps>(
   ({ className, ...props }, ref) => {
-    return <div ref={ref} className={cn(headerBase, className)} {...props} />;
+    return <div ref={ref} data-slot="header" className={cn(headerBase, className)} {...props} />;
   }
 );
 DrawerHeader.displayName = 'DrawerHeader';
@@ -115,7 +123,7 @@ export interface DrawerTitleProps extends React.HTMLAttributes<HTMLHeadingElemen
 
 export const DrawerTitle = React.forwardRef<HTMLHeadingElement, DrawerTitleProps>(
   ({ className, ...props }, ref) => {
-    return <h2 ref={ref} className={cn(titleBase, className)} {...props} />;
+    return <h2 ref={ref} data-slot="title" className={cn(titleBase, className)} {...props} />;
   }
 );
 DrawerTitle.displayName = 'DrawerTitle';
@@ -131,6 +139,7 @@ export const DrawerClose = React.forwardRef<HTMLButtonElement, DrawerCloseProps>
       <button
         ref={ref}
         type="button"
+        data-slot="close"
         className={cn(closeBase, className)}
         {...props}
       />

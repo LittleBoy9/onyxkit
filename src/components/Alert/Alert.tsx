@@ -2,20 +2,41 @@ import * as React from 'react';
 import { alertVariants, titleBase, descriptionBase, type AlertVariant } from './Alert.styles';
 export type { AlertVariant } from './Alert.styles';
 import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type AlertSlot = 'base' | 'icon' | 'content';
 
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: AlertVariant;
+  /** Leading icon rendered beside the content. */
+  icon?: React.ReactNode;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<AlertSlot>;
 }
 
 export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
-  ({ variant = 'info', className, ...props }, ref) => {
+  ({ variant = 'info', className, classNames, icon, children, ...props }, ref) => {
     return (
       <div
         ref={ref}
         role="alert"
-        className={alertVariants({ variant, className })}
+        data-slot="base"
+        className={cn(alertVariants({ variant }), icon != null && 'flex gap-3', classNames?.base, className)}
         {...props}
-      />
+      >
+        {icon != null && (
+          <span data-slot="icon" className={cn('shrink-0', classNames?.icon)}>
+            {icon}
+          </span>
+        )}
+        {icon != null ? (
+          <div data-slot="content" className={cn('min-w-0 flex-1', classNames?.content)}>
+            {children}
+          </div>
+        ) : (
+          children
+        )}
+      </div>
     );
   }
 );

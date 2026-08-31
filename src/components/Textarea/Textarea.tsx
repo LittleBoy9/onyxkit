@@ -1,3 +1,4 @@
+'use client';
 import * as React from 'react';
 import { textareaStyles, labelBase, errorTextBase } from './Textarea.styles';
 import { cn } from '../../utils/cn';
