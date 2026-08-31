@@ -9,6 +9,7 @@ import {
   dropdownMenuShortcutStyles,
 } from './DropdownMenu.styles';
 import { cn } from '../../utils/cn';
+import { useMenuKeyboard } from '../../utils/useMenuKeyboard';
 
 export interface DropdownMenuProps {
   children: React.ReactNode;
@@ -20,6 +21,7 @@ export interface DropdownMenuProps {
 interface DropdownMenuContextValue {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  triggerRef: React.MutableRefObject<HTMLButtonElement | null>;
 }
 
 const DropdownMenuContext = React.createContext<DropdownMenuContextValue | null>(null);
@@ -36,6 +38,7 @@ export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps &
   ({ open: controlledOpen, defaultOpen = false, onOpenChange, children, className, ...props }, ref) => {
     const isControlled = controlledOpen !== undefined;
     const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
+    const triggerRef = React.useRef<HTMLButtonElement | null>(null);
 
     const open = isControlled ? controlledOpen : internalOpen;
 
@@ -47,7 +50,7 @@ export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps &
     };
 
     return (
-      <DropdownMenuContext.Provider value={{ open, onOpenChange: handleOpenChange }}>
+      <DropdownMenuContext.Provider value={{ open, onOpenChange: handleOpenChange, triggerRef }}>
         <div ref={ref} data-slot="base" className={cn('relative inline-block', className)} {...props}>
           {children}
         </div>
@@ -61,11 +64,22 @@ export interface DropdownMenuTriggerProps extends React.ButtonHTMLAttributes<HTM
 
 export const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, DropdownMenuTriggerProps>(
   ({ children, className, onClick, ...props }, ref) => {
-    const { open, onOpenChange } = useDropdownMenu();
+    const { open, onOpenChange, triggerRef } = useDropdownMenu();
+
+    // Merged in a stable callback: the menu needs the node to return focus to
+    // it, and the consumer's ref still has to receive it.
+    const setRef = React.useCallback(
+      (node: HTMLButtonElement | null) => {
+        triggerRef.current = node;
+        if (typeof ref === 'function') ref(node);
+        else if (ref) ref.current = node;
+      },
+      [ref, triggerRef]
+    );
 
     return (
       <button
-        ref={ref}
+        ref={setRef}
         type="button"
         aria-expanded={open}
         aria-haspopup="menu"
@@ -73,6 +87,13 @@ export const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, DropdownM
         onClick={(e) => {
           onOpenChange(!open);
           onClick?.(e);
+        }}
+        onKeyDown={(e) => {
+          // Opening from the keyboard should land you on the first item.
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            onOpenChange(true);
+          }
         }}
         {...props}
       >
@@ -87,8 +108,14 @@ export interface DropdownMenuContentProps extends React.HTMLAttributes<HTMLDivEl
 
 export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContentProps>(
   ({ children, className, ...props }, ref) => {
-    const { open, onOpenChange } = useDropdownMenu();
+    const { open, onOpenChange, triggerRef } = useDropdownMenu();
     const contentRef = React.useRef<HTMLDivElement>(null);
+    const { onKeyDown } = useMenuKeyboard({
+      open,
+      containerRef: contentRef,
+      onClose: () => onOpenChange(false),
+      returnFocusRef: triggerRef,
+    });
 
     React.useImperativeHandle(ref, () => contentRef.current!);
 
@@ -113,6 +140,8 @@ export const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenu
       <div
         ref={contentRef}
         role="menu"
+        tabIndex={-1}
+        onKeyDown={onKeyDown}
         data-slot="content" className={cn('absolute top-full left-0 mt-1', dropdownMenuContentStyles(className))}
         {...props}
       >
@@ -129,12 +158,16 @@ export interface DropdownMenuItemProps extends React.HTMLAttributes<HTMLDivEleme
 }
 
 export const DropdownMenuItem = React.forwardRef<HTMLDivElement, DropdownMenuItemProps>(
-  ({ disabled, shortcut, children, className, ...props }, ref) => {
+  ({ disabled, shortcut, children, className, onClick, ...props }, ref) => {
     return (
       <div
         ref={ref}
         role="menuitem"
+        tabIndex={-1}
+        aria-disabled={disabled || undefined}
         data-disabled={disabled || undefined}
+        // A disabled item used to still fire its onClick.
+        onClick={disabled ? undefined : onClick}
         data-slot="item" className={dropdownMenuItemStyles(className)}
         {...props}
       >

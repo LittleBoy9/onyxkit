@@ -10,6 +10,7 @@ import {
   menubarSubTriggerStyles,
   menubarSubContentStyles,
 } from './Menubar.styles';
+import { useMenuKeyboard } from '../../utils/useMenuKeyboard';
 
 export interface MenubarProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
@@ -26,6 +27,7 @@ export function Menubar({ children, className, ...props }: MenubarProps) {
 interface MenuContextValue {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  triggerRef: React.MutableRefObject<HTMLButtonElement | null>;
 }
 
 const MenuContext = React.createContext<MenuContextValue | null>(null);
@@ -43,6 +45,7 @@ export interface MenubarMenuProps {
 export function MenubarMenu({ children }: MenubarMenuProps) {
   const [open, setOpen] = React.useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
+  const triggerRef = React.useRef<HTMLButtonElement | null>(null);
 
   React.useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -55,7 +58,7 @@ export function MenubarMenu({ children }: MenubarMenuProps) {
   }, [open]);
 
   return (
-    <MenuContext.Provider value={{ open, onOpenChange: setOpen }}>
+    <MenuContext.Provider value={{ open, onOpenChange: setOpen, triggerRef }}>
       <div ref={ref} data-slot="menu" className="relative">
         {children}
       </div>
@@ -66,13 +69,30 @@ export function MenubarMenu({ children }: MenubarMenuProps) {
 export interface MenubarTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
 
 export const MenubarTrigger = React.forwardRef<HTMLButtonElement, MenubarTriggerProps>(
-  ({ onClick, ...props }, ref) => {
-    const { open, onOpenChange } = useMenu();
+  ({ onClick, onKeyDown, ...props }, ref) => {
+    const { open, onOpenChange, triggerRef } = useMenu();
+    const setRef = React.useCallback(
+      (node: HTMLButtonElement | null) => {
+        triggerRef.current = node;
+        if (typeof ref === 'function') ref(node);
+        else if (ref) ref.current = node;
+      },
+      [ref, triggerRef]
+    );
     return (
       <button
-        ref={ref}
+        ref={setRef}
         type="button"
         role="menuitem"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            onOpenChange(true);
+          }
+          onKeyDown?.(e);
+        }}
         data-state={open ? 'open' : 'closed'}
         data-slot="trigger"
         className={menubarTriggerStyles()}
@@ -91,10 +111,18 @@ export interface MenubarContentProps extends React.HTMLAttributes<HTMLDivElement
 
 export const MenubarContent = React.forwardRef<HTMLDivElement, MenubarContentProps>(
   ({ children, ...props }, ref) => {
-    const { open } = useMenu();
+    const { open, onOpenChange, triggerRef } = useMenu();
+    const contentRef = React.useRef<HTMLDivElement>(null);
+    React.useImperativeHandle(ref, () => contentRef.current as HTMLDivElement);
+    const { onKeyDown } = useMenuKeyboard({
+      open,
+      containerRef: contentRef,
+      onClose: () => onOpenChange(false),
+      returnFocusRef: triggerRef,
+    });
     if (!open) return null;
     return (
-      <div ref={ref} role="menu" data-slot="content" className={menubarContentStyles('absolute top-full left-0 mt-1')} {...props}>
+      <div ref={contentRef} role="menu" tabIndex={-1} onKeyDown={onKeyDown} data-slot="content" className={menubarContentStyles('absolute top-full left-0 mt-1')} {...props}>
         {children}
       </div>
     );
@@ -107,9 +135,19 @@ export interface MenubarItemProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const MenubarItem = React.forwardRef<HTMLDivElement, MenubarItemProps>(
-  ({ disabled, ...props }, ref) => {
+  ({ disabled, onClick, ...props }, ref) => {
     return (
-      <div ref={ref} role="menuitem" data-slot="item" data-disabled={disabled || undefined} className={menubarItemStyles()} {...props} />
+      <div
+        ref={ref}
+        role="menuitem"
+        tabIndex={-1}
+        data-slot="item"
+        aria-disabled={disabled || undefined}
+        data-disabled={disabled || undefined}
+        onClick={disabled ? undefined : onClick}
+        className={menubarItemStyles()}
+        {...props}
+      />
     );
   }
 );

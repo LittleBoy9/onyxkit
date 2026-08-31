@@ -9,6 +9,7 @@ import {
   contextMenuGroupStyles,
 } from './ContextMenu.styles';
 import { cn } from '../../utils/cn';
+import { useMenuKeyboard } from '../../utils/useMenuKeyboard';
 
 export interface ContextMenuProps {
   children: React.ReactNode;
@@ -76,6 +77,11 @@ export const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuCo
   ({ children, className, ...props }, ref) => {
     const { open, position, onOpenChange } = useContextMenu();
     const contentRef = React.useRef<HTMLDivElement>(null);
+    const { onKeyDown } = useMenuKeyboard({
+      open,
+      containerRef: contentRef,
+      onClose: () => onOpenChange(false),
+    });
 
     React.useImperativeHandle(ref, () => contentRef.current!);
 
@@ -106,6 +112,8 @@ export const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuCo
       <div
         ref={contentRef}
         role="menu"
+        tabIndex={-1}
+        onKeyDown={onKeyDown}
         style={{ position: 'fixed', left: position.x, top: position.y }}
         data-slot="content" className={contextMenuContentStyles(className)}
         {...props}
@@ -124,12 +132,16 @@ export interface ContextMenuItemProps extends React.HTMLAttributes<HTMLDivElemen
 }
 
 export const ContextMenuItem = React.forwardRef<HTMLDivElement, ContextMenuItemProps>(
-  ({ disabled, inset, className, ...props }, ref) => {
+  ({ disabled, inset, className, onClick, ...props }, ref) => {
     return (
       <div
         ref={ref}
         role="menuitem"
+        tabIndex={-1}
+        aria-disabled={disabled || undefined}
         data-disabled={disabled || undefined}
+        // A disabled item used to fire its onClick like any other.
+        onClick={disabled ? undefined : onClick}
         className={cn(
           contextMenuItemStyles(className),
           inset && 'pl-8'
