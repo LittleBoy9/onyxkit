@@ -241,6 +241,25 @@ export { Kbd, type KbdProps } from './components/Kbd/Kbd';
 
 export { Select, type SelectProps, type SelectOption, type SelectSize } from './components/Select/Select';
 
+export {
+  FloatingButton,
+  type FloatingButtonProps,
+  type FloatingButtonAction,
+  type FloatingButtonSlot,
+  type FloatingButtonVariant,
+  type FloatingButtonSize,
+  type FloatingButtonPosition,
+} from './components/FloatingButton/FloatingButton';
+export { floatingButtonVariants } from './components/FloatingButton/FloatingButton.styles';
+
+export {
+  VideoPlayer,
+  formatTime,
+  type VideoPlayerProps,
+  type VideoPlayerSlot,
+  type VideoState,
+} from './components/VideoPlayer/VideoPlayer';
+
 export { AspectRatio, type AspectRatioProps } from './components/AspectRatio/AspectRatio';
 
 export {
