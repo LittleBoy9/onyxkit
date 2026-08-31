@@ -241,7 +241,7 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
             <span className="flex h-4 w-4 items-center justify-center rounded bg-veil-accent text-[9px] font-bold text-veil-accent-ink">
               V
             </span>
-            <span className="text-[12px] text-veil-text-secondary">v0.1.0 — 70 components</span>
+            <span className="text-[12px] text-veil-text-secondary">v0.1.0 — 72 components</span>
             <span className="h-3 w-px bg-veil-border-strong" />
             <span className="text-[12px] text-veil-accent">MIT</span>
           </div>
@@ -301,9 +301,9 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
       {/* ══════════ stats ══════════ */}
       <section className="relative border-y border-veil-border-subtle bg-veil-surface/20">
         <div className="veil-reveal mx-auto grid max-w-6xl grid-cols-2 gap-x-8 gap-y-10 px-6 py-16 sm:grid-cols-4">
-          <Stat value={70} label="Components" />
+          <Stat value={72} label="Components" />
           <Stat value={0} label="CSS-in-JS" />
-          <Stat value={52} suffix="KB" label="Gzipped, all 70" />
+          <Stat value={71} suffix="KB" label="Gzipped, all 72" />
           <Stat value={100} suffix="%" label="TypeScript" />
         </div>
       </section>
@@ -445,7 +445,7 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
               index="02"
               icon={icons.layers}
               title="Style every slot"
-              desc="A typed classNames map plus data-slot attributes on 66 of 70 components. Restyle internals without forking."
+              desc="A typed classNames map on 61 of 72 components, and data-slot attributes on 69. Restyle internals without forking."
             />
             <Feature
               index="03"
@@ -501,7 +501,7 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
             Start building.
           </h2>
           <p className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-veil-text-muted">
-            70 components, one install, and a token system that bends to your brand.
+            72 components, one install, and a token system that bends to your brand.
           </p>
           <div className="mt-8 flex flex-col items-center gap-4">
             <code className="rounded-veil border border-veil-border bg-veil-surface px-4 py-2.5 font-mono text-[13px] text-veil-text-secondary">
@@ -617,7 +617,7 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
               <span className="veil-gradient-text">ui</span>
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-veil-text-muted">
-              <span>70 Components</span>
+              <span>72 Components</span>
               <span className="text-veil-accent/60">/</span>
               <span>Zero Runtime CSS</span>
               <span className="text-veil-accent/60">/</span>

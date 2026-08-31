@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { registry, categories } from '../data/registry';
 
+const componentCount = registry.filter((c) => !c.virtual).length;
+
 interface SidebarProps {
   activeId: string;
   onSelect: (id: string) => void;
@@ -120,7 +122,8 @@ export function Sidebar({ activeId, onSelect, onLogoClick }: SidebarProps) {
 
           {/* Footer */}
           <div className="border-t border-veil-border-subtle px-5 py-3 flex items-center justify-between">
-            <p className="text-[11px] text-veil-text-muted">70 components</p>
+            {/* Derived, not written down — the hardcoded count had drifted. */}
+            <p className="text-[11px] text-veil-text-muted">{componentCount} components</p>
             <span className="text-[10px] px-1.5 py-0.5 rounded bg-veil-surface text-veil-text-muted border border-veil-border-subtle">v0.1.0</span>
           </div>
         </div>

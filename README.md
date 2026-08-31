@@ -3,7 +3,7 @@
 A lightweight React component library built on Tailwind CSS, with **no CSS-in-JS
 and no runtime style generation** — every style is a static Tailwind class string.
 
-**70 components** · dark-first with light mode · fully typed · tree-shakeable.
+**72 components** · dark-first with light mode · fully typed · tree-shakeable.
 
 ## Philosophy
 

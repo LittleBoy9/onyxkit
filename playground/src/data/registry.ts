@@ -23,6 +23,12 @@ export interface ComponentDoc {
   props: PropDef[];
   subComponents?: string[];
   examples?: Example[];
+  /**
+   * A page that documents an API rather than a component — theme-configurator
+   * documents ThemeProvider. Excluded from the component count so the sidebar
+   * figure cannot drift from what is actually in src/components.
+   */
+  virtual?: boolean;
 }
 
 export const categories = [
@@ -1556,6 +1562,7 @@ const [open, setOpen] = useState(false);
   },
   {
     id: 'theme-configurator',
+    virtual: true,
     name: 'Theme Configurator',
     description: 'Interactive theming playground. Customize colors, radius, and transitions at runtime using the ThemeProvider.',
     category: 'advanced',

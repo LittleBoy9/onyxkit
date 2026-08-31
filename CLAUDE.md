@@ -13,7 +13,7 @@ Guidance for Claude Code working in this repository.
 **veil-ui** — a lightweight React 18 + TypeScript component library built on
 Tailwind CSS, published to npm as `veil-ui` (currently `0.1.0`, unpublished).
 
-**70 components**, all exported from a single barrel ([src/index.ts](src/index.ts)),
+**72 components**, all exported from a single barrel ([src/index.ts](src/index.ts)),
 bundled by Rollup into ESM + CJS + `.d.ts` with `preserveModules: true` (one
 output file per source file, so consumers tree-shake cleanly).
 
@@ -38,11 +38,11 @@ ground, zinc surface ladder, iris-violet (`#7B6BF7`) primary with light-lavender
 
 ```
 src/
-├── index.ts                    # Barrel — every public export. All 70 components are here.
+├── index.ts                    # Barrel — every public export. All 72 components are here.
 ├── components/<Name>/
 │   ├── <Name>.tsx              # Component (forwardRef + displayName)
 │   ├── <Name>.styles.ts        # Variant logic (CVA, or legacy plain function)
-│   └── <Name>.test.tsx         # Vitest + Testing Library (40 of 70 have one)
+│   └── <Name>.test.tsx         # Vitest + Testing Library (all 72 have one)
 ├── theme/                      # Runtime theming (ThemeProvider, createTheme, cssVars)
 ├── styles/                     # Shipped CSS — tokens, layers, animations
 │   ├── variables.css           #   ← :root tokens + [data-theme="light"]
@@ -153,7 +153,7 @@ export const badgeVariants = cva('base classes …', {
 export type BadgeVariant = VariantProps<typeof badgeVariants>['variant'];
 ```
 
-**23 of 70** components use CVA. The other **47** predate it and use a plain
+**29 of 72** components use CVA. The other **43** predate it and use a plain
 function returning `cn(base, variants[variant], className)`. Both are valid —
 **do not bulk-migrate**, but write new components with CVA and convert a legacy
 file only when you're already changing its variants.
@@ -181,7 +181,7 @@ Badge.displayName = 'Badge';
 ### Slots (`data-slot` + `classNames`)
 
 Multi-part components let consumers style *internal* elements, not just the root.
-**57 of 70 components** accept a typed `classNames` map and **66 of 70** carry
+**61 of 72 components** accept a typed `classNames` map and **69 of 72** carry
 `data-slot` attributes. The 4 with neither (Kbd, Skeleton, Toggle, Typography)
 render a single element, where `className` is already the complete API.
 
@@ -226,7 +226,7 @@ fallback) and [ScrollToTop.tsx](src/components/ScrollToTop/ScrollToTop.tsx)
 
 Everything ships through [src/index.ts](src/index.ts): the component, its prop
 interface, its slot union, and the variant function + variant/size types from
-`.styles.ts`. All 70 components are currently exported — keep it that way.
+`.styles.ts`. All 72 components are currently exported — keep it that way.
 Never import from `../../index` inside a component (import cycle).
 
 ---
