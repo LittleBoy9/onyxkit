@@ -2,6 +2,7 @@
 import * as React from 'react';
 import type { SlotClassNames } from '../../utils/slots';
 import { cn } from '../../utils/cn';
+import { useFocusTrap } from '../../utils/useFocusTrap';
 import { createPortal } from 'react-dom';
 import {
   lightboxOverlayStyles,
@@ -24,6 +25,7 @@ export interface LightboxProps {
 
 export function Lightbox({ open, onClose, images, currentIndex = 0, onIndexChange, classNames }: LightboxProps) {
   const [internalIndex, setInternalIndex] = React.useState(currentIndex);
+  const containerRef = React.useRef<HTMLDivElement>(null);
   const index = onIndexChange !== undefined ? currentIndex : internalIndex;
 
   const goPrev = React.useCallback(() => {
@@ -54,10 +56,26 @@ export function Lightbox({ open, onClose, images, currentIndex = 0, onIndexChang
     };
   }, [open, onClose, goPrev, goNext]);
 
+  /*
+   * The lightbox covers the page but declared none of the modal contract:
+   * opening it left focus behind the overlay, Tab walked straight out into
+   * the hidden content, and closing dropped focus on <body>. Dialog,
+   * AlertDialog, Drawer and Sheet all share this trap — so does this now.
+   */
+  useFocusTrap({ open, containerRef });
+
   if (!open || images.length === 0) return null;
 
   return createPortal(
-    <div data-slot="base" className={cn(lightboxOverlayStyles(), classNames?.base)} onClick={onClose}>
+    <div
+      ref={containerRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image viewer"
+      data-slot="base"
+      className={cn(lightboxOverlayStyles(), classNames?.base)}
+      onClick={onClose}
+    >
       <button
         type="button"
         data-slot="close"

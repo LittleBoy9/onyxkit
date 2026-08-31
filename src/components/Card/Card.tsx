@@ -1,3 +1,6 @@
+// Presentational, but the size cascade is React context — which a Server
+// Component cannot evaluate.
+"use client";
 import * as React from 'react';
 import {
   cardVariants,

@@ -11,6 +11,7 @@ import {
   commandEmptyStyles,
   commandShortcutStyles,
 } from './Command.styles';
+import { useFocusTrap } from '../../utils/useFocusTrap';
 
 export interface CommandProps {
   open: boolean;
@@ -69,9 +70,15 @@ function CommandDialog({
 
   const selectElement = React.useCallback(
     (el: HTMLElement | null) => {
-      for (const item of getItems()) item.removeAttribute('data-selected');
+      for (const item of getItems()) {
+        item.removeAttribute('data-selected');
+        // aria-selected mirrors data-selected so assistive tech follows the
+        // same active option the styles highlight.
+        item.setAttribute('aria-selected', 'false');
+      }
       if (el) {
         el.setAttribute('data-selected', 'true');
+        el.setAttribute('aria-selected', 'true');
         // Optional call: scrollIntoView is absent in jsdom and other
         // non-browser DOMs, and an unguarded call throws through the render.
         el.scrollIntoView?.({ block: 'nearest' });
@@ -114,6 +121,11 @@ function CommandDialog({
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [onClose, move, getItems]);
 
+  // The palette declared no modal contract: Tab walked out behind the
+  // overlay and closing dropped focus on <body>. autoFocus only handled the
+  // way in.
+  useFocusTrap({ open: true, containerRef });
+
   // Keep a valid selection as the filtered list changes.
   React.useEffect(() => {
     const items = getItems();
@@ -130,7 +142,14 @@ function CommandDialog({
         onClick={onClose}
       />
       <CommandContext.Provider value={{ search, selectElement }}>
-        <div ref={containerRef} data-slot="dialog" className={commandDialogStyles()}>
+        <div
+          ref={containerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Command palette"
+          data-slot="dialog"
+          className={commandDialogStyles()}
+        >
           <CommandInput placeholder={placeholder} value={search} onValueChange={setSearch} />
           {children}
         </div>
@@ -168,7 +187,16 @@ export interface CommandListProps extends React.HTMLAttributes<HTMLDivElement> {
 export const CommandList = React.forwardRef<HTMLDivElement, CommandListProps>(
   ({ children, className, ...props }, ref) => {
     return (
-      <div ref={ref} data-slot="list" className={commandListStyles(className)} {...props}>
+      // role="option" on the items was orphaned — without a listbox owner
+      // assistive tech ignores the role entirely.
+      <div
+        ref={ref}
+        role="listbox"
+        aria-label="Commands"
+        data-slot="list"
+        className={commandListStyles(className)}
+        {...props}
+      >
         {children}
       </div>
     );
@@ -213,6 +241,7 @@ export const CommandItem = React.forwardRef<HTMLDivElement, CommandItemProps>(
         ref={ref}
         data-slot="item"
         role="option"
+        aria-selected={false}
         className={commandItemStyles({ className })}
         onMouseEnter={(e) => selectElement(e.currentTarget)}
         onClick={onSelect}

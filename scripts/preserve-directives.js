@@ -1,45 +1,69 @@
 import fs from 'fs';
 import path from 'path';
 
-function findTsxFiles(dir, files = []) {
+function findSourceFiles(dir, files = []) {
   const items = fs.readdirSync(dir);
   for (const item of items) {
     const fullPath = path.join(dir, item);
     const stat = fs.statSync(fullPath);
     if (stat.isDirectory()) {
-      findTsxFiles(fullPath, files);
-    } else if (fullPath.endsWith('.tsx')) {
+      findSourceFiles(fullPath, files);
+    } else if (/\.tsx?$/.test(fullPath) && !/\.(test|styles)\.tsx?$/.test(fullPath)) {
       files.push(fullPath);
     }
   }
   return files;
 }
 
-// Find all source files with "use client"
-const srcFiles = findTsxFiles('src/components');
-const clientSources = srcFiles.filter((srcPath) => {
-  const content = fs.readFileSync(srcPath, 'utf-8');
-  return content.includes('"use client"');
-});
+/*
+ * Whether a file opens with a "use client" directive.
+ *
+ * A plain `content.includes('"use client"')` got this wrong twice over: it only
+ * matched the double-quoted spelling, so the 12 components written
+ * `'use client';` silently shipped without one, and it matched the string
+ * anywhere — a comment mentioning the directive counted as having it.
+ * Skip the leading comments and blank lines, then look at the prologue itself.
+ */
+function hasUseClient(content) {
+  let rest = content;
+  for (;;) {
+    const trimmed = rest.replace(/^\s+/, '');
+    if (trimmed.startsWith('//')) {
+      rest = trimmed.slice(trimmed.indexOf('\n') + 1);
+    } else if (trimmed.startsWith('/*')) {
+      rest = trimmed.slice(trimmed.indexOf('*/') + 2);
+    } else {
+      return /^(['"])use client\1\s*;?/.test(trimmed);
+    }
+  }
+}
 
-console.log(`Found ${clientSources.length} client components`);
+// Scan all of src/, not just src/components — ThemeProvider and the shared
+// hooks under src/utils need the directive too.
+const clientSources = findSourceFiles('src').filter((srcPath) =>
+  hasUseClient(fs.readFileSync(srcPath, 'utf-8'))
+);
+
+console.log(`Found ${clientSources.length} client modules`);
 
 // For each source, add directive to corresponding ESM and CJS output files
+let added = 0;
 for (const srcPath of clientSources) {
   const relPath = path.relative('src', srcPath);
-  const base = relPath.replace(/\.tsx$/, '');
+  const base = relPath.replace(/\.tsx?$/, '');
 
   for (const outDir of ['dist/esm', 'dist/cjs']) {
     const outPath = path.join(outDir, base + '.js');
     if (fs.existsSync(outPath)) {
       const content = fs.readFileSync(outPath, 'utf-8');
-      if (!content.includes('"use client"')) {
+      if (!hasUseClient(content)) {
         fs.writeFileSync(outPath, '"use client";\n' + content);
-        console.log(`  Added directive: ${outPath}`);
+        added++;
       }
     }
   }
 }
+console.log(`  Added directive to ${added} output files`);
 
 /*
  * The root package.json is `"type": "module"`, so Node reads every .js under

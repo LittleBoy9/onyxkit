@@ -1194,6 +1194,39 @@ export function SearchInputLoadingDemo() {
   );
 }
 
+export function SearchInputSuggestionsDemo() {
+  return (
+    <div className="w-full max-w-sm">
+      <SearchInput
+        placeholder="Try 'crsl' or 'dtp'…"
+        suggestions={[
+          'Carousel', 'Card', 'Calendar', 'Checkbox',
+          'Combobox', 'Command', 'DatePicker', 'DataTable',
+        ]}
+        emptyMessage="No components match"
+      />
+    </div>
+  );
+}
+
+export function SearchInputMatchModesDemo() {
+  return (
+    <div className="w-full max-w-sm">
+      <SearchInput
+        placeholder="Prefix matching…"
+        matchMode="startsWith"
+        openOnFocus
+        suggestions={[
+          { value: 'Card', description: 'A surface container' },
+          { value: 'Carousel', description: 'Slideshow with controls' },
+          { value: 'Calendar', description: 'Date grid' },
+          { value: 'Combobox', description: 'Filterable select' },
+        ]}
+      />
+    </div>
+  );
+}
+
 export function PasswordInputBasicDemo() {
   return (
       <div className="w-full max-w-sm">
@@ -1459,6 +1492,40 @@ export function CarouselBasicDemo() {
   return (
       <div className="w-full max-w-md">
         <Carousel>
+          {['One', 'Two', 'Three'].map((label) => (
+            <div
+              key={label}
+              className="flex h-40 items-center justify-center rounded-onyx-lg border border-onyx-border bg-onyx-surface text-onyx-text-secondary"
+            >
+              Slide {label}
+            </div>
+          ))}
+        </Carousel>
+      </div>
+  );
+}
+
+export function CarouselControlsBelowDemo() {
+  return (
+      <div className="w-full max-w-md">
+        <Carousel controlsPlacement="below">
+          {['One', 'Two', 'Three'].map((label) => (
+            <div
+              key={label}
+              className="flex h-40 items-center justify-center rounded-onyx-lg border border-onyx-border bg-onyx-surface text-onyx-text-secondary"
+            >
+              Slide {label}
+            </div>
+          ))}
+        </Carousel>
+      </div>
+  );
+}
+
+export function CarouselFadeDemo() {
+  return (
+      <div className="w-full max-w-md">
+        <Carousel transition="fade">
           {['One', 'Two', 'Three'].map((label) => (
             <div
               key={label}
@@ -3234,6 +3301,8 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   'number-input/step': <NumberInputStepDemo />,
   'search-input/basic': <SearchInputBasicDemo />,
   'search-input/loading': <SearchInputLoadingDemo />,
+  'search-input/suggestions': <SearchInputSuggestionsDemo />,
+  'search-input/match-modes': <SearchInputMatchModesDemo />,
   'password-input/basic': <PasswordInputBasicDemo />,
   'tags-input/basic': <TagsInputBasicDemo />,
   'tags-input/max-tags': <TagsInputMaxTagsDemo />,
@@ -3263,6 +3332,8 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   'video-player/native': <VideoPlayerNativeDemo />,
   'date-picker/basic': <DatePickerBasicDemo />,
   'carousel/basic': <CarouselBasicDemo />,
+  'carousel/controls-below': <CarouselControlsBelowDemo />,
+  'carousel/fade': <CarouselFadeDemo />,
   'resizable/basic': <ResizableBasicDemo />,
   'resizable/vertical': <ResizableVerticalDemo />,
   'resizable/constraints': <ResizableConstraintsDemo />,

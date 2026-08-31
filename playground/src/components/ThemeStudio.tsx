@@ -33,6 +33,15 @@ const PRESETS = [
 const HOLD_MS = 2000;
 const TWEEN_MS = 900;
 
+// Every custom property the studio paints onto <html>. One list so the reset
+// button and the unmount cleanup cannot drift apart.
+const STUDIO_VARS = [
+  '--onyx-accent',
+  '--onyx-accent-secondary',
+  '--onyx-radius',
+  '--onyx-radius-lg',
+] as const;
+
 const root = () => document.documentElement;
 
 function setVar(name: string, value: string) {
@@ -72,6 +81,19 @@ export function ThemeStudio() {
     setVar('--onyx-accent', `oklch(62% 0.19 ${h})`);
     setVar('--onyx-accent-secondary', `oklch(75% 0.13 ${h + 8})`);
   }, [stopAuto]);
+
+  /*
+   * The studio writes its accent onto <html>, which outlives this component.
+   * Navigating to a component page unmounted the studio but left whatever
+   * colour the auto-cycle had reached mid-tween, so every doc page inherited a
+   * random accent. Give the root back to the stylesheet on the way out.
+   */
+  useEffect(
+    () => () => {
+      for (const v of STUDIO_VARS) root().style.removeProperty(v);
+    },
+    []
+  );
 
   useEffect(() => {
     setVar('--onyx-radius', `${radius}px`);
@@ -148,9 +170,7 @@ export function ThemeStudio() {
 
   const reset = useCallback(() => {
     stopAuto();
-    for (const v of ['--onyx-accent', '--onyx-accent-secondary', '--onyx-radius', '--onyx-radius-lg']) {
-      root().style.removeProperty(v);
-    }
+    for (const v of STUDIO_VARS) root().style.removeProperty(v);
     setPreset('Iris');
     setHue(258);
     setRadius(6);

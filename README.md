@@ -130,8 +130,8 @@ ancestor. The neutrals flip; your accent carries across both modes.
 
 ## Components
 
-71 documented pages across seven categories — Foundation (12), Forms (19),
-Feedback (6), Navigation (6), Overlay (10), Data Display (14) and Advanced (4).
+73 documented pages across seven categories — Foundation (13), Forms (19),
+Feedback (6), Navigation (6), Overlay (10), Data Display (15) and Advanced (4).
 
 Run the docs site locally to browse every component with live examples,
 copyable code and a full API reference:

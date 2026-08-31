@@ -73,7 +73,7 @@ Run from the repo root unless noted.
 npm run lint             # eslint .              ✅ clean (0 problems)
 npm run lint:fix
 npm run typecheck        # tsc --noEmit          ✅ clean
-npm test                 # vitest run            ✅ 79 files / 693 tests pass
+npm test                 # vitest run            ✅ 80 files / 738 tests pass
 npm run test:watch
 npm run test:coverage
 npm run build            # rollup → dist/{esm,cjs,types,styles}  ✅ works
@@ -157,11 +157,11 @@ export const badgeVariants = cva('base classes …', {
 export type BadgeVariant = VariantProps<typeof badgeVariants>['variant'];
 ```
 
-**29 of 72** components use CVA — though only 14 import it through
+**30 of 72** components use CVA — though only 15 import it through
 [src/utils/cva.ts](src/utils/cva.ts); the other 15 import `cva` straight from
 `class-variance-authority`. That wrapper is a bare re-export, so the two are
 functionally identical and this is cosmetic — prefer the wrapper in new code,
-but don't churn a file only to switch it. The other **43** predate it and use a plain
+but don't churn a file only to switch it. The other **42** predate it and use a plain
 function returning `cn(base, variants[variant], className)`. Both are valid —
 **do not bulk-migrate**, but write new components with CVA and convert a legacy
 file only when you're already changing its variants.
@@ -189,7 +189,7 @@ Badge.displayName = 'Badge';
 ### Slots (`data-slot` + `classNames`)
 
 Multi-part components let consumers style *internal* elements, not just the root.
-**61 of 72 components** accept a typed `classNames` map and **69 of 72** carry
+**62 of 72 components** accept a typed `classNames` map and **69 of 72** carry
 `data-slot` attributes. The 3 with neither (Kbd, Toggle, Typography) render a
 single element, where `className` is already the complete API.
 
@@ -218,7 +218,7 @@ keeps the common case allocation- and DOM-free.
 
 ### `'use client'`
 
-48 of the 72 components carry a `'use client'` directive (plus the internal
+51 of the 72 components carry a `'use client'` directive (plus the internal
 `DataTable/ColumnMenu.tsx`). Rollup strips directives, so
 [scripts/preserve-directives.js](scripts/preserve-directives.js) re-adds them to
 `dist/esm` and `dist/cjs` as the last build step.
@@ -227,9 +227,16 @@ keeps the common case allocation- and DOM-free.
 APIs needs `'use client'` at the top of its `.tsx`.** Purely presentational
 components must not have it (it would opt consumers out of RSC unnecessarily).
 
-The directive is written `'use client';` in 13 files and `"use client";` in 36.
-Both work — Rollup's directive handling and the preserve step accept either — so
-don't churn a file just to normalise the quotes.
+Both quote styles are written in `src/`, and both now survive the build.
+They did not always: [scripts/preserve-directives.js](scripts/preserve-directives.js)
+used to test `content.includes('"use client"')`, which matched only the
+double-quoted spelling and only scanned `src/components/**/*.tsx` — so the
+12 single-quoted components, `theme/ThemeProvider.tsx` and every `src/utils`
+hook shipped to `dist/` with no directive at all. It now skips leading
+comments and tests the directive prologue itself, across all of `src/`.
+**Verify with the build log: it prints `Found <n> client modules`, and that
+count must match the number of `src/` modules whose prologue is `use client`
+(59 today).** Don't churn a file just to normalise the quotes.
 
 ### Barrel exports
 
@@ -354,7 +361,7 @@ is a virtual entry documenting `ThemeProvider`.
 
 If a component has `examples`, `DocPage` renders those and skips the single
 `Preview` block; the kitchen-sink demo from `demoMap` is then only a fallback.
-All 73 doc pages have examples — **184 in total** — and every one has a matching
+All 73 doc pages have examples — **188 in total** — and every one has a matching
 live demo, with no orphaned demos. (73 = the 72 components plus the virtual
 `theme-configurator` entry; every component has a page.)
 
@@ -466,6 +473,34 @@ when directly in the way.
 
 ### Recently fixed — don't reintroduce
 
+- **Half the client components shipped without `'use client'`.**
+  `preserve-directives.js` matched only the double-quoted spelling and only
+  scanned `src/components/**/*.tsx`, so 12 single-quoted components,
+  `ThemeProvider` and the `src/utils` hooks reached `dist/` bare — every one
+  of them a crash in a React Server Component. See the `'use client'` section.
+- **`Card` and `Table` had no `'use client'` at all.** Both call
+  `React.createContext` (Table also `useMemo`) for their size cascade, which a
+  Server Component cannot evaluate. They look presentational; they are not.
+- **The Calendar and DatePicker suites only passed on an en-US machine.** Day
+  labels come from `Intl.DateTimeFormat(locale, { dateStyle: 'full' })` with
+  `locale` defaulting to the ambient one, while the tests hardcoded
+  `January 15, 2024`. On an en-GB/en-IN box all 19 failed. The helpers now build
+  the expected string the same way the component does, and one test pins
+  `locale="en-US"` to cover the format itself. **Don't hardcode a formatted date
+  in a test.**
+- **`Lightbox` and `Command` were modals in appearance only** — no
+  `role="dialog"`, no `aria-modal`, no focus trap or restore. Both now use
+  [useFocusTrap](src/utils/useFocusTrap.ts) like the other four overlays.
+  `Command`'s `role="option"` items were also orphaned — no `role="listbox"`
+  owner, so assistive tech ignored the role — and `aria-selected` now mirrors
+  the imperative `data-selected`.
+- **`SearchInput`'s ArrowUp opened at index 1, not the last option.** Plain
+  modular arithmetic on a `-1` "nothing selected" sentinel wraps wrong; the
+  unselected case is now handled explicitly.
+- **`ThemeStudio` (playground) leaked its accent onto every page.** It writes
+  `--onyx-accent` and friends onto `<html>`, and its cleanup only stopped the
+  timers — so navigating to a component page kept whatever colour the
+  auto-cycle had reached mid-tween. It now removes them on unmount.
 - **The `veil` → `onyx` rename.** Every `--veil-*` token, `veil-*` Tailwind
   alias, `.veil-*` shipped utility, `data-veil-*` attribute, `Veil*` theme type
   and `VEIL_BASE` env var is now `onyx`. The GitHub repo was renamed to

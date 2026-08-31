@@ -5,11 +5,31 @@ import { Calendar } from './Calendar';
 
 // A fixed month keeps these deterministic regardless of when they run.
 const JAN_2024 = new Date(2024, 0, 1);
-const day = (n: number) => screen.getByRole('button', { name: new RegExp(`January ${n}, 2024`) });
+
+/*
+ * Day labels and the month heading are Intl-formatted in the ambient locale, so
+ * build the expected strings the same way the component does. Hardcoding the US
+ * format made this file pass only where Node resolves to en-US: on an en-GB or
+ * en-IN machine every lookup missed, because the label reads
+ * "Monday, 15 January 2024". The format itself is pinned deliberately, once, in
+ * 'labels days and the heading in the requested locale'.
+ */
+const fullDate = (d: Date) =>
+  new Intl.DateTimeFormat(undefined, { dateStyle: 'full' }).format(d);
+const monthYear = (d: Date) =>
+  new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(d);
+
+const day = (n: number) => screen.getByRole('button', { name: fullDate(new Date(2024, 0, n)) });
 
 describe('Calendar', () => {
   it('renders the month it is told to show', () => {
     render(<Calendar defaultMonth={JAN_2024} />);
+    expect(screen.getByText(monthYear(JAN_2024))).toBeInTheDocument();
+  });
+
+  it('labels days and the heading in the requested locale', () => {
+    render(<Calendar defaultMonth={JAN_2024} locale="en-US" />);
+    expect(screen.getByRole('button', { name: 'Monday, January 15, 2024' })).toBeInTheDocument();
     expect(screen.getByText('January 2024')).toBeInTheDocument();
   });
 
@@ -31,11 +51,11 @@ describe('Calendar', () => {
   it('navigates months', () => {
     render(<Calendar defaultMonth={JAN_2024} />);
     fireEvent.click(screen.getByLabelText('Next month'));
-    expect(screen.getByText('February 2024')).toBeInTheDocument();
+    expect(screen.getByText(monthYear(new Date(2024, 1, 1)))).toBeInTheDocument();
 
     fireEvent.click(screen.getByLabelText('Previous month'));
     fireEvent.click(screen.getByLabelText('Previous month'));
-    expect(screen.getByText('December 2023')).toBeInTheDocument();
+    expect(screen.getByText(monthYear(new Date(2023, 11, 1)))).toBeInTheDocument();
   });
 
   /* ── range ── */
@@ -234,8 +254,8 @@ describe('Calendar', () => {
 
   it('renders several months side by side', () => {
     render(<Calendar defaultMonth={JAN_2024} numberOfMonths={2} />);
-    expect(screen.getByText('January 2024')).toBeInTheDocument();
-    expect(screen.getByText('February 2024')).toBeInTheDocument();
+    expect(screen.getByText(monthYear(JAN_2024))).toBeInTheDocument();
+    expect(screen.getByText(monthYear(new Date(2024, 1, 1)))).toBeInTheDocument();
   });
 
   it('shows week numbers on request', () => {
@@ -255,7 +275,7 @@ describe('Calendar', () => {
   it('hides outside days on request', () => {
     render(<Calendar defaultMonth={JAN_2024} showOutsideDays={false} />);
     // Dec 31 2023 leads the grid; with outside days off it should be gone.
-    expect(screen.queryByRole('button', { name: /December 31, 2023/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: fullDate(new Date(2023, 11, 31)) })).not.toBeInTheDocument();
   });
 
   it('treats the visible month as controlled', () => {
@@ -264,7 +284,7 @@ describe('Calendar', () => {
     fireEvent.click(screen.getByLabelText('Next month'));
 
     expect(onMonthChange).toHaveBeenCalledWith(new Date(2024, 1, 1));
-    expect(screen.getByText('January 2024')).toBeInTheDocument(); // did not move itself
+    expect(screen.getByText(monthYear(JAN_2024))).toBeInTheDocument(); // did not move itself
   });
 
   it('does not move a controlled value on its own', () => {
@@ -298,7 +318,7 @@ describe('Calendar', () => {
     const start = day(15);
     start.focus();
     fireEvent.keyDown(start, { key: 'PageDown' });
-    expect(screen.getByText('February 2024')).toBeInTheDocument();
+    expect(screen.getByText(monthYear(new Date(2024, 1, 1)))).toBeInTheDocument();
   });
 
   it('selects with Enter', () => {

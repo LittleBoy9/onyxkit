@@ -248,6 +248,17 @@ export {
 } from './components/Resizable/Resizable';
 
 export { Carousel, type CarouselProps } from './components/Carousel/Carousel';
+export {
+  carouselViewportVariants,
+  carouselTrackVariants,
+  carouselSlideVariants,
+  carouselControlsVariants,
+  carouselButtonVariants,
+  carouselDotsVariants,
+  carouselDotVariants,
+  type CarouselPlacement,
+  type CarouselTransition,
+} from './components/Carousel/Carousel.styles';
 
 export { Spinner, type SpinnerProps, type SpinnerSize } from './components/Spinner/Spinner';
 export { spinnerStyles } from './components/Spinner/Spinner.styles';
@@ -395,6 +406,14 @@ export {
 export { PasswordInput, type PasswordInputProps } from './components/PasswordInput/PasswordInput';
 
 export { SearchInput, type SearchInputProps } from './components/SearchInput/SearchInput';
+export {
+  matchSuggestions,
+  toSuggestion,
+  type SearchMatchMode,
+  type SearchSuggestion,
+  type SuggestionMatch,
+  type MatchOptions,
+} from './components/SearchInput/matchSuggestions';
 
 export { TagsInput, type TagsInputProps } from './components/TagsInput/TagsInput';
 

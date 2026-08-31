@@ -128,4 +128,40 @@ describe('Command', () => {
     expect(container.querySelector('[data-slot="item"]')).not.toBeInTheDocument();
     expect(items().length).toBe(3);
   });
+
+  /* ── modal + listbox contract ── */
+
+  it('is a labelled modal dialog', () => {
+    setup();
+    const dialog = document.querySelector('[role="dialog"]') as HTMLElement;
+    expect(dialog).toBeInTheDocument();
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(dialog).toHaveAccessibleName('Command palette');
+  });
+
+  it('owns its options with a listbox', () => {
+    setup();
+    const listbox = screen.getByRole('listbox');
+    expect(listbox).toBeInTheDocument();
+    // every option must be owned by the listbox, or the role is ignored
+    for (const option of screen.getAllByRole('option')) {
+      expect(listbox).toContainElement(option);
+    }
+  });
+
+  it('mirrors the active option onto aria-selected', () => {
+    setup();
+    const options = screen.getAllByRole('option');
+    expect(options[0]).toHaveAttribute('aria-selected', 'true');
+
+    fireEvent.keyDown(document, { key: 'ArrowDown' });
+    expect(screen.getAllByRole('option')[1]).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getAllByRole('option')[0]).toHaveAttribute('aria-selected', 'false');
+  });
+
+  it('keeps focus inside the palette', () => {
+    setup();
+    const dialog = document.querySelector('[role="dialog"]') as HTMLElement;
+    expect(dialog.contains(document.activeElement)).toBe(true);
+  });
 });
