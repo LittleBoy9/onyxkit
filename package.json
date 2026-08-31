@@ -80,7 +80,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LittleBoy9/veil.ui.git"
+    "url": "git+https://github.com/LittleBoy9/onyxkit.git"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -88,8 +88,8 @@
     "tailwind-merge": "^2.3.0"
   },
   "author": "Sounak Das (https://github.com/LittleBoy9)",
-  "homepage": "https://littleboy9.github.io/veil.ui/",
+  "homepage": "https://littleboy9.github.io/onyxkit/",
   "bugs": {
-    "url": "https://github.com/LittleBoy9/veil.ui/issues"
+    "url": "https://github.com/LittleBoy9/onyxkit/issues"
   }
 }

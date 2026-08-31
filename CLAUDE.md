@@ -468,9 +468,9 @@ when directly in the way.
 
 - **The `veil` → `onyx` rename.** Every `--veil-*` token, `veil-*` Tailwind
   alias, `.veil-*` shipped utility, `data-veil-*` attribute, `Veil*` theme type
-  and `VEIL_BASE` env var is now `onyx`. Two things deliberately did **not**
-  change: `data-theme` (the public light/dark hook, never namespaced) and the
-  `github.com/LittleBoy9/veil.ui` URLs (that repo has not been renamed).
+  and `VEIL_BASE` env var is now `onyx`. The GitHub repo was renamed to
+  `LittleBoy9/onyxkit` alongside it. One thing deliberately did **not** change:
+  `data-theme`, the public light/dark hook, which was never namespaced.
 - **`bg-veil-accent/12` emitted no CSS**, so the Calendar range fill and the
   TreeView selected row had no background. Now `/[0.12]` — see the opacity-scale
   note in the colour-token section.
@@ -566,7 +566,7 @@ any host.
 | Host | Setting |
 |---|---|
 | Vercel / Netlify / Cloudflare Pages (domain root) | leave `ONYX_BASE` unset |
-| GitHub Pages (served at `/<repo>/`) | `ONYX_BASE=/<repo>/` — the workflow fills this in from the repo name, currently `/veil.ui/` |
+| GitHub Pages (served at `/<repo>/`) | `ONYX_BASE=/onyxkit/` — the workflow fills this in from the repo name |
 
 [.github/workflows/deploy-docs.yml](.github/workflows/deploy-docs.yml) builds and
 publishes to GitHub Pages on every push to `main`, setting `ONYX_BASE` from the

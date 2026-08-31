@@ -175,7 +175,7 @@ function DocsApp() {
 
             <div className="flex items-center gap-2">
               <a
-                href="https://github.com/LittleBoy9/veil.ui"
+                href="https://github.com/LittleBoy9/onyxkit"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
@@ -203,7 +203,7 @@ function DocsApp() {
         <div className="sticky top-0 z-30 flex items-center justify-end px-6 py-3 border-b border-onyx-border-subtle bg-onyx-ink/80 backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <a
-              href="https://github.com/LittleBoy9/veil.ui"
+              href="https://github.com/LittleBoy9/onyxkit"
               target="_blank"
               rel="noopener noreferrer"
               className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-onyx-border bg-onyx-surface text-onyx-text-muted hover:text-onyx-text-primary hover:bg-onyx-surface-elevated transition-colors"
