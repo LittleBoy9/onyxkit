@@ -15,8 +15,13 @@ export const switchTrackVariants = cva(
         md: 'h-6 w-11',
       },
       checked: {
-        true: 'bg-veil-accent',
-        false: 'bg-veil-surface-elevated hover:bg-veil-surface-elevated',
+        true: 'border-transparent bg-veil-accent',
+        // Derived from the text colour, not a surface token: in light mode
+        // --veil-surface-elevated is #FFFFFF, which put a white thumb on a
+        // white track on a white page. Text-derived neutrals invert with the
+        // theme, and the border carries the contrast against the background.
+        false:
+          'border-veil-text-muted bg-veil-text-muted/25 hover:bg-veil-text-muted/40',
       },
     },
     defaultVariants: {
@@ -29,7 +34,7 @@ export const switchTrackVariants = cva(
 export type SwitchSize = VariantProps<typeof switchTrackVariants>['size'];
 
 export const switchThumbVariants = cva(
-  'pointer-events-none block rounded-full bg-veil-accent-ink shadow-lg ring-0 transition-transform duration-200',
+  'pointer-events-none block rounded-full bg-veil-accent-ink shadow-md ring-1 ring-veil-text-muted/40 transition-transform duration-200',
   {
     variants: {
       size: {
