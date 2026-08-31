@@ -23,11 +23,18 @@ export interface ComboboxProps {
   classNames?: SlotClassNames<ComboboxSlot>;
 }
 
-export const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
+// The ref lands on the trigger button, which is what a consumer wants to
+// focus or measure — it used to claim HTMLDivElement and cast.
+export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
   ({ options, value, onValueChange, placeholder = 'Select an option...', disabled, className, classNames }, ref) => {
     const [open, setOpen] = React.useState(false);
     const [search, setSearch] = React.useState('');
+    const [activeIndex, setActiveIndex] = React.useState(0);
     const containerRef = React.useRef<HTMLDivElement>(null);
+    const triggerRef = React.useRef<HTMLButtonElement | null>(null);
+    const listRef = React.useRef<HTMLDivElement>(null);
+    const baseId = React.useId();
+    const listId = `${baseId}-listbox`;
 
     const selectedOption = options.find((o) => o.value === value);
 
@@ -45,17 +52,84 @@ export const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
       return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
+    // Filtering changes what is at each index, so the highlight has to reset
+    // or it points at whatever happens to be there now.
+    React.useEffect(() => setActiveIndex(0), [search, open]);
+
+    React.useEffect(() => {
+      if (!open) return;
+      listRef.current
+        ?.querySelector(`[data-index="${activeIndex}"]`)
+        ?.scrollIntoView?.({ block: 'nearest' });
+    }, [open, activeIndex]);
+
+    const commit = (option: ComboboxOption) => {
+      onValueChange?.(option.value);
+      setOpen(false);
+      setSearch('');
+      triggerRef.current?.focus();
+    };
+
+    /**
+     * The combobox had no keyboard handling at all — the options were plain
+     * divs with an onClick, so it could only be used with a mouse.
+     */
+    const onSearchKeyDown = (e: React.KeyboardEvent) => {
+      switch (e.key) {
+        case 'ArrowDown':
+          e.preventDefault();
+          return setActiveIndex((i) => (filteredOptions.length ? (i + 1) % filteredOptions.length : 0));
+        case 'ArrowUp':
+          e.preventDefault();
+          return setActiveIndex((i) =>
+            filteredOptions.length ? (i - 1 + filteredOptions.length) % filteredOptions.length : 0
+          );
+        case 'Home':
+          e.preventDefault();
+          return setActiveIndex(0);
+        case 'End':
+          e.preventDefault();
+          return setActiveIndex(Math.max(0, filteredOptions.length - 1));
+        case 'Enter': {
+          e.preventDefault();
+          const option = filteredOptions[activeIndex];
+          if (option) commit(option);
+          return;
+        }
+        case 'Escape':
+          e.preventDefault();
+          setOpen(false);
+          setSearch('');
+          return triggerRef.current?.focus();
+        case 'Tab':
+          return setOpen(false);
+      }
+    };
+
     return (
       <div ref={containerRef} data-slot="base" className={cn('relative w-full', classNames?.base, className)}>
         <button
-          ref={ref as React.Ref<HTMLButtonElement>}
+          ref={(node) => {
+            triggerRef.current = node;
+            if (typeof ref === 'function') ref(node);
+            else if (ref) ref.current = node;
+          }}
           type="button"
+          role="combobox"
           disabled={disabled}
           data-slot="trigger"
+          data-state={open ? 'open' : 'closed'}
           className={cn(comboboxTriggerStyles(), classNames?.trigger)}
           onClick={() => setOpen(!open)}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              setOpen(true);
+            }
+          }}
           aria-expanded={open}
           aria-haspopup="listbox"
+          aria-controls={open ? listId : undefined}
         >
           <span data-slot="value" className={cn(!selectedOption && 'text-veil-text-muted', classNames?.value)}>
             {selectedOption?.label || placeholder}
@@ -73,34 +147,43 @@ export const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
         </button>
 
         {open && (
-          <div role="listbox" data-slot="content" className={cn(comboboxContentStyles(), classNames?.content)}>
+          <div data-slot="content" className={cn(comboboxContentStyles(), classNames?.content)}>
+            {/* The search box sits beside the listbox, not inside it — a
+                listbox may only contain options. */}
             <div className="px-2 py-1.5">
               <input
                 type="text"
                 data-slot="search"
+                aria-label="Filter options"
+                aria-controls={listId}
+                aria-activedescendant={
+                  filteredOptions.length ? `${baseId}-opt-${activeIndex}` : undefined
+                }
                 className={cn('w-full bg-transparent text-sm text-veil-text-primary placeholder:text-veil-text-muted outline-none', classNames?.search)}
                 placeholder="Search..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
+                onKeyDown={onSearchKeyDown}
                 autoFocus
               />
             </div>
+            <div ref={listRef} id={listId} role="listbox">
             {filteredOptions.length === 0 ? (
               <div data-slot="empty" className={cn(comboboxEmptyStyles(), classNames?.empty)}>No options found.</div>
             ) : (
-              filteredOptions.map((option) => (
+              filteredOptions.map((option, i) => (
                 <div
                   key={option.value}
+                  id={`${baseId}-opt-${i}`}
                   role="option"
                   aria-selected={value === option.value}
                   data-slot="item"
+                  data-index={i}
+                  data-active={i === activeIndex}
                   className={cn(comboboxItemStyles(), classNames?.item)}
                   data-selected={value === option.value}
-                  onClick={() => {
-                    onValueChange?.(option.value);
-                    setOpen(false);
-                    setSearch('');
-                  }}
+                  onPointerEnter={() => setActiveIndex(i)}
+                  onClick={() => commit(option)}
                 >
                   {option.label}
                   {value === option.value && (
@@ -111,6 +194,7 @@ export const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
                 </div>
               ))
             )}
+            </div>
           </div>
         )}
       </div>
