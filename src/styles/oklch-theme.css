@@ -2,8 +2,8 @@
    Perceptual equivalent of the Midnight Iris accent (#7B6BF7 / #A78BFA). */
 
 [data-oklch-accent] {
-  --veil-accent: oklch(62% 0.2 285);
-  --veil-accent-secondary: oklch(75% 0.13 290);
-  --veil-border-focus: oklch(62% 0.2 285 / 0.4);
-  --veil-ring: oklch(62% 0.2 285 / 0.25);
+  --onyx-accent: oklch(62% 0.2 285);
+  --onyx-accent-secondary: oklch(75% 0.13 290);
+  --onyx-border-focus: oklch(62% 0.2 285 / 0.4);
+  --onyx-ring: oklch(62% 0.2 285 / 0.25);
 }

@@ -5,9 +5,9 @@ export const accordionRootVariants = cva('w-full', {
   variants: {
     variant: {
       /** Hairline-divided list inside one border. */
-      default: 'rounded-veil-lg border border-veil-border divide-y divide-veil-border-subtle',
+      default: 'rounded-onyx-lg border border-onyx-border divide-y divide-onyx-border-subtle',
       /** Dividers only, no outer chrome. */
-      ghost: 'divide-y divide-veil-border-subtle',
+      ghost: 'divide-y divide-onyx-border-subtle',
       /** Each item its own card, for a looser, more scannable list. */
       separated: 'flex flex-col gap-2',
     },
@@ -23,14 +23,14 @@ export const accordionItemVariants = cva('', {
       default: '',
       ghost: '',
       separated:
-        'rounded-veil-lg border border-veil-border bg-veil-surface/30 transition-colors data-[state=open]:bg-veil-surface/60',
+        'rounded-onyx-lg border border-onyx-border bg-onyx-surface/30 transition-colors data-[state=open]:bg-onyx-surface/60',
     },
   },
   defaultVariants: { variant: 'default' },
 });
 
 export const triggerVariants = cva(
-  'group/trigger flex w-full items-center gap-3 py-4 px-5 text-left text-sm font-medium text-veil-text-primary transition-colors hover:text-veil-accent focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-veil-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-veil-text-primary',
+  'group/trigger flex w-full items-center gap-3 py-4 px-5 text-left text-sm font-medium text-onyx-text-primary transition-colors hover:text-onyx-accent focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-onyx-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-onyx-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-onyx-text-primary',
   {
     variants: {
       iconPosition: {
@@ -50,7 +50,7 @@ export const triggerVariants = cva(
  * `transition-all` had no effect and the panel simply popped.
  */
 export const contentBase =
-  'grid transition-[grid-template-rows] duration-veil-base ease-out motion-reduce:transition-none';
+  'grid transition-[grid-template-rows] duration-onyx-base ease-out motion-reduce:transition-none';
 
 export const contentOpen = 'grid-rows-[1fr]';
 export const contentClosed = 'grid-rows-[0fr]';
@@ -58,9 +58,9 @@ export const contentClosed = 'grid-rows-[0fr]';
 /** The row that actually clips. Height animation needs min-h-0 on the child. */
 export const contentClipBase = 'min-h-0 overflow-hidden';
 
-export const innerBase = 'px-5 pb-4 text-sm leading-relaxed text-veil-text-muted';
+export const innerBase = 'px-5 pb-4 text-sm leading-relaxed text-onyx-text-muted';
 
-export const iconBase = 'transition-colors group-hover/trigger:text-veil-accent';
+export const iconBase = 'transition-colors group-hover/trigger:text-onyx-accent';
 
 export function accordionTriggerStyles(
   opts: { iconPosition?: 'start' | 'end'; className?: string } = {}

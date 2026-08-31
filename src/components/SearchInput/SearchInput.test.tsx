@@ -12,7 +12,7 @@ describe('SearchInput', () => {
   it('reports typing', () => {
     const onChange = vi.fn();
     render(<SearchInput value="" onChange={onChange} />);
-    fireEvent.change(screen.getByDisplayValue(''), { target: { value: 'veil' } });
+    fireEvent.change(screen.getByDisplayValue(''), { target: { value: 'onyx' } });
     expect(onChange).toHaveBeenCalled();
   });
 

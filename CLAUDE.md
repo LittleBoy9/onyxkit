@@ -1,4 +1,4 @@
-# CLAUDE.md — veil.ui
+# CLAUDE.md — onyxkit
 
 Guidance for Claude Code working in this repository.
 
@@ -10,10 +10,12 @@ Guidance for Claude Code working in this repository.
 
 ## What this project is
 
-**veil.ui** — a lightweight React 18 + TypeScript component library built on
+**onyxkit** — a lightweight React 18 + TypeScript component library built on
 Tailwind CSS, published to npm as `onyxkit` (currently `0.1.0`).
-> The bare name `veil-ui` is unavailable: npm strips punctuation when checking
-> for near-duplicates, and it collides exactly with the existing `veilui`.
+> The project was originally called `veil-ui`. npm rejected that name and every
+> `veil*` variant: it strips punctuation before comparing, so `veil-ui` collides
+> with the published `veilui` and `veil-uikit` with `veil-ui-kit`. Everything —
+> tokens (`--onyx-*`), utility classes, theme types — was renamed to `onyx`.
 
 **72 components**, all exported from a single barrel ([src/index.ts](src/index.ts)),
 bundled by Rollup into ESM + CJS + `.d.ts` with `preserveModules: true` (one
@@ -26,7 +28,7 @@ Non-negotiable invariants — every change must preserve these:
 | **No CSS-in-JS, no runtime style generation** | Styles are static Tailwind class strings composed by `cn()`. This is the library's entire selling point. |
 | **No new runtime dependencies** | Only `clsx`, `tailwind-merge` (peer-installed) and `class-variance-authority` (bundled). Adding more breaks the "lightweight" claim. |
 | **React / ReactDOM / Tailwind are peer deps** | Consumers bring their own. Never import them as direct deps. |
-| **Every visual value is a `--veil-*` token** | Raw hex or stock Tailwind palette classes (`zinc-800`, `blue-500`) break theming. |
+| **Every visual value is a `--onyx-*` token** | Raw hex or stock Tailwind palette classes (`zinc-800`, `blue-500`) break theming. |
 | **`sideEffects: false`** | No module-level side effects in `src/`. |
 
 **Design system: "Midnight Iris"** — dark-first editorial aesthetic. Ink-black
@@ -50,9 +52,9 @@ src/
 │   ├── variables.css           #   ← :root tokens + [data-theme="light"]
 │   ├── index.css               #   ← entry: imports the rest, declares @layer order
 │   ├── oklch-theme.css         #   ← opt-in OKLCH accent via [data-oklch-accent]
-│   ├── modern-animations.css   #   ← @starting-style utilities (veil-fade-in, …)
+│   ├── modern-animations.css   #   ← @starting-style utilities (onyx-fade-in, …)
 │   ├── reduced-motion.css      #   ← prefers-reduced-motion collapse
-│   └── container-queries.css   #   ← .veil-cq-* utilities
+│   └── container-queries.css   #   ← .onyx-cq-* utilities
 ├── utils/                      # cn, cva re-export, slots type, polymorphic helper
 └── test/setup.ts               # jest-dom matchers
 
@@ -120,7 +122,7 @@ Type-aware rules mean lint needs the TS program; it is slower than `tsc` alone.
 
 ## ⚠️ The playground consumes `dist/`, not `src/`
 
-`playground/node_modules/veil-ui` is a symlink to the repo root, and the root
+`playground/node_modules/onyxkit` is a symlink to the repo root, and the root
 `package.json` `exports` field points at `dist/`. So the playground imports
 **built** code.
 
@@ -249,17 +251,17 @@ the two layers agree — that check is on you.
 
 Public theming API (all exported from the barrel):
 `ThemeProvider`, `useTheme`, `createTheme`, `mergeTheme`, `themeToCssVars`,
-`themeToCssString`, `defaultTheme`, plus the `Veil*` config types.
+`themeToCssString`, `defaultTheme`, plus the `Onyx*` config types.
 
 **`ThemeProvider` re-emits the derived tokens, and it has to.**
 A custom property holding `var()`/`calc()` is substituted against the element it
-is *declared* on. `--veil-accent-hover` and the `--veil-radius-*` scale are
-declared on `:root` in `variables.css`, so overriding `--veil-accent` or
-`--veil-radius` on the provider's wrapper `<div>` left them resolving against
+is *declared* on. `--onyx-accent-hover` and the `--onyx-radius-*` scale are
+declared on `:root` in `variables.css`, so overriding `--onyx-accent` or
+`--onyx-radius` on the provider's wrapper `<div>` left them resolving against
 `:root` — a themed accent kept the stock violet hover, a themed radius kept the
 stock 6px scale. [cssVars.ts](src/theme/cssVars.ts) therefore emits
-`--veil-accent-hover` / `--veil-accent-active` and
-`--veil-radius-{xs,sm,md,xl}` itself. **Any new token defined in
+`--onyx-accent-hover` / `--onyx-accent-active` and
+`--onyx-radius-{xs,sm,md,xl}` itself. **Any new token defined in
 `variables.css` as a `var()`/`calc()` of another token must be added there
 too**, or it will silently desync inside a provider.
 
@@ -268,30 +270,30 @@ differs per ground — dark lifts the accent toward white, light darkens it, sin
 lightening on white loses contrast. `ThemeProvider` also sets `color-scheme`
 from it, so native controls inside a themed subtree render correctly.
 
-Tokens that are plain constants — `--veil-shadow-*`, `--veil-border-width`,
-`--veil-disabled-opacity`, `--veil-radius-full` — are *not* emitted, and do not
+Tokens that are plain constants — `--onyx-shadow-*`, `--onyx-border-width`,
+`--onyx-disabled-opacity`, `--onyx-radius-full` — are *not* emitted, and do not
 need to be: they inherit from `:root` unchanged.
 
 ### Colour tokens accept any CSS format
 
-Every `--veil-*` colour is a **plain CSS colour in whatever format you like** —
+Every `--onyx-*` colour is a **plain CSS colour in whatever format you like** —
 hex, `rgb()`, `hsl()`, `oklch()`, a named colour. Tailwind consumes them through
 `color-mix()`:
 
 ```js
-'veil-accent': 'color-mix(in srgb, var(--veil-accent) calc(<alpha-value> * 100%), transparent)'
+'onyx-accent': 'color-mix(in srgb, var(--onyx-accent) calc(<alpha-value> * 100%), transparent)'
 ```
 
 Consequences worth knowing:
 
-- **Opacity modifiers work on every colour token** — `bg-veil-danger/10`,
-  `ring-veil-accent/70`, `border-veil-border/40` all emit real CSS.
+- **Opacity modifiers work on every colour token** — `bg-onyx-danger/10`,
+  `ring-onyx-accent/70`, `border-onyx-border/40` all emit real CSS.
 - **Never write a bare `r, g, b` tuple** into `variables.css` or `defaults.ts`.
   Tuples are not valid CSS colours and `color-mix()` will reject them, silently
   dropping the declaration.
-- Consuming a token in raw CSS is just `var(--veil-accent)` — no `rgb()` wrapper.
+- Consuming a token in raw CSS is just `var(--onyx-accent)` — no `rgb()` wrapper.
 - This relies on `color-mix()` (Chrome 111+, Safari 16.2+, Firefox 113+), which
-  the project already required for `--veil-accent-hover` and the `oklch()` overlays.
+  the project already required for `--onyx-accent-hover` and the `oklch()` overlays.
 
 > This replaced an earlier design where some tokens were RGB tuples and others
 > were full colours. Under that split, an opacity modifier on a non-tuple token
@@ -303,17 +305,17 @@ Consequences worth knowing:
 
 [tailwind.config.js](tailwind.config.js) (root) and
 [playground/tailwind.config.js](playground/tailwind.config.js) declare the same
-`veil-*` color / radius / shadow / duration aliases. **Edit both** when adding a
+`onyx-*` color / radius / shadow / duration aliases. **Edit both** when adding a
 token, or the playground and library disagree.
 
 ### Focus rings
 
-`ring-[1.5px] ring-veil-accent/70 ring-offset-2 ring-offset-veil-ink` is the
+`ring-[1.5px] ring-onyx-accent/70 ring-offset-2 ring-offset-onyx-ink` is the
 established pattern. Never use Tailwind's default blue focus ring.
 
 ### Radius & spacing
 
-`rounded-veil` (6px) for controls — buttons, inputs, badges. `rounded-veil-lg`
+`rounded-onyx` (6px) for controls — buttons, inputs, badges. `rounded-onyx-lg`
 (10px) for surfaces — cards, dialogs, sheets. Use the Tailwind spacing scale
 (`p-4`, `gap-2`); no raw `px` values, no arbitrary values unless the design
 genuinely requires one.
@@ -333,7 +335,7 @@ harness. Its data model:
 | [App.tsx](playground/src/App.tsx) | `demoMap` (docId → kitchen-sink demo) + hash routing |
 | [DocPage.tsx](playground/src/components/DocPage.tsx) | Renders header → import → examples (preview + code) → API table → right-hand TOC |
 | [Sidebar.tsx](playground/src/components/Sidebar.tsx) | Categorized nav + search, driven by `registry` and `categories` |
-| [ThemeToggle.tsx](playground/src/components/ThemeToggle.tsx) | Flips `data-theme` on `<html>`, persisted to `localStorage['veil-theme']`; [index.html](playground/index.html) sets it pre-paint to avoid a flash |
+| [ThemeToggle.tsx](playground/src/components/ThemeToggle.tsx) | Flips `data-theme` on `<html>`, persisted to `localStorage['onyx-theme']`; [index.html](playground/index.html) sets it pre-paint to avoid a flash |
 
 Note: a doc entry does **not** have to map to a component — `theme-configurator`
 is a virtual entry documenting `ThemeProvider`.
@@ -454,8 +456,8 @@ when directly in the way.
 - **Slider was not draggable.** Its `<input type="range">` was `sr-only`, so only
   keyboard worked. The input now overlays the track at `opacity-0`, full size.
 - **`bg-[#141416]`** hardcoded in Textarea/Select/Combobox/OTPInput — a near-black
-  that ignored the theme and broke light mode. Now `bg-veil-surface/50`.
-- **Overlay backdrops** used `bg-black/70`; now the `--veil-overlay*` tokens, so
+  that ignored the theme and broke light mode. Now `bg-onyx-surface/50`.
+- **Overlay backdrops** used `bg-black/70`; now the `--onyx-overlay*` tokens, so
   they respond to the theme. No component contains a hardcoded colour any more.
 - **`ScrollArea`** injected a `<style>` per instance targeting `[data-scroll-area]`,
   an attribute nothing carried — the scrollbar styling never applied. Now token-
@@ -517,20 +519,20 @@ order is fixed: build the package, then install and build the playground.
 The docs use **hash routing**, so no SPA rewrite/redirect rules are needed on
 any host.
 
-`playground/vite.config.ts` reads `base` from `VEIL_BASE` (default `/`):
+`playground/vite.config.ts` reads `base` from `ONYX_BASE` (default `/`):
 
 | Host | Setting |
 |---|---|
-| Vercel / Netlify / Cloudflare Pages (domain root) | leave `VEIL_BASE` unset |
-| GitHub Pages (served at `/<repo>/`) | `VEIL_BASE=/veil.ui/` |
+| Vercel / Netlify / Cloudflare Pages (domain root) | leave `ONYX_BASE` unset |
+| GitHub Pages (served at `/<repo>/`) | `ONYX_BASE=/onyxkit/` |
 
 [.github/workflows/deploy-docs.yml](.github/workflows/deploy-docs.yml) builds and
-publishes to GitHub Pages on every push to `main`, setting `VEIL_BASE` from the
+publishes to GitHub Pages on every push to `main`, setting `ONYX_BASE` from the
 repo name automatically. Enable it once under **Settings → Pages → Source →
 GitHub Actions**.
 
-`vite preview` must be given the *same* `VEIL_BASE` the build used, or the HTML
-will reference `/veil.ui/assets/…` while the server serves from `/`.
+`vite preview` must be given the *same* `ONYX_BASE` the build used, or the HTML
+will reference `/onyxkit/assets/…` while the server serves from `/`.
 
 ---
 

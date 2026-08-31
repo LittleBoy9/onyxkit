@@ -60,16 +60,16 @@ function Segmented({
   onChange: (v: string) => void;
 }) {
   return (
-    <div className="inline-flex flex-wrap gap-1 rounded-veil border border-veil-border-subtle bg-veil-ink/50 p-1">
+    <div className="inline-flex flex-wrap gap-1 rounded-onyx border border-onyx-border-subtle bg-onyx-ink/50 p-1">
       {options.map((o) => (
         <button
           key={o}
           onClick={() => onChange(o)}
           aria-pressed={value === o}
-          className={`rounded-veil-sm px-2.5 py-1 text-[12px] transition-colors ${
+          className={`rounded-onyx-sm px-2.5 py-1 text-[12px] transition-colors ${
             value === o
-              ? 'bg-veil-accent text-veil-accent-ink'
-              : 'text-veil-text-muted hover:text-veil-text-primary'
+              ? 'bg-onyx-accent text-onyx-accent-ink'
+              : 'text-onyx-text-muted hover:text-onyx-text-primary'
           }`}
         >
           {o}
@@ -93,9 +93,9 @@ function ControlRow({
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between gap-3">
-        <code className="text-[12px] font-mono text-veil-accent/90">{label}</code>
+        <code className="text-[12px] font-mono text-onyx-accent/90">{label}</code>
         {control.type === 'number' && (
-          <span className="text-[11px] tabular-nums text-veil-text-muted">{String(value)}</span>
+          <span className="text-[11px] tabular-nums text-onyx-text-muted">{String(value)}</span>
         )}
       </div>
 
@@ -114,13 +114,13 @@ function ControlRow({
           onClick={() => onChange(!value)}
           className={`inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2
                       border-transparent p-0 transition-colors focus-visible:outline-none
-                      focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70
-                      focus-visible:ring-offset-2 focus-visible:ring-offset-veil-ink ${
-            value ? 'bg-veil-accent' : 'bg-veil-surface-3'
+                      focus-visible:ring-[1.5px] focus-visible:ring-onyx-accent/70
+                      focus-visible:ring-offset-2 focus-visible:ring-offset-onyx-ink ${
+            value ? 'bg-onyx-accent' : 'bg-onyx-surface-3'
           }`}
         >
           <span
-            className={`pointer-events-none block h-4 w-4 rounded-full bg-veil-accent-ink shadow-sm
+            className={`pointer-events-none block h-4 w-4 rounded-full bg-onyx-accent-ink shadow-sm
                         transition-transform duration-200 ${value ? 'translate-x-4' : 'translate-x-0'}`}
           />
         </button>
@@ -131,7 +131,7 @@ function ControlRow({
           value={String(value ?? '')}
           onChange={(e) => onChange(e.target.value)}
           aria-label={label}
-          className="w-full rounded-veil border border-veil-border bg-veil-ink/50 px-2.5 py-1.5 text-[12px] text-veil-text-primary outline-none transition-colors placeholder:text-veil-text-placeholder focus:border-veil-border-focus"
+          className="w-full rounded-onyx border border-onyx-border bg-onyx-ink/50 px-2.5 py-1.5 text-[12px] text-onyx-text-primary outline-none transition-colors placeholder:text-onyx-text-placeholder focus:border-onyx-border-focus"
         />
       )}
 
@@ -144,10 +144,10 @@ function ControlRow({
           value={Number(value)}
           aria-label={label}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-veil-surface-3 outline-none
+          className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-onyx-surface-3 outline-none
                      [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5
                      [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full
-                     [&::-webkit-slider-thumb]:bg-veil-accent [&::-webkit-slider-thumb]:cursor-grab"
+                     [&::-webkit-slider-thumb]:bg-onyx-accent [&::-webkit-slider-thumb]:cursor-grab"
         />
       )}
     </div>
@@ -176,18 +176,18 @@ export function PropsPlayground({ config }: { config: PlaygroundConfig }) {
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-veil-border bg-veil-surface/30">
-      <div className="flex items-center justify-between border-b border-veil-border-subtle px-4 py-2.5">
+    <div className="overflow-hidden rounded-xl border border-onyx-border bg-onyx-surface/30">
+      <div className="flex items-center justify-between border-b border-onyx-border-subtle px-4 py-2.5">
         <div className="flex items-center gap-2">
           <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inset-0 rounded-full bg-veil-accent animate-veil-pulse-ring" />
-            <span className="relative h-1.5 w-1.5 rounded-full bg-veil-accent" />
+            <span className="absolute inset-0 rounded-full bg-onyx-accent animate-onyx-pulse-ring" />
+            <span className="relative h-1.5 w-1.5 rounded-full bg-onyx-accent" />
           </span>
-          <span className="text-[12px] font-medium text-veil-text-primary">Playground</span>
+          <span className="text-[12px] font-medium text-onyx-text-primary">Playground</span>
         </div>
         <button
           onClick={reset}
-          className="text-[11px] text-veil-text-muted transition-colors hover:text-veil-text-primary"
+          className="text-[11px] text-onyx-text-muted transition-colors hover:text-onyx-text-primary"
         >
           Reset
         </button>
@@ -195,23 +195,23 @@ export function PropsPlayground({ config }: { config: PlaygroundConfig }) {
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_260px] xl:grid-cols-[minmax(0,1fr)_300px]">
         {/* live preview + generated code */}
-        <div className="flex min-w-0 flex-col border-b border-veil-border-subtle lg:border-b-0 lg:border-r">
+        <div className="flex min-w-0 flex-col border-b border-onyx-border-subtle lg:border-b-0 lg:border-r">
           <div className="flex flex-1 min-h-[150px] items-center justify-center p-8">
             {config.render(values, children)}
           </div>
-          <div className="border-t border-veil-border-subtle bg-veil-surface/10">
+          <div className="border-t border-onyx-border-subtle bg-onyx-surface/10">
             {/* Header row keeps Copy out of the code's flow — it used to sit on
                 top of the snippet and collide with long lines. */}
-            <div className="flex items-center justify-between border-b border-veil-border-subtle px-4 py-2">
-              <span className="font-mono text-[11px] text-veil-text-muted">tsx</span>
+            <div className="flex items-center justify-between border-b border-onyx-border-subtle px-4 py-2">
+              <span className="font-mono text-[11px] text-onyx-text-muted">tsx</span>
               <button
                 onClick={copy}
                 aria-label="Copy snippet"
-                className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] text-veil-text-muted transition-colors hover:bg-veil-text-primary/[0.06] hover:text-veil-text-secondary"
+                className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] text-onyx-text-muted transition-colors hover:bg-onyx-text-primary/[0.06] hover:text-onyx-text-secondary"
               >
                 {copied ? (
                   <>
-                    <svg width="13" height="13" viewBox="0 0 15 15" fill="none" className="text-veil-success">
+                    <svg width="13" height="13" viewBox="0 0 15 15" fill="none" className="text-onyx-success">
                       <path d="M11.4669 3.72684C11.7558 3.91574 11.8362 4.30308 11.6474 4.59198L7.39239 11.1873C7.30557 11.3262 7.16586 11.4232 7.00571 11.4559C6.84556 11.4886 6.67938 11.4537 6.54736 11.3604L3.32389 9.18943C3.04737 8.99842 2.9744 8.62204 3.16541 8.34552C3.35642 8.069 3.7328 7.99603 4.00932 8.18704L6.77667 10.0559L10.6619 3.96342C10.8508 3.67452 11.2381 3.59415 11.527 3.78305C11.5408 3.79186 11.5542 3.80118 11.567 3.81099L11.4669 3.72684Z" fill="currentColor" />
                     </svg>
                     Copied

@@ -1,6 +1,6 @@
-# AGENTS.md — veil.ui
+# AGENTS.md — onyxkit
 
-**veil.ui** (published to npm as `onyxkit`) is a lightweight React 18 + TypeScript UI component library built on
+**onyxkit** (published to npm as `onyxkit`) is a lightweight React 18 + TypeScript UI component library built on
 Tailwind CSS, with no CSS-in-JS and no runtime style generation.
 
 ---

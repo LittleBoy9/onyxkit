@@ -47,7 +47,7 @@ export const CircularProgress = React.forwardRef<HTMLDivElement, CircularProgres
             stroke="currentColor"
             strokeWidth={strokeWidth}
             data-slot="track"
-            className={cn('text-veil-text-primary/[0.06]', classNames?.track)}
+            className={cn('text-onyx-text-primary/[0.06]', classNames?.track)}
           />
           <circle
             cx={size / 2}
@@ -60,7 +60,7 @@ export const CircularProgress = React.forwardRef<HTMLDivElement, CircularProgres
             strokeDasharray={circumference}
             strokeDashoffset={offset}
             data-slot="indicator"
-            className={cn('text-veil-accent transition-all duration-500 ease-out', classNames?.indicator)}
+            className={cn('text-onyx-accent transition-all duration-500 ease-out', classNames?.indicator)}
           />
         </svg>
         {showValue && (

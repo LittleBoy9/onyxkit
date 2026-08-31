@@ -12,9 +12,9 @@ export const sizeMap: Record<string, string> = {
   lg: 'h-6 w-6',
 };
 
-export const colorEmpty = 'text-veil-text-placeholder';
-export const colorFilled = 'text-veil-accent';
-export const colorHalf = 'text-veil-accent';
+export const colorEmpty = 'text-onyx-text-placeholder';
+export const colorFilled = 'text-onyx-accent';
+export const colorHalf = 'text-onyx-accent';
 
 export function ratingStyles({ readonly, className }: { readonly?: boolean; className?: string }): string {
   return cn(containerBase, readonly && starReadonly, className);

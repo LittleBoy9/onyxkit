@@ -44,7 +44,7 @@ for (const srcPath of clientSources) {
 /*
  * The root package.json is `"type": "module"`, so Node reads every .js under
  * the package as ESM — including the CommonJS build, which made
- * require('veil-ui') throw "exports is not defined in ES module scope".
+ * require('onyxkit') throw "exports is not defined in ES module scope".
  * A nested package.json scopes dist/cjs back to CommonJS.
  */
 fs.writeFileSync(

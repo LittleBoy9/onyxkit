@@ -1,12 +1,12 @@
 import { cn } from '../../utils/cn';
 
 export const navBase =
-  'fixed bottom-0 left-0 right-0 z-50 flex h-14 items-center justify-around border-t border-veil-border-subtle bg-veil-ink/90 backdrop-blur-xl';
+  'fixed bottom-0 left-0 right-0 z-50 flex h-14 items-center justify-around border-t border-onyx-border-subtle bg-onyx-ink/90 backdrop-blur-xl';
 
 export const itemBase =
-  'flex flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium text-veil-text-muted transition-colors hover:text-veil-text-secondary';
+  'flex flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium text-onyx-text-muted transition-colors hover:text-onyx-text-secondary';
 
-export const itemActive = 'text-veil-accent';
+export const itemActive = 'text-onyx-accent';
 
 export const iconBase = 'h-5 w-5';
 

@@ -7,7 +7,7 @@ export const collapsibleRootVariants = cva('w-full', {
       /** No chrome — the original behaviour. */
       plain: '',
       /** A bordered card that tints when open. */
-      card: 'rounded-veil-lg border border-veil-border bg-veil-surface/30 transition-colors data-[state=open]:bg-veil-surface/60',
+      card: 'rounded-onyx-lg border border-onyx-border bg-onyx-surface/30 transition-colors data-[state=open]:bg-onyx-surface/60',
     },
   },
   defaultVariants: { variant: 'plain' },
@@ -18,7 +18,7 @@ export type CollapsibleVariant = NonNullable<
 >;
 
 export const triggerVariants = cva(
-  'group/trigger flex w-full items-center gap-3 rounded-veil text-left text-sm font-medium text-veil-text-primary transition-colors hover:text-veil-accent focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-veil-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-veil-text-primary',
+  'group/trigger flex w-full items-center gap-3 rounded-onyx text-left text-sm font-medium text-onyx-text-primary transition-colors hover:text-onyx-accent focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-onyx-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-onyx-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-onyx-text-primary',
   {
     variants: {
       variant: { plain: 'py-3', card: 'px-4 py-3' },
@@ -36,7 +36,7 @@ export const triggerVariants = cva(
  * in the project, so they emitted no CSS either way.
  */
 export const contentBase =
-  'grid transition-[grid-template-rows] duration-veil-base ease-out motion-reduce:transition-none';
+  'grid transition-[grid-template-rows] duration-onyx-base ease-out motion-reduce:transition-none';
 
 export const contentOpen = 'grid-rows-[1fr]';
 export const contentClosed = 'grid-rows-[0fr]';
@@ -44,14 +44,14 @@ export const contentClosed = 'grid-rows-[0fr]';
 /** Height animation needs min-h-0 on the clipped child. */
 export const contentClipBase = 'min-h-0 overflow-hidden';
 
-export const innerVariants = cva('text-sm text-veil-text-muted', {
+export const innerVariants = cva('text-sm text-onyx-text-muted', {
   variants: {
     variant: { plain: 'pb-3', card: 'px-4 pb-3' },
   },
   defaultVariants: { variant: 'plain' },
 });
 
-export const iconBase = 'transition-colors group-hover/trigger:text-veil-accent';
+export const iconBase = 'transition-colors group-hover/trigger:text-onyx-accent';
 
 export function collapsibleTriggerStyles(
   opts: { variant?: CollapsibleVariant; iconPosition?: 'start' | 'end'; className?: string } = {}

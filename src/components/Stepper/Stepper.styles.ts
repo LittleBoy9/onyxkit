@@ -38,9 +38,9 @@ export const stepperIndicatorVariants = cva(
   {
     variants: {
       status: {
-        completed: 'bg-veil-accent text-veil-accent-ink',
-        current: 'bg-veil-surface-elevated text-veil-accent border border-veil-accent/50',
-        pending: 'bg-veil-surface-elevated text-veil-text-muted border border-veil-border-strong',
+        completed: 'bg-onyx-accent text-onyx-accent-ink',
+        current: 'bg-onyx-surface-elevated text-onyx-accent border border-onyx-accent/50',
+        pending: 'bg-onyx-surface-elevated text-onyx-text-muted border border-onyx-border-strong',
       },
     },
     defaultVariants: {
@@ -56,13 +56,13 @@ const titleBase = 'text-sm font-medium';
 export function stepperTitleStyles({ status }: { status: StepperStatus }): string {
   return cn(
     titleBase,
-    status === 'completed' && 'text-veil-text-primary',
-    status === 'current' && 'text-veil-accent',
-    status === 'pending' && 'text-veil-text-muted'
+    status === 'completed' && 'text-onyx-text-primary',
+    status === 'current' && 'text-onyx-accent',
+    status === 'pending' && 'text-onyx-text-muted'
   );
 }
 
-export const descriptionBase = 'text-xs text-veil-text-muted mt-0.5';
+export const descriptionBase = 'text-xs text-onyx-text-muted mt-0.5';
 
 /**
  * The connector is absolutely positioned off the *indicator's* centre, which is
@@ -83,5 +83,5 @@ export const connectorOrientations: Record<string, string> = {
 
 /** Filled behind completed steps so the bar reads as progress, not decoration. */
 export function connectorStatusStyles(completed: boolean): string {
-  return completed ? 'bg-veil-accent' : 'bg-veil-border-strong';
+  return completed ? 'bg-onyx-accent' : 'bg-onyx-border-strong';
 }

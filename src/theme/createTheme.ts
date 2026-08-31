@@ -1,4 +1,4 @@
-import type { VeilThemeConfig } from './types';
+import type { OnyxThemeConfig } from './types';
 
 /**
  * Type-safe helper for creating a theme configuration object.
@@ -20,6 +20,6 @@ import type { VeilThemeConfig } from './types';
  * <ThemeProvider theme={customTheme}>...</ThemeProvider>
  * ```
  */
-export function createTheme(config: VeilThemeConfig): VeilThemeConfig {
+export function createTheme(config: OnyxThemeConfig): OnyxThemeConfig {
   return config;
 }

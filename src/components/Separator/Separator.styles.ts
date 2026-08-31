@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
 export const separatorVariants = cva(
-  'shrink-0 bg-veil-text-primary/10',
+  'shrink-0 bg-onyx-text-primary/10',
   {
     variants: {
       orientation: {
@@ -18,4 +18,4 @@ export const separatorVariants = cva(
 export type SeparatorOrientation = VariantProps<typeof separatorVariants>['orientation'];
 
 export const labelWrapperBase = 'flex items-center gap-3';
-export const labelTextBase = 'text-xs font-medium text-veil-text-muted uppercase tracking-wider';
+export const labelTextBase = 'text-xs font-medium text-onyx-text-muted uppercase tracking-wider';

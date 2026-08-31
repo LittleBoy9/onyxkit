@@ -69,7 +69,7 @@ const InfoIcon = () => (
 );
 
 const SlotsLabel = ({ children }: { children: ReactNode }) => (
-  <p className="text-[11px] font-medium uppercase tracking-wider text-veil-text-muted">{children}</p>
+  <p className="text-[11px] font-medium uppercase tracking-wider text-onyx-text-muted">{children}</p>
 );
 
 // ─── Foundation ───
@@ -89,14 +89,14 @@ export function ButtonDemo() {
         <Button size="lg">Large</Button>
       </div>
 
-      <div className="space-y-2 border-t border-veil-border-subtle pt-4">
+      <div className="space-y-2 border-t border-onyx-border-subtle pt-4">
         <SlotsLabel>Slots — startContent / endContent / classNames</SlotsLabel>
         <div className="flex flex-wrap items-center gap-3">
           <Button startContent={<PlusIcon />}>New project</Button>
           <Button variant="outline" endContent={<ArrowRightIcon />}>Continue</Button>
           <Button
             startContent={<SparkIcon />}
-            classNames={{ base: 'shadow-veil-surface', startContent: 'text-veil-accent-secondary' }}
+            classNames={{ base: 'shadow-onyx-surface', startContent: 'text-onyx-accent-secondary' }}
           >
             Custom slot styling
           </Button>
@@ -128,7 +128,7 @@ export function AvatarDemo() {
         <Avatar size="xl" name="Sam Park" status="offline" />
       </div>
 
-      <div className="space-y-2 border-t border-veil-border-subtle pt-4">
+      <div className="space-y-2 border-t border-onyx-border-subtle pt-4">
         <SlotsLabel>Slots — base / fallback / status</SlotsLabel>
         <div className="flex items-center gap-4">
           <Avatar
@@ -136,15 +136,15 @@ export function AvatarDemo() {
             name="VI"
             status="online"
             classNames={{
-              base: 'ring-2 ring-veil-accent ring-offset-2 ring-offset-veil-ink',
-              fallback: 'text-veil-accent',
-              status: 'ring-2 ring-veil-ink',
+              base: 'ring-2 ring-onyx-accent ring-offset-2 ring-offset-onyx-ink',
+              fallback: 'text-onyx-accent',
+              status: 'ring-2 ring-onyx-ink',
             }}
           />
           <Avatar
             size="lg"
             name="Zoe Kim"
-            classNames={{ base: 'bg-veil-accent-secondary/20', fallback: 'text-veil-accent-secondary' }}
+            classNames={{ base: 'bg-onyx-accent-secondary/20', fallback: 'text-onyx-accent-secondary' }}
           />
         </div>
       </div>
@@ -201,10 +201,10 @@ export function InputDemo() {
       <div className="space-y-1.5">
         <Label>Password</Label>
         <Input type="password" placeholder="••••••••" error />
-        <p className="text-xs text-veil-danger">Must be at least 8 characters</p>
+        <p className="text-xs text-onyx-danger">Must be at least 8 characters</p>
       </div>
 
-      <div className="space-y-2 border-t border-veil-border-subtle pt-4">
+      <div className="space-y-2 border-t border-onyx-border-subtle pt-4">
         <SlotsLabel>Slots — startContent / endContent / classNames</SlotsLabel>
         <Input placeholder="Search components…" startContent={<SearchIcon />} />
         <Input
@@ -216,7 +216,7 @@ export function InputDemo() {
         <Input
           placeholder="username"
           startContent={<span className="text-sm">@</span>}
-          classNames={{ base: 'border-veil-accent/50 focus-within:border-veil-accent', startContent: 'text-veil-accent' }}
+          classNames={{ base: 'border-onyx-accent/50 focus-within:border-onyx-accent', startContent: 'text-onyx-accent' }}
         />
       </div>
     </div>
@@ -272,7 +272,7 @@ export function SliderDemo() {
   return (
     <div className="max-w-sm space-y-3">
       <Slider value={val} onValueChange={setVal} />
-      <p className="text-sm text-veil-text-muted">Value: {val}</p>
+      <p className="text-sm text-onyx-text-muted">Value: {val}</p>
     </div>
   );
 }
@@ -282,7 +282,7 @@ export function OTPInputDemo() {
   return (
     <div className="space-y-3">
       <OTPInput length={6} value={val} onChange={setVal} separator="-" />
-      <p className="text-sm text-veil-text-muted">Value: {val || '—'}</p>
+      <p className="text-sm text-onyx-text-muted">Value: {val || '—'}</p>
     </div>
   );
 }
@@ -301,9 +301,9 @@ export function AlertDemo() {
         <AlertDescription>Changes saved successfully.</AlertDescription>
       </Alert>
 
-      <div className="space-y-2 border-t border-veil-border-subtle pt-4">
+      <div className="space-y-2 border-t border-onyx-border-subtle pt-4">
         <SlotsLabel>Slots — icon / content / classNames</SlotsLabel>
-        <Alert variant="info" icon={<InfoIcon />} classNames={{ icon: 'text-veil-info mt-0.5' }}>
+        <Alert variant="info" icon={<InfoIcon />} classNames={{ icon: 'text-onyx-info mt-0.5' }}>
           <AlertTitle>Icon slot</AlertTitle>
           <AlertDescription>Pass an <code>icon</code> and style any slot via <code>classNames</code>.</AlertDescription>
         </Alert>
@@ -371,9 +371,9 @@ export function TabsDemo() {
           <TabsTrigger value="password">Password</TabsTrigger>
           <TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>
-        <TabsContent value="account"><p className="text-sm text-veil-text-muted">Manage your account.</p></TabsContent>
-        <TabsContent value="password"><p className="text-sm text-veil-text-muted">Change password.</p></TabsContent>
-        <TabsContent value="settings"><p className="text-sm text-veil-text-muted">App settings.</p></TabsContent>
+        <TabsContent value="account"><p className="text-sm text-onyx-text-muted">Manage your account.</p></TabsContent>
+        <TabsContent value="password"><p className="text-sm text-onyx-text-muted">Change password.</p></TabsContent>
+        <TabsContent value="settings"><p className="text-sm text-onyx-text-muted">App settings.</p></TabsContent>
       </Tabs>
     </div>
   );
@@ -461,8 +461,8 @@ export function PopoverDemo() {
         <Button variant="outline">Open Popover</Button>
       </PopoverTrigger>
       <PopoverContent>
-        <h4 className="text-sm font-semibold text-veil-text-primary mb-2">Dimensions</h4>
-        <p className="text-sm text-veil-text-muted">Set dimensions for the layer.</p>
+        <h4 className="text-sm font-semibold text-onyx-text-primary mb-2">Dimensions</h4>
+        <p className="text-sm text-onyx-text-muted">Set dimensions for the layer.</p>
       </PopoverContent>
     </Popover>
   );
@@ -472,14 +472,14 @@ export function HoverCardDemo() {
   return (
     <HoverCard>
       <HoverCardTrigger>
-        <span className="text-sm text-veil-accent cursor-pointer hover:underline">@veil_ui</span>
+        <span className="text-sm text-onyx-accent cursor-pointer hover:underline">@onyx_ui</span>
       </HoverCardTrigger>
       <HoverCardContent>
         <div className="flex items-center gap-3">
-          <Avatar size="md" name="Veil UI" />
+          <Avatar size="md" name="Onyx Kit" />
           <div>
-            <p className="text-sm font-semibold text-veil-text-primary">veil-ui</p>
-            <p className="text-xs text-veil-text-muted">Zero-runtime React UI kit</p>
+            <p className="text-sm font-semibold text-onyx-text-primary">onyxkit</p>
+            <p className="text-xs text-onyx-text-muted">Zero-runtime React UI kit</p>
           </div>
         </div>
       </HoverCardContent>
@@ -493,11 +493,11 @@ export function CardDemo() {
   return (
     <Card className="max-w-sm">
       <CardHeader>
-        <h3 className="font-semibold text-veil-text-primary">Midnight Card</h3>
-        <p className="text-sm text-veil-text-muted">Floating on ink with hairline borders.</p>
+        <h3 className="font-semibold text-onyx-text-primary">Midnight Card</h3>
+        <p className="text-sm text-onyx-text-muted">Floating on ink with hairline borders.</p>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-veil-text-muted">Components are composed from plain Tailwind class strings.</p>
+        <p className="text-sm text-onyx-text-muted">Components are composed from plain Tailwind class strings.</p>
       </CardContent>
       <CardFooter className="gap-2">
         <Button size="sm">Confirm</Button>
@@ -585,7 +585,7 @@ export function CollapsibleDemo() {
   return (
     <Card className="max-w-sm overflow-hidden">
       <Collapsible defaultOpen>
-        <CollapsibleTrigger>What is veil-ui?</CollapsibleTrigger>
+        <CollapsibleTrigger>What is onyxkit?</CollapsibleTrigger>
         <CollapsibleContent>
           A lightweight React UI component library built on Tailwind CSS with zero runtime overhead.
         </CollapsibleContent>
@@ -598,14 +598,14 @@ export function CarouselDemo() {
   return (
     <div className="max-w-sm">
       <Carousel showDots showControls>
-        <div className="h-40 flex items-center justify-center bg-veil-surface border border-veil-border-subtle rounded-veil-lg">
-          <p className="text-lg font-semibold text-veil-text-primary">Slide 1</p>
+        <div className="h-40 flex items-center justify-center bg-onyx-surface border border-onyx-border-subtle rounded-onyx-lg">
+          <p className="text-lg font-semibold text-onyx-text-primary">Slide 1</p>
         </div>
-        <div className="h-40 flex items-center justify-center bg-veil-surface border border-veil-border-subtle rounded-veil-lg">
-          <p className="text-lg font-semibold text-veil-accent">Slide 2</p>
+        <div className="h-40 flex items-center justify-center bg-onyx-surface border border-onyx-border-subtle rounded-onyx-lg">
+          <p className="text-lg font-semibold text-onyx-accent">Slide 2</p>
         </div>
-        <div className="h-40 flex items-center justify-center bg-veil-surface border border-veil-border-subtle rounded-veil-lg">
-          <p className="text-lg font-semibold text-veil-text-muted">Slide 3</p>
+        <div className="h-40 flex items-center justify-center bg-onyx-surface border border-onyx-border-subtle rounded-onyx-lg">
+          <p className="text-lg font-semibold text-onyx-text-muted">Slide 3</p>
         </div>
       </Carousel>
     </div>
@@ -617,7 +617,7 @@ export function ScrollAreaDemo() {
     <ScrollArea className="h-48 max-w-[240px]">
       <div className="p-4 space-y-3">
         {Array.from({ length: 15 }, (_, i) => (
-          <p key={i} className="text-sm text-veil-text-muted">Item {i + 1} in scrollable area</p>
+          <p key={i} className="text-sm text-onyx-text-muted">Item {i + 1} in scrollable area</p>
         ))}
       </div>
     </ScrollArea>
@@ -674,11 +674,11 @@ export function ResizableDemo() {
     <div className="max-w-sm h-32">
       <ResizablePanelGroup>
         <ResizablePanel defaultSize={50}>
-          <div className="h-full flex items-center justify-center text-sm text-veil-text-muted border border-veil-border-subtle rounded-veil">Panel A</div>
+          <div className="h-full flex items-center justify-center text-sm text-onyx-text-muted border border-onyx-border-subtle rounded-onyx">Panel A</div>
         </ResizablePanel>
         <ResizableHandle />
         <ResizablePanel defaultSize={50}>
-          <div className="h-full flex items-center justify-center text-sm text-veil-text-muted border border-veil-border-subtle rounded-veil">Panel B</div>
+          <div className="h-full flex items-center justify-center text-sm text-onyx-text-muted border border-onyx-border-subtle rounded-onyx">Panel B</div>
         </ResizablePanel>
       </ResizablePanelGroup>
     </div>
@@ -692,7 +692,7 @@ export function SpinnerDemo() {
       <Spinner size="sm" />
       <Spinner size="md" />
       <Spinner size="lg" />
-      <div className="flex items-center gap-2 text-sm text-veil-text-muted">
+      <div className="flex items-center gap-2 text-sm text-onyx-text-muted">
         <Spinner size="sm" />
         Loading...
       </div>
@@ -754,7 +754,7 @@ export function AspectRatioDemo() {
         <img
           src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=800&q=80"
           alt="Gradient"
-          className="rounded-veil object-cover w-full h-full"
+          className="rounded-onyx object-cover w-full h-full"
         />
       </AspectRatio>
     </div>
@@ -819,7 +819,7 @@ export function ContextMenuDemo() {
   return (
     <ContextMenu>
       <ContextMenuTrigger>
-        <div className="h-32 w-64 flex items-center justify-center rounded-veil border border-dashed border-veil-border bg-veil-surface/50 text-sm text-veil-text-muted">
+        <div className="h-32 w-64 flex items-center justify-center rounded-onyx border border-dashed border-onyx-border bg-onyx-surface/50 text-sm text-onyx-text-muted">
           Right click here
         </div>
       </ContextMenuTrigger>
@@ -878,7 +878,7 @@ export function EmptyStateDemo() {
   return (
     <EmptyState
       icon={
-        <svg width="32" height="32" viewBox="0 0 15 15" fill="none" className="text-veil-text-muted">
+        <svg width="32" height="32" viewBox="0 0 15 15" fill="none" className="text-onyx-text-muted">
           <path d="M7.5 0.875C3.84187 0.875 0.875 3.84187 0.875 7.5C0.875 11.1581 3.84187 14.125 7.5 14.125C11.1581 14.125 14.125 11.1581 14.125 7.5C14.125 3.84187 11.1581 0.875 7.5 0.875ZM7.5 1.825C10.6344 1.825 13.175 4.36562 13.175 7.5C13.175 10.6344 10.6344 13.175 7.5 13.175C4.36562 13.175 1.825 10.6344 1.825 7.5C1.825 4.36562 4.36562 1.825 7.5 1.825Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
         </svg>
       }
@@ -892,7 +892,7 @@ export function EmptyStateDemo() {
 export function CopyButtonDemo() {
   return (
     <div className="flex items-center gap-3">
-      <code className="rounded-veil bg-veil-surface px-3 py-1.5 text-sm text-veil-text-secondary border border-veil-border-subtle">npm install onyxkit</code>
+      <code className="rounded-onyx bg-onyx-surface px-3 py-1.5 text-sm text-onyx-text-secondary border border-onyx-border-subtle">npm install onyxkit</code>
       <CopyButton text="npm install onyxkit" />
     </div>
   );
@@ -933,7 +933,7 @@ export function TableDemo() {
       </TableHeader>
       <TableBody>
         {[
-          { name: 'veil-ui', version: '0.1.0', downloads: '1,240' },
+          { name: 'onyxkit', version: '0.1.0', downloads: '1,240' },
           { name: 'react', version: '18.3.1', downloads: '98,200' },
           { name: 'tailwindcss', version: '3.4.4', downloads: '44,100' },
         ].map((r) => (
@@ -1100,7 +1100,7 @@ export function TourDemo() {
         steps={[
           {
             target: '#sidebar-logo',
-            title: 'Welcome to veil-ui',
+            title: 'Welcome to onyxkit',
             description: 'This is your navigation sidebar. Click any component to view its docs.',
           },
           {
@@ -1181,11 +1181,11 @@ export function RatingDemo() {
     <div className="space-y-4">
       <div className="flex items-center gap-3">
         <Rating value={value} onValueChange={setValue} size="lg" />
-        <span className="text-sm text-veil-text-muted">{value} / 5</span>
+        <span className="text-sm text-onyx-text-muted">{value} / 5</span>
       </div>
       <div className="flex items-center gap-3">
         <Rating value={4} readonly size="md" />
-        <span className="text-sm text-veil-text-muted">Read-only</span>
+        <span className="text-sm text-onyx-text-muted">Read-only</span>
       </div>
     </div>
   );
@@ -1196,7 +1196,7 @@ export function NumberInputDemo() {
   return (
     <div className="flex items-center gap-6">
       <NumberInput value={value} onValueChange={setValue} min={0} max={20} step={1} />
-      <div className="text-sm text-veil-text-muted">Value: {value}</div>
+      <div className="text-sm text-onyx-text-muted">Value: {value}</div>
     </div>
   );
 }
@@ -1206,7 +1206,7 @@ export function ColorPickerDemo() {
   return (
     <div className="flex flex-col items-start gap-3">
       <ColorPicker value={color} onValueChange={setColor} />
-      <div className="text-sm text-veil-text-muted">Selected: {color}</div>
+      <div className="text-sm text-onyx-text-muted">Selected: {color}</div>
     </div>
   );
 }
@@ -1215,8 +1215,8 @@ export function ColorPickerDemo() {
 export function BottomNavigationDemo() {
   const [value, setValue] = useState('home');
   return (
-    <div className="relative h-48 rounded-veil-lg border border-veil-border bg-veil-surface/30 overflow-hidden">
-      <div className="flex h-full items-center justify-center text-sm text-veil-text-muted">
+    <div className="relative h-48 rounded-onyx-lg border border-onyx-border bg-onyx-surface/30 overflow-hidden">
+      <div className="flex h-full items-center justify-center text-sm text-onyx-text-muted">
         Selected: {value}
       </div>
       <BottomNavigation
@@ -1250,7 +1250,7 @@ export function LightboxDemo() {
     <div>
       <div className="flex gap-2">
         {images.map((src, i) => (
-          <button key={i} onClick={() => { setIndex(i); setOpen(true); }} className="rounded-veil overflow-hidden border border-veil-border hover:border-veil-accent/30 transition-colors">
+          <button key={i} onClick={() => { setIndex(i); setOpen(true); }} className="rounded-onyx overflow-hidden border border-onyx-border hover:border-onyx-accent/30 transition-colors">
             <img src={src} alt="" className="h-20 w-20 object-cover" />
           </button>
         ))}
@@ -1263,11 +1263,11 @@ export function LightboxDemo() {
 export function ScrollToTopDemo() {
   return (
     <div className="space-y-2">
-      <p className="text-sm text-veil-text-muted">Scroll down to see the button appear in the bottom-right corner.</p>
-      <div className="h-64 overflow-auto rounded-veil border border-veil-border bg-veil-surface/30 p-4">
+      <p className="text-sm text-onyx-text-muted">Scroll down to see the button appear in the bottom-right corner.</p>
+      <div className="h-64 overflow-auto rounded-onyx border border-onyx-border bg-onyx-surface/30 p-4">
         <div className="space-y-4">
           {Array.from({ length: 20 }, (_, i) => (
-            <p key={i} className="text-sm text-veil-text-muted">Line {i + 1}: Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <p key={i} className="text-sm text-onyx-text-muted">Line {i + 1}: Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
           ))}
         </div>
         <ScrollToTop threshold={100} />
@@ -1341,7 +1341,7 @@ export function ThemeConfiguratorDemo() {
               onChange={(e) => setAccent(e.target.value)}
               className="h-8 w-8 rounded cursor-pointer border-0 p-0"
             />
-            <code className="text-xs text-veil-text-muted font-mono">{accent}</code>
+            <code className="text-xs text-onyx-text-muted font-mono">{accent}</code>
           </div>
         </div>
         <div className="space-y-1.5">
@@ -1353,7 +1353,7 @@ export function ThemeConfiguratorDemo() {
               onChange={(e) => setDanger(e.target.value)}
               className="h-8 w-8 rounded cursor-pointer border-0 p-0"
             />
-            <code className="text-xs text-veil-text-muted font-mono">{danger}</code>
+            <code className="text-xs text-onyx-text-muted font-mono">{danger}</code>
           </div>
         </div>
         <div className="space-y-1.5">
@@ -1365,7 +1365,7 @@ export function ThemeConfiguratorDemo() {
               onChange={(e) => setSuccess(e.target.value)}
               className="h-8 w-8 rounded cursor-pointer border-0 p-0"
             />
-            <code className="text-xs text-veil-text-muted font-mono">{success}</code>
+            <code className="text-xs text-onyx-text-muted font-mono">{success}</code>
           </div>
         </div>
         <div className="space-y-1.5">
@@ -1376,14 +1376,14 @@ export function ThemeConfiguratorDemo() {
             max="24"
             value={radius}
             onChange={(e) => setRadius(e.target.value)}
-            className="w-full accent-veil-accent"
+            className="w-full accent-onyx-accent"
           />
         </div>
       </div>
 
       {/* Themed Preview */}
       <ThemeProvider theme={customTheme}>
-        <div className="space-y-4 rounded-veil-lg border border-veil-border bg-veil-surface/30 p-6">
+        <div className="space-y-4 rounded-onyx-lg border border-onyx-border bg-onyx-surface/30 p-6">
           <div className="flex flex-wrap gap-3">
             <Button>Default</Button>
             <Button variant="outline">Outline</Button>

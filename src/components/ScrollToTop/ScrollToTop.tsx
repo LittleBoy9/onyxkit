@@ -116,7 +116,7 @@ export const ScrollToTop = React.forwardRef<HTMLButtonElement, ScrollToTopProps>
         aria-hidden={!visible}
         tabIndex={visible ? 0 : -1}
         onClick={scrollToTop}
-        style={{ ...style, ['--veil-stt-offset' as string]: `${offset}px` }}
+        style={{ ...style, ['--onyx-stt-offset' as string]: `${offset}px` }}
         className={scrollToTopVariants({
           size,
           position,
@@ -157,7 +157,7 @@ export const ScrollToTop = React.forwardRef<HTMLButtonElement, ScrollToTopProps>
           <span
             data-slot="icon"
             className={cn(
-              'relative transition-transform duration-veil-base group-hover:-translate-y-0.5',
+              'relative transition-transform duration-onyx-base group-hover:-translate-y-0.5',
               classNames?.icon
             )}
           >

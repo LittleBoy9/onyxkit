@@ -12,11 +12,11 @@ export {
   defaultTheme,
 } from './theme';
 export type {
-  VeilColors,
-  VeilRadius,
-  VeilTransitions,
-  VeilThemeConfig,
-  ResolvedVeilTheme,
+  OnyxColors,
+  OnyxRadius,
+  OnyxTransitions,
+  OnyxThemeConfig,
+  ResolvedOnyxTheme,
   ThemeProviderProps,
 } from './theme';
 

@@ -1,7 +1,7 @@
-import type { ResolvedVeilTheme } from './types';
+import type { ResolvedOnyxTheme } from './types';
 
 /**
- * Default veil-ui theme — Midnight Iris
+ * Default onyxkit theme — Midnight Iris
  *
  * Source of truth for the palette. These values MUST stay in sync with the
  * `:root` block in `styles/variables.css` (the CSS layer used when no
@@ -11,7 +11,7 @@ import type { ResolvedVeilTheme } from './types';
  * `oklch()`, a named colour. Tailwind reads them through `color-mix()`, so
  * opacity modifiers work whatever format you choose.
  */
-export const defaultTheme: ResolvedVeilTheme = {
+export const defaultTheme: ResolvedOnyxTheme = {
   // Midnight Iris is dark-first; light ships as [data-theme="light"].
   mode: 'dark',
   colors: {
@@ -38,9 +38,9 @@ export const defaultTheme: ResolvedVeilTheme = {
     border: 'rgba(255, 255, 255, 0.08)',
     borderStrong: 'rgba(255, 255, 255, 0.15)',
     borderSubtle: 'rgba(255, 255, 255, 0.06)',
-    borderFocus: 'color-mix(in srgb, var(--veil-accent) 40%, transparent)',
+    borderFocus: 'color-mix(in srgb, var(--onyx-accent) 40%, transparent)',
 
-    ring: 'color-mix(in srgb, var(--veil-accent) 25%, transparent)',
+    ring: 'color-mix(in srgb, var(--onyx-accent) 25%, transparent)',
     overlay: 'oklch(0% 0 0 / 0.6)',
     overlayStrong: 'oklch(0% 0 0 / 0.7)',
     overlayHeavy: 'oklch(0% 0 0 / 0.9)',

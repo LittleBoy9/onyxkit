@@ -15,7 +15,7 @@ import { mixHex, easeInOutCubic } from '../utils/oklab';
 /**
  * Live theme studio.
  *
- * Writes straight to the `--veil-*` custom properties on <html>, so every
+ * Writes straight to the `--onyx-*` custom properties on <html>, so every
  * component on the page — and the aurora behind it — recolours instantly.
  * This is the library's headline capability, made touchable.
  */
@@ -57,8 +57,8 @@ export function ThemeStudio() {
       stopAuto();
       setPreset(p.name);
       setCustom(false);
-      setVar('--veil-accent', p.accent);
-      setVar('--veil-accent-secondary', p.secondary);
+      setVar('--onyx-accent', p.accent);
+      setVar('--onyx-accent-secondary', p.secondary);
     },
     [stopAuto]
   );
@@ -69,13 +69,13 @@ export function ThemeStudio() {
     setCustom(true);
     setPreset('');
     // oklch keeps perceived lightness steady as the hue sweeps
-    setVar('--veil-accent', `oklch(62% 0.19 ${h})`);
-    setVar('--veil-accent-secondary', `oklch(75% 0.13 ${h + 8})`);
+    setVar('--onyx-accent', `oklch(62% 0.19 ${h})`);
+    setVar('--onyx-accent-secondary', `oklch(75% 0.13 ${h + 8})`);
   }, [stopAuto]);
 
   useEffect(() => {
-    setVar('--veil-radius', `${radius}px`);
-    setVar('--veil-radius-lg', `${Math.round(radius * 1.7)}px`);
+    setVar('--onyx-radius', `${radius}px`);
+    setVar('--onyx-radius-lg', `${Math.round(radius * 1.7)}px`);
   }, [radius]);
 
   // Auto-cycle. Pauses off-screen so it isn't writing custom properties at
@@ -104,8 +104,8 @@ export function ThemeStudio() {
         if (stopped) return;
         const t = Math.min(1, (now - start) / TWEEN_MS);
         const e = easeInOutCubic(t);
-        setVar('--veil-accent', mixHex(from.accent, to.accent, e));
-        setVar('--veil-accent-secondary', mixHex(from.secondary, to.secondary, e));
+        setVar('--onyx-accent', mixHex(from.accent, to.accent, e));
+        setVar('--onyx-accent-secondary', mixHex(from.secondary, to.secondary, e));
 
         if (t < 1) {
           raf = requestAnimationFrame(frame);
@@ -148,7 +148,7 @@ export function ThemeStudio() {
 
   const reset = useCallback(() => {
     stopAuto();
-    for (const v of ['--veil-accent', '--veil-accent-secondary', '--veil-radius', '--veil-radius-lg']) {
+    for (const v of ['--onyx-accent', '--onyx-accent-secondary', '--onyx-radius', '--onyx-radius-lg']) {
       root().style.removeProperty(v);
     }
     setPreset('Iris');
@@ -162,23 +162,23 @@ export function ThemeStudio() {
       ref={shellRef}
       onPointerDown={stopAuto}
       onKeyDown={stopAuto}
-      className="veil-glow-border rounded-veil-lg border border-veil-border bg-veil-surface/60 backdrop-blur-xl overflow-hidden"
+      className="onyx-glow-border rounded-onyx-lg border border-onyx-border bg-onyx-surface/60 backdrop-blur-xl overflow-hidden"
     >
       {/* header */}
-      <div className="flex items-center justify-between gap-3 border-b border-veil-border-subtle px-5 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-onyx-border-subtle px-5 py-3">
         <div className="flex items-center gap-2.5">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inset-0 rounded-full bg-veil-accent animate-veil-pulse-ring" />
-            <span className="relative h-2 w-2 rounded-full bg-veil-accent" />
+            <span className="absolute inset-0 rounded-full bg-onyx-accent animate-onyx-pulse-ring" />
+            <span className="relative h-2 w-2 rounded-full bg-onyx-accent" />
           </span>
-          <span className="text-[13px] font-medium text-veil-text-primary">Theme studio</span>
-          <span className="hidden sm:inline text-[11px] text-veil-text-muted">
+          <span className="text-[13px] font-medium text-onyx-text-primary">Theme studio</span>
+          <span className="hidden sm:inline text-[11px] text-onyx-text-muted">
             {auto ? '— cycling the accent; touch anything to take over' : '— everything on this page updates live'}
           </span>
         </div>
         <button
           onClick={reset}
-          className="text-[11px] text-veil-text-muted hover:text-veil-text-primary transition-colors"
+          className="text-[11px] text-onyx-text-muted hover:text-onyx-text-primary transition-colors"
         >
           Reset
         </button>
@@ -188,7 +188,7 @@ export function ThemeStudio() {
         {/* ── controls ── */}
         <div className="space-y-5">
           <div className="space-y-2">
-            <p className="text-[11px] uppercase tracking-wider text-veil-text-muted">Accent</p>
+            <p className="text-[11px] uppercase tracking-wider text-onyx-text-muted">Accent</p>
             <div className="flex flex-wrap gap-1.5">
               {PRESETS.map((p) => (
                 <button
@@ -197,9 +197,9 @@ export function ThemeStudio() {
                   title={p.name}
                   aria-label={`${p.name} accent`}
                   aria-pressed={preset === p.name}
-                  className={`h-7 w-7 rounded-full ring-2 ring-offset-2 ring-offset-veil-surface transition-all duration-500 hover:scale-110 ${
+                  className={`h-7 w-7 rounded-full ring-2 ring-offset-2 ring-offset-onyx-surface transition-all duration-500 hover:scale-110 ${
                     preset === p.name
-                      ? 'ring-veil-text-primary/60 scale-110'
+                      ? 'ring-onyx-text-primary/60 scale-110'
                       : 'ring-transparent'
                   }`}
                   style={{ background: `linear-gradient(140deg, ${p.accent}, ${p.secondary})` }}
@@ -210,8 +210,8 @@ export function ThemeStudio() {
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <p className="text-[11px] uppercase tracking-wider text-veil-text-muted">Hue</p>
-              <code className="text-[11px] text-veil-text-muted">
+              <p className="text-[11px] uppercase tracking-wider text-onyx-text-muted">Hue</p>
+              <code className="text-[11px] text-onyx-text-muted">
                 {custom ? `oklch(62% .19 ${hue})` : '—'}
               </code>
             </div>
@@ -225,8 +225,8 @@ export function ThemeStudio() {
               className="h-2 w-full cursor-pointer appearance-none rounded-full outline-none
                          [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4
                          [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full
-                         [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-veil-accent
-                         [&::-webkit-slider-thumb]:bg-veil-accent-ink [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-grab"
+                         [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-onyx-accent
+                         [&::-webkit-slider-thumb]:bg-onyx-accent-ink [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-grab"
               style={{
                 background:
                   'linear-gradient(to right, oklch(62% .19 0), oklch(62% .19 60), oklch(62% .19 120), oklch(62% .19 180), oklch(62% .19 240), oklch(62% .19 300), oklch(62% .19 360))',
@@ -236,8 +236,8 @@ export function ThemeStudio() {
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <p className="text-[11px] uppercase tracking-wider text-veil-text-muted">Radius</p>
-              <code className="text-[11px] text-veil-text-muted">{radius}px</code>
+              <p className="text-[11px] uppercase tracking-wider text-onyx-text-muted">Radius</p>
+              <code className="text-[11px] text-onyx-text-muted">{radius}px</code>
             </div>
             <input
               type="range"
@@ -246,24 +246,24 @@ export function ThemeStudio() {
               value={radius}
               onChange={(e) => setRadius(Number(e.target.value))}
               aria-label="Corner radius"
-              className="h-2 w-full cursor-pointer appearance-none rounded-full bg-veil-surface-3 outline-none
+              className="h-2 w-full cursor-pointer appearance-none rounded-full bg-onyx-surface-3 outline-none
                          [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4
                          [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full
-                         [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-veil-accent
-                         [&::-webkit-slider-thumb]:bg-veil-accent-ink [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-grab"
+                         [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-onyx-accent
+                         [&::-webkit-slider-thumb]:bg-onyx-accent-ink [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-grab"
             />
           </div>
 
-          <pre className="rounded-veil border border-veil-border-subtle bg-veil-ink/60 p-3 text-[11px] leading-relaxed text-veil-text-muted overflow-x-auto">
+          <pre className="rounded-onyx border border-onyx-border-subtle bg-onyx-ink/60 p-3 text-[11px] leading-relaxed text-onyx-text-muted overflow-x-auto">
 {`:root {
-  --veil-accent: ${custom ? `oklch(62% .19 ${hue})` : PRESETS.find((p) => p.name === preset)?.accent ?? '#7B6BF7'};
-  --veil-radius: ${radius}px;
+  --onyx-accent: ${custom ? `oklch(62% .19 ${hue})` : PRESETS.find((p) => p.name === preset)?.accent ?? '#7B6BF7'};
+  --onyx-radius: ${radius}px;
 }`}
           </pre>
         </div>
 
         {/* ── live preview ── */}
-        <div className="rounded-veil-lg border border-veil-border-subtle bg-veil-ink/40 p-5">
+        <div className="rounded-onyx-lg border border-onyx-border-subtle bg-onyx-ink/40 p-5">
           <div className="flex flex-wrap items-center gap-2.5">
             <Button size="sm">Primary</Button>
             <Button size="sm" variant="outline">Outline</Button>

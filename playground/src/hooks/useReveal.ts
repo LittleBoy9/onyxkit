@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 /**
  * Reveals an element the first time it scrolls into view by flipping
- * `data-visible`, which the `.veil-reveal` class transitions on.
+ * `data-visible`, which the `.onyx-reveal` class transitions on.
  */
 export function useReveal<T extends HTMLElement = HTMLDivElement>(rootMargin = '-12% 0px') {
   const ref = useRef<T>(null);
@@ -32,10 +32,10 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(rootMargin = '
       { rootMargin, threshold: 0.05 }
     );
 
-    // Reveal the element itself plus any descendants opted in via .veil-reveal
-    const targets = el.classList.contains('veil-reveal')
-      ? [el, ...el.querySelectorAll<HTMLElement>('.veil-reveal')]
-      : [...el.querySelectorAll<HTMLElement>('.veil-reveal')];
+    // Reveal the element itself plus any descendants opted in via .onyx-reveal
+    const targets = el.classList.contains('onyx-reveal')
+      ? [el, ...el.querySelectorAll<HTMLElement>('.onyx-reveal')]
+      : [...el.querySelectorAll<HTMLElement>('.onyx-reveal')];
 
     for (const t of targets) observer.observe(t);
     return () => {

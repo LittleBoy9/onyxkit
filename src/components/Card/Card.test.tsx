@@ -42,7 +42,7 @@ describe('Card', () => {
     const { container, rerender } = render(<Card variant="accent">c</Card>);
     expect(container.querySelector('[data-slot="base"]')).toHaveAttribute('data-variant', 'accent');
     rerender(<Card variant="outline">c</Card>);
-    expect(container.querySelector('[data-slot="base"]')!.className).toMatch(/border-veil-border-strong/);
+    expect(container.querySelector('[data-slot="base"]')!.className).toMatch(/border-onyx-border-strong/);
   });
 
   // A clickable card has to be reachable and operable without a mouse.
@@ -69,7 +69,7 @@ describe('Card', () => {
     );
     const media = container.querySelector('[data-slot="media"]') as HTMLElement;
     expect(media).toHaveStyle({ aspectRatio: '4/3' });
-    expect(media.className).toMatch(/rounded-t-veil-lg/);
+    expect(media.className).toMatch(/rounded-t-onyx-lg/);
   });
 
   it('adds dividers only when asked', () => {

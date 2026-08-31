@@ -7,7 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
  * because the track is not the focusable or disableable element.
  */
 export const switchTrackVariants = cva(
-  'inline-flex shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 peer-focus-visible:ring-[1.5px] peer-focus-visible:ring-veil-accent/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-veil-ink peer-disabled:cursor-not-allowed peer-disabled:opacity-40',
+  'inline-flex shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 peer-focus-visible:ring-[1.5px] peer-focus-visible:ring-onyx-accent/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-onyx-ink peer-disabled:cursor-not-allowed peer-disabled:opacity-40',
   {
     variants: {
       size: {
@@ -15,13 +15,13 @@ export const switchTrackVariants = cva(
         md: 'h-6 w-11',
       },
       checked: {
-        true: 'border-transparent bg-veil-accent',
+        true: 'border-transparent bg-onyx-accent',
         // Derived from the text colour, not a surface token: in light mode
-        // --veil-surface-elevated is #FFFFFF, which put a white thumb on a
+        // --onyx-surface-elevated is #FFFFFF, which put a white thumb on a
         // white track on a white page. Text-derived neutrals invert with the
         // theme, and the border carries the contrast against the background.
         false:
-          'border-veil-text-muted bg-veil-text-muted/25 hover:bg-veil-text-muted/40',
+          'border-onyx-text-muted bg-onyx-text-muted/25 hover:bg-onyx-text-muted/40',
       },
     },
     defaultVariants: {
@@ -34,7 +34,7 @@ export const switchTrackVariants = cva(
 export type SwitchSize = VariantProps<typeof switchTrackVariants>['size'];
 
 export const switchThumbVariants = cva(
-  'pointer-events-none block rounded-full bg-veil-accent-ink shadow-md ring-1 ring-veil-text-muted/40 transition-transform duration-200',
+  'pointer-events-none block rounded-full bg-onyx-accent-ink shadow-md ring-1 ring-onyx-text-muted/40 transition-transform duration-200',
   {
     variants: {
       size: {
@@ -48,5 +48,5 @@ export const switchThumbVariants = cva(
   }
 );
 
-export const labelBase = 'text-sm text-veil-text-secondary cursor-pointer select-none';
+export const labelBase = 'text-sm text-onyx-text-secondary cursor-pointer select-none';
 export const wrapperBase = 'inline-flex items-center gap-2.5';

@@ -64,7 +64,7 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
           else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
         }}
         data-slot="base"
-        className={cn('w-full focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70', classNames?.base, className)}
+        className={cn('w-full focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-onyx-accent/70', classNames?.base, className)}
         {...props}
       >
         <div data-slot="viewport" className={cn(carouselViewportStyles(), classNames?.viewport)}>

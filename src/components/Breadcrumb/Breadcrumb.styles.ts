@@ -1,17 +1,17 @@
 import { cn } from '../../utils/cn';
 
-export const listBase = 'flex flex-wrap items-center gap-1.5 break-words text-sm text-veil-text-muted';
+export const listBase = 'flex flex-wrap items-center gap-1.5 break-words text-sm text-onyx-text-muted';
 
 export const itemBase = 'inline-flex items-center gap-1.5';
 
 export const linkBase =
-  'transition-colors hover:text-veil-text-primary cursor-pointer';
+  'transition-colors hover:text-onyx-text-primary cursor-pointer';
 
-export const pageBase = 'font-normal text-veil-text-primary cursor-default';
+export const pageBase = 'font-normal text-onyx-text-primary cursor-default';
 
-export const separatorBase = 'flex items-center text-veil-text-placeholder';
+export const separatorBase = 'flex items-center text-onyx-text-placeholder';
 
-export const ellipsisBase = 'flex h-6 w-6 items-center justify-center rounded-veil text-veil-text-muted';
+export const ellipsisBase = 'flex h-6 w-6 items-center justify-center rounded-onyx text-onyx-text-muted';
 
 export function breadcrumbListStyles(className?: string): string {
   return cn(listBase, className);

@@ -142,7 +142,7 @@ function TourOverlay({
             type="button"
             onClick={onClose}
             data-slot="close"
-            className="inline-flex h-6 w-6 items-center justify-center rounded-veil text-veil-text-muted hover:text-veil-text-secondary"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-onyx text-onyx-text-muted hover:text-onyx-text-secondary"
             aria-label="Close tour"
           >
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="h-3 w-3">

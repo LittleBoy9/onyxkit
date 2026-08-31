@@ -26,7 +26,7 @@ describe('BottomNavigation', () => {
         ]}
       />
     );
-    expect(screen.getByText('Home').parentElement).toHaveClass('text-veil-accent');
+    expect(screen.getByText('Home').parentElement).toHaveClass('text-onyx-accent');
   });
 
   it('calls onValueChange when clicking item', () => {

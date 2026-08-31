@@ -1,12 +1,12 @@
 /**
- * veil-ui Theme System
+ * onyxkit Theme System
  *
  * Customize the library's visual appearance by overriding design tokens.
  * All properties are optional — only specify what you want to change.
  *
  * Every colour accepts ANY CSS colour format — hex, `rgb()`, `hsl()`,
  * `oklch()`, or a named colour. Opacity modifiers inside the library
- * (`bg-veil-accent/10`) keep working whichever you pick.
+ * (`bg-onyx-accent/10`) keep working whichever you pick.
  *
  * @example
  * ```tsx
@@ -19,7 +19,7 @@
  * ```
  */
 
-export interface VeilColors {
+export interface OnyxColors {
   /** Page background — any CSS colour */
   ink?: string;
   /** Card/surface background — any CSS colour. */
@@ -75,14 +75,14 @@ export interface VeilColors {
   overlayHeavy?: string;
 }
 
-export interface VeilRadius {
+export interface OnyxRadius {
   /** Base radius for buttons, inputs, badges — e.g. `'6px'` */
   base?: string;
   /** Large radius for cards, dialogs, modals — e.g. `'10px'` */
   lg?: string;
 }
 
-export interface VeilTransitions {
+export interface OnyxTransitions {
   /** Fast interactions — e.g. `'100ms'` */
   fast?: string;
   /** Base interactions — e.g. `'150ms'` */
@@ -91,7 +91,7 @@ export interface VeilTransitions {
   slow?: string;
 }
 
-export interface VeilThemeConfig {
+export interface OnyxThemeConfig {
   /**
    * Which ground the theme sits on. Decides whether the derived accent
    * hover/active states lighten or darken, and sets `color-scheme` so native
@@ -99,17 +99,17 @@ export interface VeilThemeConfig {
    */
   mode?: 'dark' | 'light';
   /** Color tokens */
-  colors?: VeilColors;
+  colors?: OnyxColors;
   /** Border radius tokens */
-  radius?: VeilRadius;
+  radius?: OnyxRadius;
   /** Transition duration tokens */
-  transitions?: VeilTransitions;
+  transitions?: OnyxTransitions;
 }
 
 /** Resolved theme with all values guaranteed */
-export interface ResolvedVeilTheme {
+export interface ResolvedOnyxTheme {
   mode: 'dark' | 'light';
-  colors: Required<VeilColors>;
-  radius: Required<VeilRadius>;
-  transitions: Required<VeilTransitions>;
+  colors: Required<OnyxColors>;
+  radius: Required<OnyxRadius>;
+  transitions: Required<OnyxTransitions>;
 }

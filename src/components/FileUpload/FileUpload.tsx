@@ -265,7 +265,7 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
                     className={cn(preview === 'grid' ? gridThumbBase : thumbBase, classNames?.thumb)}
                   />
                 ) : preview === 'list' ? (
-                  <span data-slot="thumb" className={cn(thumbBase, 'flex items-center justify-center bg-veil-surface-3 text-veil-text-muted', classNames?.thumb)}>
+                  <span data-slot="thumb" className={cn(thumbBase, 'flex items-center justify-center bg-onyx-surface-3 text-onyx-text-muted', classNames?.thumb)}>
                     <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4">
                       <path d="M6 3.5h7L18.5 9v11.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
                       <path d="M13 3.5V9h5.5" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
@@ -296,7 +296,7 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
                     <button
                       type="button" data-slot="remove" aria-label={`Remove ${f.name}`}
                       onClick={() => removeFile(f.id)}
-                      className={cn(removeBase, 'absolute right-1 top-1 bg-veil-surface/80 opacity-0 backdrop-blur-sm transition-opacity group-hover/file:opacity-100', classNames?.remove)}
+                      className={cn(removeBase, 'absolute right-1 top-1 bg-onyx-surface/80 opacity-0 backdrop-blur-sm transition-opacity group-hover/file:opacity-100', classNames?.remove)}
                     >
                       <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5">
                         <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />

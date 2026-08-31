@@ -42,15 +42,15 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <div
         data-slot="base"
         className={cn(
-          'flex w-full items-center rounded-veil border border-veil-border bg-veil-surface/50 text-veil-text-primary shadow-sm transition-colors',
-          'focus-within:border-veil-border-focus focus-within:ring-[1px] focus-within:ring-veil-ring',
+          'flex w-full items-center rounded-onyx border border-onyx-border bg-onyx-surface/50 text-onyx-text-primary shadow-sm transition-colors',
+          'focus-within:border-onyx-border-focus focus-within:ring-[1px] focus-within:ring-onyx-ring',
           wrapperSizes[inputSize],
-          error && 'border-veil-danger focus-within:border-veil-danger focus-within:ring-veil-danger/20',
+          error && 'border-onyx-danger focus-within:border-onyx-danger focus-within:ring-onyx-danger/20',
           classNames?.base
         )}
       >
         {startContent != null && (
-          <span data-slot="startContent" className={cn('inline-flex shrink-0 text-veil-text-muted', classNames?.startContent)}>
+          <span data-slot="startContent" className={cn('inline-flex shrink-0 text-onyx-text-muted', classNames?.startContent)}>
             {startContent}
           </span>
         )}
@@ -58,14 +58,14 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           data-slot="input"
           className={cn(
-            'min-w-0 flex-1 bg-transparent outline-none placeholder:text-veil-text-placeholder disabled:cursor-not-allowed disabled:opacity-50',
+            'min-w-0 flex-1 bg-transparent outline-none placeholder:text-onyx-text-placeholder disabled:cursor-not-allowed disabled:opacity-50',
             classNames?.input,
             className
           )}
           {...props}
         />
         {endContent != null && (
-          <span data-slot="endContent" className={cn('inline-flex shrink-0 text-veil-text-muted', classNames?.endContent)}>
+          <span data-slot="endContent" className={cn('inline-flex shrink-0 text-onyx-text-muted', classNames?.endContent)}>
             {endContent}
           </span>
         )}

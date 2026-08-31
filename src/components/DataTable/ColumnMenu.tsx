@@ -176,7 +176,7 @@ export function ColumnMenu({
         className={cn(columnMenuTriggerBase, classNames?.trigger)}
       >
         {label}
-        <span className="text-veil-text-muted tabular-nums">
+        <span className="text-onyx-text-muted tabular-nums">
           {visibleCount}/{columns.length}
         </span>
       </button>

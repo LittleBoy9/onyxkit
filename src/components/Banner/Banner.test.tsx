@@ -11,10 +11,10 @@ describe('Banner', () => {
 
   it('applies variant classes', () => {
     const { rerender } = render(<Banner variant="success">Success</Banner>);
-    expect(screen.getByRole('alert')).toHaveClass('bg-veil-success/10');
+    expect(screen.getByRole('alert')).toHaveClass('bg-onyx-success/10');
 
     rerender(<Banner variant="error">Error</Banner>);
-    expect(screen.getByRole('alert')).toHaveClass('bg-veil-danger/10');
+    expect(screen.getByRole('alert')).toHaveClass('bg-onyx-danger/10');
   });
 
   it('renders dismiss button when dismissible', () => {

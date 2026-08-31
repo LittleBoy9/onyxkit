@@ -207,7 +207,7 @@ export function DataTable<T>({
       data-slot="base"
       className={cn(
         'w-full overflow-hidden',
-        bordered && 'rounded-veil-lg border border-veil-border',
+        bordered && 'rounded-onyx-lg border border-onyx-border',
         classNames?.base,
         className
       )}
@@ -290,8 +290,8 @@ export function DataTable<T>({
                       {col.header}
                       {active ? (
                         active.direction === 'asc'
-                          ? <ChevronUp className={cn(sortIconBase, 'text-veil-accent')} />
-                          : <ChevronDown className={cn(sortIconBase, 'text-veil-accent')} />
+                          ? <ChevronUp className={cn(sortIconBase, 'text-onyx-accent')} />
+                          : <ChevronDown className={cn(sortIconBase, 'text-onyx-accent')} />
                       ) : (
                         <SortNeutral className={cn(sortIconBase, 'opacity-0 group-hover:opacity-60')} />
                       )}
@@ -344,7 +344,7 @@ export function DataTable<T>({
               <TableRow key={`skeleton-${i}`} hoverable={false}>
                 {Array.from({ length: colSpan }, (_, c) => (
                   <TableCell key={c}>
-                    <span className="block h-3 w-full animate-pulse rounded-veil-xs bg-veil-text-primary/[0.08]" />
+                    <span className="block h-3 w-full animate-pulse rounded-onyx-xs bg-onyx-text-primary/[0.08]" />
                   </TableCell>
                 ))}
               </TableRow>
@@ -409,7 +409,7 @@ export function DataTable<T>({
 
                   {expandable && isExpanded && (
                     <TableRow hoverable={false} data-slot="expandedRow">
-                      <TableCell colSpan={colSpan} className={cn('bg-veil-surface/40', classNames?.expandedRow)}>
+                      <TableCell colSpan={colSpan} className={cn('bg-onyx-surface/40', classNames?.expandedRow)}>
                         {expandedContent?.(row)}
                       </TableCell>
                     </TableRow>
@@ -442,7 +442,7 @@ export function DataTable<T>({
                 : `${(t.page - 1) * t.rowsPerPage + 1}–${Math.min(t.page * t.rowsPerPage, t.totalRows)} of ${t.totalRows}`}
             </span>
             {selectable && t.selection.length > 0 && (
-              <span className="text-veil-accent">{t.selection.length} selected</span>
+              <span className="text-onyx-accent">{t.selection.length} selected</span>
             )}
           </div>
 
@@ -452,7 +452,7 @@ export function DataTable<T>({
               <select
                 value={t.rowsPerPage}
                 onChange={(e) => { t.setRowsPerPage(Number(e.target.value)); t.setPage(1); }}
-                className="rounded-veil border border-veil-border bg-veil-surface/50 px-1.5 py-1 text-xs text-veil-text-secondary outline-none"
+                className="rounded-onyx border border-onyx-border bg-onyx-surface/50 px-1.5 py-1 text-xs text-onyx-text-secondary outline-none"
               >
                 {sizeOptions.map((n) => <option key={n} value={n}>{n} / page</option>)}
               </select>
@@ -464,7 +464,7 @@ export function DataTable<T>({
                 onClick={() => t.setPage(Math.max(1, t.page - 1))}
                 disabled={t.page <= 1}
                 aria-label="Previous page"
-                className="rounded-veil border border-veil-border px-2 py-1 transition-colors hover:text-veil-text-primary disabled:pointer-events-none disabled:opacity-40"
+                className="rounded-onyx border border-onyx-border px-2 py-1 transition-colors hover:text-onyx-text-primary disabled:pointer-events-none disabled:opacity-40"
               >
                 Prev
               </button>
@@ -474,7 +474,7 @@ export function DataTable<T>({
                 onClick={() => t.setPage(Math.min(t.pageCount, t.page + 1))}
                 disabled={t.page >= t.pageCount}
                 aria-label="Next page"
-                className="rounded-veil border border-veil-border px-2 py-1 transition-colors hover:text-veil-text-primary disabled:pointer-events-none disabled:opacity-40"
+                className="rounded-onyx border border-onyx-border px-2 py-1 transition-colors hover:text-onyx-text-primary disabled:pointer-events-none disabled:opacity-40"
               >
                 Next
               </button>

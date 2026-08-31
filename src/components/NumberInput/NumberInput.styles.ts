@@ -3,10 +3,10 @@ import { cn } from '../../utils/cn';
 export const wrapperBase = 'relative flex items-center';
 
 export const inputBase =
-  'flex h-9 w-full rounded-veil border border-veil-border bg-veil-surface/50 px-3 py-1 text-sm text-veil-text-primary shadow-sm transition-colors placeholder:text-veil-text-placeholder focus-visible:outline-none focus-visible:border-veil-accent/40 focus-visible:ring-[1px] focus-visible:ring-veil-accent/20 disabled:cursor-not-allowed disabled:opacity-50 text-center';
+  'flex h-9 w-full rounded-onyx border border-onyx-border bg-onyx-surface/50 px-3 py-1 text-sm text-onyx-text-primary shadow-sm transition-colors placeholder:text-onyx-text-placeholder focus-visible:outline-none focus-visible:border-onyx-accent/40 focus-visible:ring-[1px] focus-visible:ring-onyx-accent/20 disabled:cursor-not-allowed disabled:opacity-50 text-center';
 
 export const buttonBase =
-  'inline-flex h-8 w-8 items-center justify-center rounded-veil border border-veil-border bg-veil-surface text-veil-text-muted hover:bg-veil-text-primary/[0.05] hover:text-veil-text-primary transition-colors disabled:opacity-40';
+  'inline-flex h-8 w-8 items-center justify-center rounded-onyx border border-onyx-border bg-onyx-surface text-onyx-text-muted hover:bg-onyx-text-primary/[0.05] hover:text-onyx-text-primary transition-colors disabled:opacity-40';
 
 export const decrementBase = 'mr-1';
 

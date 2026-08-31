@@ -12,7 +12,7 @@ and no runtime style generation** — every style is a static Tailwind class str
 - **Style anything.** Components expose a typed `classNames` map and
   `data-slot` attributes, so you can restyle *any* internal element — not just
   the root.
-- **Themeable by tokens.** Every colour, radius and duration is a `--veil-*`
+- **Themeable by tokens.** Every colour, radius and duration is a `--onyx-*`
   CSS variable, overridable in CSS or at runtime via `<ThemeProvider>`.
 - **Bring your own Tailwind.** React, React DOM and Tailwind are peer
   dependencies.
@@ -35,7 +35,7 @@ Point Tailwind at the library so it generates the classes the components use:
 export default {
   content: [
     './src/**/*.{ts,tsx}',
-    './node_modules/veil-ui/dist/**/*.js',
+    './node_modules/onyxkit/dist/**/*.js',
   ],
 };
 ```
@@ -79,7 +79,7 @@ a `data-slot` attribute, so you can target it from plain CSS too.
   startContent={<PlusIcon />}
   classNames={{
     base: 'rounded-full',
-    startContent: 'text-veil-accent',
+    startContent: 'text-onyx-accent',
   }}
 >
   New project
@@ -96,17 +96,17 @@ the map is autocompleted and typo-checked.
 
 ## Theming
 
-Every token is a `--veil-*` CSS variable holding a plain CSS colour — hex,
+Every token is a `--onyx-*` CSS variable holding a plain CSS colour — hex,
 `rgb()`, `hsl()`, `oklch()`, a named colour, whatever you prefer. Tailwind reads
-them through `color-mix()`, so opacity modifiers such as `bg-veil-accent/10`
+them through `color-mix()`, so opacity modifiers such as `bg-onyx-accent/10`
 work regardless of the format you choose.
 
 Override them in CSS:
 
 ```css
 :root {
-  --veil-accent: oklch(62% 0.2 285);
-  --veil-radius: 8px;
+  --onyx-accent: oklch(62% 0.2 285);
+  --onyx-radius: 8px;
 }
 ```
 

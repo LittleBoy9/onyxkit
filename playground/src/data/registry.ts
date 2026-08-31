@@ -52,7 +52,7 @@ export const registry: ComponentDoc[] = [
     props: [
       { name: 'variant', type: "'default' | 'outline' | 'ghost' | 'destructive'", default: "'default'", description: 'Visual style variant' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size' },
-      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: "'md'", description: 'Corner rounding. Each option maps to a --veil-radius-* token, so it follows the theme rather than hardcoding pixels.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: "'md'", description: 'Corner rounding. Each option maps to a --onyx-radius-* token, so it follows the theme rather than hardcoding pixels.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable interactions' },
       { name: 'className', type: 'string', description: 'Additional Tailwind classes' },
       { name: 'startContent', type: "React.ReactNode", description: 'Content rendered before the label (icon, spinner, …).' },
@@ -110,7 +110,7 @@ export const registry: ComponentDoc[] = [
         description: 'Override with Tailwind classes via className. Use caution to maintain accessibility and consistent hover/focus states.',
         code: `<div className="flex flex-wrap gap-3">
   <Button className="rounded-full px-6">Pill Shape</Button>
-  <Button className="bg-veil-accent/10 text-veil-accent hover:bg-veil-accent/20 border border-veil-accent/20">
+  <Button className="bg-onyx-accent/10 text-onyx-accent hover:bg-onyx-accent/20 border border-onyx-accent/20">
     Accent Subtle
   </Button>
   <Button className="w-full">Full Width</Button>
@@ -149,7 +149,7 @@ export const registry: ComponentDoc[] = [
         title: 'In Context',
         description: 'Badges work inline with text and inside buttons.',
         code: `<div className="flex flex-wrap items-center gap-3">
-  <span className="text-sm text-veil-text-secondary">Notifications</span>
+  <span className="text-sm text-onyx-text-secondary">Notifications</span>
   <Badge variant="danger">12</Badge>
   <Button size="sm" variant="outline">
     Messages <Badge variant="secondary" className="ml-1.5">3</Badge>
@@ -233,9 +233,9 @@ export const registry: ComponentDoc[] = [
         title: 'Basic',
         description: 'A simple horizontal line divider.',
         code: `<div className="space-y-4 max-w-sm">
-  <p className="text-sm text-veil-text-secondary">Content above</p>
+  <p className="text-sm text-onyx-text-secondary">Content above</p>
   <Separator />
-  <p className="text-sm text-veil-text-secondary">Content below</p>
+  <p className="text-sm text-onyx-text-secondary">Content below</p>
 </div>`,
       },
       {
@@ -251,11 +251,11 @@ export const registry: ComponentDoc[] = [
         title: 'Vertical',
         description: 'Use vertical separators between inline elements.',
         code: `<div className="flex items-center gap-3 h-8">
-  <span className="text-sm text-veil-text-secondary">Item 1</span>
+  <span className="text-sm text-onyx-text-secondary">Item 1</span>
   <Separator orientation="vertical" />
-  <span className="text-sm text-veil-text-secondary">Item 2</span>
+  <span className="text-sm text-onyx-text-secondary">Item 2</span>
   <Separator orientation="vertical" />
-  <span className="text-sm text-veil-text-secondary">Item 3</span>
+  <span className="text-sm text-onyx-text-secondary">Item 3</span>
 </div>`,
       },
     ],
@@ -291,7 +291,7 @@ export const registry: ComponentDoc[] = [
         id: 'animation',
         title: "Animation",
         description: "pulse fades the whole block; shimmer sweeps a highlight across it. Both stop under prefers-reduced-motion.",
-        code: "<div className=\"w-full max-w-sm space-y-5\">\n  {(['pulse', 'shimmer', 'none'] as const).map((animation) => (\n    <div key={animation} className=\"space-y-2\">\n      <p className=\"text-xs text-veil-text-muted\">animation=&quot;{animation}&quot;</p>\n      <Skeleton animation={animation} height={48} />\n    </div>\n  ))}\n</div>",
+        code: "<div className=\"w-full max-w-sm space-y-5\">\n  {(['pulse', 'shimmer', 'none'] as const).map((animation) => (\n    <div key={animation} className=\"space-y-2\">\n      <p className=\"text-xs text-onyx-text-muted\">animation=&quot;{animation}&quot;</p>\n      <Skeleton animation={animation} height={48} />\n    </div>\n  ))}\n</div>",
       },
       {
         id: 'card',
@@ -345,7 +345,7 @@ export const registry: ComponentDoc[] = [
         title: 'With Icon Button',
         description: 'Common pattern for icon buttons that need accessible labels.',
         code: `<Tooltip content="Add to library">
-  <button className="p-2 rounded-veil border border-veil-border hover:bg-veil-surface text-veil-text-secondary">
+  <button className="p-2 rounded-onyx border border-onyx-border hover:bg-onyx-surface text-onyx-text-secondary">
     <svg width="16" height="16" viewBox="0 0 15 15" fill="none">
       <path d="M7.5 0.875C3.84187 0.875 0.875 3.84187 0.875 7.5C0.875 11.1581 3.84187 14.125 7.5 14.125C11.1581 14.125 14.125 11.1581 14.125 7.5C14.125 3.84187 11.1581 0.875 7.5 0.875ZM7.875 4.375C7.875 4.16789 7.70711 4 7.5 4C7.29289 4 7.125 4.16789 7.125 4.375V7.125H4.375C4.16789 7.125 4 7.29289 4 7.5C4 7.70711 4.16789 7.875 4.375 7.875H7.125V10.625C7.125 10.8321 7.29289 11 7.5 11C7.70711 11 7.875 10.8321 7.875 10.625V7.875H10.625C10.8321 7.875 11 7.70711 11 7.5C11 7.29289 10.8321 7.125 10.625 7.125H7.875V4.375Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
     </svg>
@@ -398,7 +398,7 @@ export const registry: ComponentDoc[] = [
 <div className="space-y-1.5 max-w-sm">
   <Label htmlFor="password">Password</Label>
   <Input id="password" type="password" placeholder="••••••••" error />
-  <p className="text-xs text-veil-danger">Must be at least 8 characters</p>
+  <p className="text-xs text-onyx-danger">Must be at least 8 characters</p>
 </div>`,
       },
       {
@@ -442,7 +442,7 @@ export const registry: ComponentDoc[] = [
 <div className="max-w-sm space-y-1.5">
   <Label>Bio</Label>
   <Textarea placeholder="Tell us about yourself..." rows={3} error />
-  <p className="text-xs text-veil-danger">Bio must be at least 50 characters.</p>
+  <p className="text-xs text-onyx-danger">Bio must be at least 50 characters.</p>
 </div>`,
       },
     ],
@@ -546,7 +546,7 @@ export const registry: ComponentDoc[] = [
         id: 'controlled',
         title: "Controlled",
         description: "Track the selection with value + onValueChange.",
-        code: "const [plan, setPlan] = useState('pro');\n\n<div className=\"space-y-3\">\n  <RadioGroup name=\"plan-controlled\" value={plan} onValueChange={setPlan}>\n    <RadioItem value=\"free\" label=\"Free\" />\n    <RadioItem value=\"pro\" label=\"Pro\" />\n  </RadioGroup>\n  <p className=\"text-sm text-veil-text-muted\">Selected: {plan}</p>\n</div>",
+        code: "const [plan, setPlan] = useState('pro');\n\n<div className=\"space-y-3\">\n  <RadioGroup name=\"plan-controlled\" value={plan} onValueChange={setPlan}>\n    <RadioItem value=\"free\" label=\"Free\" />\n    <RadioItem value=\"pro\" label=\"Pro\" />\n  </RadioGroup>\n  <p className=\"text-sm text-onyx-text-muted\">Selected: {plan}</p>\n</div>",
       },
     ],
     subComponents: ['RadioItem'],
@@ -620,13 +620,13 @@ export const registry: ComponentDoc[] = [
         id: 'basic',
         title: "Basic",
         description: "Drag the track or use the arrow keys to change the value.",
-        code: "const [value, setValue] = useState(40);\n\n<div className=\"w-full max-w-sm space-y-3\">\n  <Slider value={value} onValueChange={setValue} />\n  <p className=\"text-sm text-veil-text-muted\">Value: {value}</p>\n</div>",
+        code: "const [value, setValue] = useState(40);\n\n<div className=\"w-full max-w-sm space-y-3\">\n  <Slider value={value} onValueChange={setValue} />\n  <p className=\"text-sm text-onyx-text-muted\">Value: {value}</p>\n</div>",
       },
       {
         id: 'range',
         title: "Min, Max & Step",
         description: "Constrain the range and snap to increments with step.",
-        code: "const [temp, setTemp] = useState(20);\n\n<div className=\"w-full max-w-sm space-y-3\">\n  <Slider value={temp} onValueChange={setTemp} min={16} max={30} step={0.5} />\n  <p className=\"text-sm text-veil-text-muted\">{temp}\u00b0C</p>\n</div>",
+        code: "const [temp, setTemp] = useState(20);\n\n<div className=\"w-full max-w-sm space-y-3\">\n  <Slider value={temp} onValueChange={setTemp} min={16} max={30} step={0.5} />\n  <p className=\"text-sm text-onyx-text-muted\">{temp}\u00b0C</p>\n</div>",
       },
     ],
   },
@@ -658,7 +658,7 @@ const [val, setVal] = useState('');
 
 <div className="space-y-3">
   <OTPInput length={6} value={val} onChange={setVal} separator="-" />
-  <p className="text-sm text-veil-text-muted">Value: {val || '—'}</p>
+  <p className="text-sm text-onyx-text-muted">Value: {val || '—'}</p>
 </div>`,
       },
       {
@@ -935,13 +935,13 @@ const [val, setVal] = useState('account');
     <TabsTrigger value="billing">Billing</TabsTrigger>
   </TabsList>
   <TabsContent value="general">
-    <p className="text-sm text-veil-text-muted">General settings content.</p>
+    <p className="text-sm text-onyx-text-muted">General settings content.</p>
   </TabsContent>
   <TabsContent value="security">
-    <p className="text-sm text-veil-text-muted">Security settings content.</p>
+    <p className="text-sm text-onyx-text-muted">Security settings content.</p>
   </TabsContent>
   <TabsContent value="billing">
-    <p className="text-sm text-veil-text-muted">Billing settings content.</p>
+    <p className="text-sm text-onyx-text-muted">Billing settings content.</p>
   </TabsContent>
 </Tabs>`,
       },
@@ -1114,13 +1114,13 @@ const [open, setOpen] = useState(false);
         id: 'basic',
         title: "Basic",
         description: "Click the trigger to open. Content is portalled and anchored to the trigger, flipping if it would overflow the viewport.",
-        code: "<Popover>\n  <PopoverTrigger>\n    <Button variant=\"outline\">Open popover</Button>\n  </PopoverTrigger>\n  <PopoverContent className=\"w-64 p-4\">\n    <p className=\"text-sm font-medium text-veil-text-primary\">Dimensions</p>\n    <p className=\"mt-1 text-sm text-veil-text-muted\">\n      Set the width and height for the layer.\n    </p>\n  </PopoverContent>\n</Popover>",
+        code: "<Popover>\n  <PopoverTrigger>\n    <Button variant=\"outline\">Open popover</Button>\n  </PopoverTrigger>\n  <PopoverContent className=\"w-64 p-4\">\n    <p className=\"text-sm font-medium text-onyx-text-primary\">Dimensions</p>\n    <p className=\"mt-1 text-sm text-onyx-text-muted\">\n      Set the width and height for the layer.\n    </p>\n  </PopoverContent>\n</Popover>",
       },
       {
         id: 'sides',
         title: "Sides",
         description: "Choose a preferred side; it flips automatically when there is not enough room.",
-        code: "<div className=\"flex flex-wrap gap-3\">\n  {(['top', 'bottom', 'left', 'right'] as const).map((side) => (\n    <Popover key={side}>\n      <PopoverTrigger>\n        <Button size=\"sm\" variant=\"outline\">{side}</Button>\n      </PopoverTrigger>\n      <PopoverContent side={side} className=\"px-3 py-2\">\n        <p className=\"text-sm text-veil-text-secondary\">Side: {side}</p>\n      </PopoverContent>\n    </Popover>\n  ))}\n</div>",
+        code: "<div className=\"flex flex-wrap gap-3\">\n  {(['top', 'bottom', 'left', 'right'] as const).map((side) => (\n    <Popover key={side}>\n      <PopoverTrigger>\n        <Button size=\"sm\" variant=\"outline\">{side}</Button>\n      </PopoverTrigger>\n      <PopoverContent side={side} className=\"px-3 py-2\">\n        <p className=\"text-sm text-onyx-text-secondary\">Side: {side}</p>\n      </PopoverContent>\n    </Popover>\n  ))}\n</div>",
       },
     ],
     subComponents: ['PopoverTrigger', 'PopoverContent'],
@@ -1142,7 +1142,7 @@ const [open, setOpen] = useState(false);
         id: 'basic',
         title: "Basic",
         description: "Reveals extra detail on hover or focus, after a short delay.",
-        code: "<HoverCard>\n  <HoverCardTrigger>\n    <span className=\"text-veil-accent underline underline-offset-4 cursor-default\">\n      @veil-ui\n    </span>\n  </HoverCardTrigger>\n  <HoverCardContent className=\"w-64\">\n    <div className=\"flex gap-3\">\n      <Avatar name=\"Veil UI\" size=\"md\" />\n      <div>\n        <p className=\"text-sm font-medium text-veil-text-primary\">veil-ui</p>\n        <p className=\"text-xs text-veil-text-muted\">\n          A lightweight React component library.\n        </p>\n      </div>\n    </div>\n  </HoverCardContent>\n</HoverCard>",
+        code: "<HoverCard>\n  <HoverCardTrigger>\n    <span className=\"text-onyx-accent underline underline-offset-4 cursor-default\">\n      @onyxkit\n    </span>\n  </HoverCardTrigger>\n  <HoverCardContent className=\"w-64\">\n    <div className=\"flex gap-3\">\n      <Avatar name=\"Onyx Kit\" size=\"md\" />\n      <div>\n        <p className=\"text-sm font-medium text-onyx-text-primary\">onyxkit</p>\n        <p className=\"text-xs text-onyx-text-muted\">\n          A lightweight React component library.\n        </p>\n      </div>\n    </div>\n  </HoverCardContent>\n</HoverCard>",
       },
     ],
     subComponents: ['HoverCardTrigger', 'HoverCardContent'],
@@ -1255,37 +1255,37 @@ const [open, setOpen] = useState(false);
         id: 'sorting',
         title: "Sorting",
         description: "Click a header to sort; click again to reverse, a third time to clear. Set multiSort to stack columns \u2014 a rank badge shows the order.",
-        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows}\n  rowKey={(r) => r.id}\n  multiSort\n  defaultSort={[{ key: 'status', direction: 'asc' }]}\n/>",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-onyx-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows}\n  rowKey={(r) => r.id}\n  multiSort\n  defaultSort={[{ key: 'status', direction: 'asc' }]}\n/>",
       },
       {
         id: 'search-and-filters',
         title: "Search & Column Filters",
         description: "A global search across every column, plus per-column filter inputs.",
-        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows}\n  rowKey={(r) => r.id}\n  searchable\n  columnFilters\n  searchPlaceholder=\"Search packages\u2026\"\n/>",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-onyx-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows}\n  rowKey={(r) => r.id}\n  searchable\n  columnFilters\n  searchPlaceholder=\"Search packages\u2026\"\n/>",
       },
       {
         id: 'pagination',
         title: "Pagination",
         description: "A pagination bar with a rows-per-page selector and a live result range.",
-        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows}\n  rowKey={(r) => r.id}\n  paginated\n  pageSize={3}\n  pageSizeOptions={[3, 5, 10]}\n/>",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-onyx-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows}\n  rowKey={(r) => r.id}\n  paginated\n  pageSize={3}\n  pageSizeOptions={[3, 5, 10]}\n/>",
       },
       {
         id: 'selection',
         title: "Row Selection",
         description: "Checkbox selection with a select-all that goes indeterminate on partial pages. Use selectionMode=\"single\" for radio behaviour.",
-        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\nconst [selected, setSelected] = useState<string[]>(['1']);\n\n<div className=\"w-full space-y-3\">\n  <DataTable\n    columns={columns}\n    data={rows}\n    rowKey={(r) => r.id}\n    selectionMode=\"multiple\"\n    selectedKeys={selected}\n    onSelectionChange={setSelected}\n  />\n  <p className=\"text-sm text-veil-text-muted\">\n    Selected: {selected.length ? selected.join(', ') : 'none'}\n  </p>\n</div>",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-onyx-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\nconst [selected, setSelected] = useState<string[]>(['1']);\n\n<div className=\"w-full space-y-3\">\n  <DataTable\n    columns={columns}\n    data={rows}\n    rowKey={(r) => r.id}\n    selectionMode=\"multiple\"\n    selectedKeys={selected}\n    onSelectionChange={setSelected}\n  />\n  <p className=\"text-sm text-onyx-text-muted\">\n    Selected: {selected.length ? selected.join(', ') : 'none'}\n  </p>\n</div>",
       },
       {
         id: 'expandable',
         title: "Expandable Rows",
         description: "Return content from expandedContent and an expander column is added automatically.",
-        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows.slice(0, 4)}\n  rowKey={(r) => r.id}\n  expandedContent={(r) => (\n    <div className=\"space-y-1 text-sm\">\n      <p className=\"font-medium text-veil-text-primary\">{r.name}</p>\n      <p className=\"text-veil-text-muted\">\n        Maintained by {r.owner} \u2014 {r.downloads.toLocaleString()} downloads, last updated {r.updated}.\n      </p>\n    </div>\n  )}\n/>",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-onyx-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows.slice(0, 4)}\n  rowKey={(r) => r.id}\n  expandedContent={(r) => (\n    <div className=\"space-y-1 text-sm\">\n      <p className=\"font-medium text-onyx-text-primary\">{r.name}</p>\n      <p className=\"text-onyx-text-muted\">\n        Maintained by {r.owner} \u2014 {r.downloads.toLocaleString()} downloads, last updated {r.updated}.\n      </p>\n    </div>\n  )}\n/>",
       },
       {
         id: 'column-tools',
         title: "Column Visibility & Resizing",
         description: "Toggle columns from the Columns menu, and drag any column edge to resize it.",
-        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows}\n  rowKey={(r) => r.id}\n  columnVisibility\n  resizableColumns\n  searchable\n/>",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-onyx-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows}\n  rowKey={(r) => r.id}\n  columnVisibility\n  resizableColumns\n  searchable\n/>",
       },
       {
         id: 'states',
@@ -1297,7 +1297,7 @@ const [open, setOpen] = useState(false);
         id: 'everything',
         title: "Everything At Once",
         description: "Sorting, search, pagination, selection, expansion, column tools, sticky header, striping and a footer \u2014 together.",
-        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\nconst [selected, setSelected] = useState<string[]>([]);\n\n<DataTable\n  columns={columns.map((c) =>\n    c.key === 'downloads'\n      ? { ...c, footer: rows.reduce((n, r) => n + r.downloads, 0).toLocaleString() }\n      : c.key === 'name'\n      ? { ...c, footer: 'Total' }\n      : c\n  )}\n  data={rows}\n  rowKey={(r) => r.id}\n  multiSort\n  searchable\n  paginated\n  pageSize={4}\n  selectionMode=\"multiple\"\n  selectedKeys={selected}\n  onSelectionChange={setSelected}\n  expandedContent={(r) => (\n    <p className=\"text-sm text-veil-text-muted\">\n      {r.name} is maintained by {r.owner}.\n    </p>\n  )}\n  columnVisibility\n  resizableColumns\n  stickyHeader\n  maxHeight={260}\n  striped\n  showFooter\n/>",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-onyx-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\nconst [selected, setSelected] = useState<string[]>([]);\n\n<DataTable\n  columns={columns.map((c) =>\n    c.key === 'downloads'\n      ? { ...c, footer: rows.reduce((n, r) => n + r.downloads, 0).toLocaleString() }\n      : c.key === 'name'\n      ? { ...c, footer: 'Total' }\n      : c\n  )}\n  data={rows}\n  rowKey={(r) => r.id}\n  multiSort\n  searchable\n  paginated\n  pageSize={4}\n  selectionMode=\"multiple\"\n  selectedKeys={selected}\n  onSelectionChange={setSelected}\n  expandedContent={(r) => (\n    <p className=\"text-sm text-onyx-text-muted\">\n      {r.name} is maintained by {r.owner}.\n    </p>\n  )}\n  columnVisibility\n  resizableColumns\n  stickyHeader\n  maxHeight={260}\n  striped\n  showFooter\n/>",
       },
     ],
   },
@@ -1336,7 +1336,7 @@ const [open, setOpen] = useState(false);
         id: 'checkbox',
         title: "Checkbox Selection",
         description: "Checkbox mode with cascading: ticking a folder selects everything inside it, and a partly selected folder shows an indeterminate box.",
-        code: "const tree = [\n  {\n    id: 'src', label: 'src', children: [\n      { id: 'components', label: 'components', children: [\n        { id: 'button', label: 'Button.tsx' },\n        { id: 'card', label: 'Card.tsx' },\n        { id: 'table', label: 'Table.tsx' },\n      ]},\n      { id: 'utils', label: 'utils', children: [{ id: 'cn', label: 'cn.ts' }] },\n      { id: 'index', label: 'index.ts' },\n    ],\n  },\n  { id: 'readme', label: 'README.md' },\n  { id: 'lock', label: 'package-lock.json', disabled: true },\n];\n\nconst [selected, setSelected] = useState<string[]>([]);\n\n<div className=\"w-full max-w-xs space-y-3\">\n  <TreeView\n    nodes={tree}\n    selectionMode=\"checkbox\"\n    selectedIds={selected}\n    onSelectionChange={setSelected}\n    defaultExpandedIds={['src', 'components']}\n  />\n  <p className=\"text-xs text-veil-text-muted\">{selected.length} selected</p>\n</div>",
+        code: "const tree = [\n  {\n    id: 'src', label: 'src', children: [\n      { id: 'components', label: 'components', children: [\n        { id: 'button', label: 'Button.tsx' },\n        { id: 'card', label: 'Card.tsx' },\n        { id: 'table', label: 'Table.tsx' },\n      ]},\n      { id: 'utils', label: 'utils', children: [{ id: 'cn', label: 'cn.ts' }] },\n      { id: 'index', label: 'index.ts' },\n    ],\n  },\n  { id: 'readme', label: 'README.md' },\n  { id: 'lock', label: 'package-lock.json', disabled: true },\n];\n\nconst [selected, setSelected] = useState<string[]>([]);\n\n<div className=\"w-full max-w-xs space-y-3\">\n  <TreeView\n    nodes={tree}\n    selectionMode=\"checkbox\"\n    selectedIds={selected}\n    onSelectionChange={setSelected}\n    defaultExpandedIds={['src', 'components']}\n  />\n  <p className=\"text-xs text-onyx-text-muted\">{selected.length} selected</p>\n</div>",
       },
       {
         id: 'filter',
@@ -1354,7 +1354,7 @@ const [open, setOpen] = useState(false);
         id: 'keyboard',
         title: "Keyboard & Density",
         description: "Full WAI-ARIA tree navigation: arrows to move, Right/Left to expand and collapse, Home/End to jump, Enter or Space to select, and * to expand everything. Click a row, then try the keys.",
-        code: "const tree = [\n  {\n    id: 'src', label: 'src', children: [\n      { id: 'components', label: 'components', children: [\n        { id: 'button', label: 'Button.tsx' },\n        { id: 'card', label: 'Card.tsx' },\n        { id: 'table', label: 'Table.tsx' },\n      ]},\n      { id: 'utils', label: 'utils', children: [{ id: 'cn', label: 'cn.ts' }] },\n      { id: 'index', label: 'index.ts' },\n    ],\n  },\n  { id: 'readme', label: 'README.md' },\n  { id: 'lock', label: 'package-lock.json', disabled: true },\n];\n\n<div className=\"grid w-full gap-6 sm:grid-cols-2\">\n  {(['sm', 'lg'] as const).map((size) => (\n    <div key={size} className=\"space-y-2\">\n      <p className=\"text-xs text-veil-text-muted\">size=&quot;{size}&quot;</p>\n      <TreeView nodes={tree} size={size} defaultExpandedIds={['src']} />\n    </div>\n  ))}\n</div>",
+        code: "const tree = [\n  {\n    id: 'src', label: 'src', children: [\n      { id: 'components', label: 'components', children: [\n        { id: 'button', label: 'Button.tsx' },\n        { id: 'card', label: 'Card.tsx' },\n        { id: 'table', label: 'Table.tsx' },\n      ]},\n      { id: 'utils', label: 'utils', children: [{ id: 'cn', label: 'cn.ts' }] },\n      { id: 'index', label: 'index.ts' },\n    ],\n  },\n  { id: 'readme', label: 'README.md' },\n  { id: 'lock', label: 'package-lock.json', disabled: true },\n];\n\n<div className=\"grid w-full gap-6 sm:grid-cols-2\">\n  {(['sm', 'lg'] as const).map((size) => (\n    <div key={size} className=\"space-y-2\">\n      <p className=\"text-xs text-onyx-text-muted\">size=&quot;{size}&quot;</p>\n      <TreeView nodes={tree} size={size} defaultExpandedIds={['src']} />\n    </div>\n  ))}\n</div>",
       },
     ],
   },
@@ -1453,13 +1453,13 @@ const [open, setOpen] = useState(false);
         id: 'basic',
         title: "Basic",
         description: "A disclosure that shows and hides its content. Uncontrolled via defaultOpen.",
-        code: "<div className=\"w-full max-w-md\">\n  <Collapsible defaultOpen>\n    <CollapsibleTrigger>What is veil-ui?</CollapsibleTrigger>\n    <CollapsibleContent>\n      <p className=\"text-sm text-veil-text-muted\">\n        A lightweight React component library built on Tailwind CSS, with no\n        CSS-in-JS and no runtime style generation.\n      </p>\n    </CollapsibleContent>\n  </Collapsible>\n</div>",
+        code: "<div className=\"w-full max-w-md\">\n  <Collapsible defaultOpen>\n    <CollapsibleTrigger>What is onyxkit?</CollapsibleTrigger>\n    <CollapsibleContent>\n      <p className=\"text-sm text-onyx-text-muted\">\n        A lightweight React component library built on Tailwind CSS, with no\n        CSS-in-JS and no runtime style generation.\n      </p>\n    </CollapsibleContent>\n  </Collapsible>\n</div>",
       },
       {
         id: 'controlled',
         title: "Controlled",
         description: "Own the state with open + onOpenChange.",
-        code: "const [open, setOpen] = useState(false);\n\n<div className=\"w-full max-w-md space-y-2\">\n  <Collapsible open={open} onOpenChange={setOpen}>\n    <CollapsibleTrigger>Advanced options</CollapsibleTrigger>\n    <CollapsibleContent>\n      <p className=\"text-sm text-veil-text-muted\">Only shown while open.</p>\n    </CollapsibleContent>\n  </Collapsible>\n  <p className=\"text-xs text-veil-text-muted\">open: {String(open)}</p>\n</div>",
+        code: "const [open, setOpen] = useState(false);\n\n<div className=\"w-full max-w-md space-y-2\">\n  <Collapsible open={open} onOpenChange={setOpen}>\n    <CollapsibleTrigger>Advanced options</CollapsibleTrigger>\n    <CollapsibleContent>\n      <p className=\"text-sm text-onyx-text-muted\">Only shown while open.</p>\n    </CollapsibleContent>\n  </Collapsible>\n  <p className=\"text-xs text-onyx-text-muted\">open: {String(open)}</p>\n</div>",
       },
       {
         id: 'plus-minus',
@@ -1489,7 +1489,7 @@ const [open, setOpen] = useState(false);
         id: 'basic',
         title: "Basic",
         description: "Arrow controls and dot indicators for stepping through slides.",
-        code: "<div className=\"w-full max-w-md\">\n  <Carousel>\n    {['One', 'Two', 'Three'].map((label) => (\n      <div\n        key={label}\n        className=\"flex h-40 items-center justify-center rounded-veil-lg border border-veil-border bg-veil-surface text-veil-text-secondary\"\n      >\n        Slide {label}\n      </div>\n    ))}\n  </Carousel>\n</div>",
+        code: "<div className=\"w-full max-w-md\">\n  <Carousel>\n    {['One', 'Two', 'Three'].map((label) => (\n      <div\n        key={label}\n        className=\"flex h-40 items-center justify-center rounded-onyx-lg border border-onyx-border bg-onyx-surface text-onyx-text-secondary\"\n      >\n        Slide {label}\n      </div>\n    ))}\n  </Carousel>\n</div>",
       },
     ],
   },
@@ -1508,7 +1508,7 @@ const [open, setOpen] = useState(false);
         id: 'basic',
         title: "Basic",
         description: "A scrollable region with themed scrollbars that follow the active theme.",
-        code: "<div className=\"w-full max-w-sm\">\n  <ScrollArea className=\"h-40 rounded-veil-lg border border-veil-border p-3\">\n    <div className=\"space-y-2\">\n      {Array.from({ length: 20 }, (_, i) => (\n        <p key={i} className=\"text-sm text-veil-text-secondary\">\n          Item number {i + 1}\n        </p>\n      ))}\n    </div>\n  </ScrollArea>\n</div>",
+        code: "<div className=\"w-full max-w-sm\">\n  <ScrollArea className=\"h-40 rounded-onyx-lg border border-onyx-border p-3\">\n    <div className=\"space-y-2\">\n      {Array.from({ length: 20 }, (_, i) => (\n        <p key={i} className=\"text-sm text-onyx-text-secondary\">\n          Item number {i + 1}\n        </p>\n      ))}\n    </div>\n  </ScrollArea>\n</div>",
       },
     ],
   },
@@ -1568,7 +1568,7 @@ const [open, setOpen] = useState(false);
     category: 'advanced',
     import: "import { ThemeProvider, createTheme } from 'onyxkit';",
     props: [
-      { name: 'theme', type: 'VeilThemeConfig', description: 'Theme configuration object' },
+      { name: 'theme', type: 'OnyxThemeConfig', description: 'Theme configuration object' },
       { name: 'className', type: 'string', description: 'Wrapper className' },
       { name: 'children', type: 'ReactNode', description: 'Child components' },
     ],
@@ -1651,19 +1651,19 @@ const theme = createTheme({
         id: 'basic',
         title: "Basic",
         description: "Drag the handle, or focus it and use the arrow keys. Home and End go to the limits, Enter or a double-click restores the split.",
-        code: "<div className=\"w-full h-40 rounded-veil-lg border border-veil-border overflow-hidden\">\n  <ResizablePanelGroup orientation=\"horizontal\">\n    <ResizablePanel defaultSize={35}>\n      <div className=\"h-full p-4 text-sm text-veil-text-secondary\">Sidebar</div>\n    </ResizablePanel>\n    <ResizableHandle />\n    <ResizablePanel defaultSize={65}>\n      <div className=\"h-full p-4 text-sm text-veil-text-secondary\">Content</div>\n    </ResizablePanel>\n  </ResizablePanelGroup>\n</div>",
+        code: "<div className=\"w-full h-40 rounded-onyx-lg border border-onyx-border overflow-hidden\">\n  <ResizablePanelGroup orientation=\"horizontal\">\n    <ResizablePanel defaultSize={35}>\n      <div className=\"h-full p-4 text-sm text-onyx-text-secondary\">Sidebar</div>\n    </ResizablePanel>\n    <ResizableHandle />\n    <ResizablePanel defaultSize={65}>\n      <div className=\"h-full p-4 text-sm text-onyx-text-secondary\">Content</div>\n    </ResizablePanel>\n  </ResizablePanelGroup>\n</div>",
       },
       {
         id: 'vertical',
         title: "Vertical",
         description: "Stack the panels and drag the seam up and down.",
-        code: "<div className=\"w-full h-56 rounded-veil-lg border border-veil-border overflow-hidden\">\n  <ResizablePanelGroup orientation=\"vertical\">\n    <ResizablePanel defaultSize={60}>\n      <div className=\"h-full p-4 text-sm text-veil-text-secondary\">Editor</div>\n    </ResizablePanel>\n    <ResizableHandle />\n    <ResizablePanel defaultSize={40}>\n      <div className=\"h-full p-4 text-sm text-veil-text-secondary\">Terminal</div>\n    </ResizablePanel>\n  </ResizablePanelGroup>\n</div>",
+        code: "<div className=\"w-full h-56 rounded-onyx-lg border border-onyx-border overflow-hidden\">\n  <ResizablePanelGroup orientation=\"vertical\">\n    <ResizablePanel defaultSize={60}>\n      <div className=\"h-full p-4 text-sm text-onyx-text-secondary\">Editor</div>\n    </ResizablePanel>\n    <ResizableHandle />\n    <ResizablePanel defaultSize={40}>\n      <div className=\"h-full p-4 text-sm text-onyx-text-secondary\">Terminal</div>\n    </ResizablePanel>\n  </ResizablePanelGroup>\n</div>",
       },
       {
         id: 'constraints',
         title: "Size Constraints",
         description: "minSize and maxSize bound each panel, and a neighbour's minimum bounds the move too \u2014 the middle panel here cannot go below 20% or above 50%.",
-        code: "<div className=\"w-full h-40 rounded-veil-lg border border-veil-border overflow-hidden\">\n  <ResizablePanelGroup>\n    <ResizablePanel defaultSize={25} minSize={15}>\n      <div className=\"h-full p-4 text-sm\">Files</div>\n    </ResizablePanel>\n    <ResizableHandle />\n    <ResizablePanel defaultSize={50} minSize={20} maxSize={50}>\n      <div className=\"h-full p-4 text-sm\">Editor</div>\n    </ResizablePanel>\n    <ResizableHandle />\n    <ResizablePanel defaultSize={25} minSize={15}>\n      <div className=\"h-full p-4 text-sm\">Preview</div>\n    </ResizablePanel>\n  </ResizablePanelGroup>\n</div>",
+        code: "<div className=\"w-full h-40 rounded-onyx-lg border border-onyx-border overflow-hidden\">\n  <ResizablePanelGroup>\n    <ResizablePanel defaultSize={25} minSize={15}>\n      <div className=\"h-full p-4 text-sm\">Files</div>\n    </ResizablePanel>\n    <ResizableHandle />\n    <ResizablePanel defaultSize={50} minSize={20} maxSize={50}>\n      <div className=\"h-full p-4 text-sm\">Editor</div>\n    </ResizablePanel>\n    <ResizableHandle />\n    <ResizablePanel defaultSize={25} minSize={15}>\n      <div className=\"h-full p-4 text-sm\">Preview</div>\n    </ResizablePanel>\n  </ResizablePanelGroup>\n</div>",
       },
       {
         id: 'on-layout',
@@ -1724,7 +1724,7 @@ const theme = createTheme({
         id: 'controlled',
         title: "Controlled",
         description: "Drive the pressed state yourself with pressed + onPressedChange.",
-        code: "const [pressed, setPressed] = useState(false);\n\n<div className=\"flex items-center gap-3\">\n  <Toggle pressed={pressed} onPressedChange={setPressed}>Notifications</Toggle>\n  <span className=\"text-sm text-veil-text-muted\">{pressed ? 'On' : 'Off'}</span>\n</div>",
+        code: "const [pressed, setPressed] = useState(false);\n\n<div className=\"flex items-center gap-3\">\n  <Toggle pressed={pressed} onPressedChange={setPressed}>Notifications</Toggle>\n  <span className=\"text-sm text-onyx-text-muted\">{pressed ? 'On' : 'Off'}</span>\n</div>",
       },
     ],
   },
@@ -1743,7 +1743,7 @@ const theme = createTheme({
         id: 'basic',
         title: "Basic",
         description: "Render keyboard keys inline with surrounding text.",
-        code: "<div className=\"flex items-center gap-2 text-sm text-veil-text-secondary\">\n  Press <Kbd>\u2318</Kbd> <Kbd>K</Kbd> to open the command menu.\n</div>",
+        code: "<div className=\"flex items-center gap-2 text-sm text-onyx-text-secondary\">\n  Press <Kbd>\u2318</Kbd> <Kbd>K</Kbd> to open the command menu.\n</div>",
       },
       {
         id: 'sizes',
@@ -1888,7 +1888,7 @@ const theme = createTheme({
       {
         id: 'try-your-own',
         title: "Try Any Video",
-        description: "Paste a direct .mp4 or .webm link and drive it with the themed controls, tweaking every prop live. YouTube and Vimeo links are detected and shown in the provider's own player \u2014 they serve adaptive streams rather than a file a <video> element can load, so veil-ui's controls cannot drive them.",
+        description: "Paste a direct .mp4 or .webm link and drive it with the themed controls, tweaking every prop live. YouTube and Vimeo links are detected and shown in the provider's own player \u2014 they serve adaptive streams rather than a file a <video> element can load, so onyxkit's controls cannot drive them.",
         code: "<VideoPlayer\n  src={url}\n  aspectRatio=\"16/9\"\n  skipSeconds={10}\n  onPlaybackError={setError}\n/>",
       },
       {
@@ -1932,13 +1932,13 @@ const theme = createTheme({
         id: 'basic',
         title: "Basic",
         description: "Reserve space at a fixed ratio so content never causes layout shift.",
-        code: "<div className=\"w-full max-w-sm\">\n  <AspectRatio ratio={16 / 9}>\n    <div className=\"h-full w-full rounded-veil-lg border border-veil-border bg-veil-surface flex items-center justify-center text-sm text-veil-text-muted\">\n      16 / 9\n    </div>\n  </AspectRatio>\n</div>",
+        code: "<div className=\"w-full max-w-sm\">\n  <AspectRatio ratio={16 / 9}>\n    <div className=\"h-full w-full rounded-onyx-lg border border-onyx-border bg-onyx-surface flex items-center justify-center text-sm text-onyx-text-muted\">\n      16 / 9\n    </div>\n  </AspectRatio>\n</div>",
       },
       {
         id: 'square',
         title: "Square",
         description: "Pass ratio={1} for square media such as avatars or album art.",
-        code: "<div className=\"w-40\">\n  <AspectRatio ratio={1}>\n    <div className=\"h-full w-full rounded-veil-lg border border-veil-border bg-veil-surface flex items-center justify-center text-sm text-veil-text-muted\">\n      1 / 1\n    </div>\n  </AspectRatio>\n</div>",
+        code: "<div className=\"w-40\">\n  <AspectRatio ratio={1}>\n    <div className=\"h-full w-full rounded-onyx-lg border border-onyx-border bg-onyx-surface flex items-center justify-center text-sm text-onyx-text-muted\">\n      1 / 1\n    </div>\n  </AspectRatio>\n</div>",
       },
     ],
   },
@@ -1997,7 +1997,7 @@ const theme = createTheme({
         id: 'basic',
         title: "Basic",
         description: "Right-click the area below to open the menu at the pointer.",
-        code: "<ContextMenu>\n  <ContextMenuTrigger>\n    <div className=\"flex h-28 w-full max-w-sm items-center justify-center rounded-veil-lg border border-dashed border-veil-border text-sm text-veil-text-muted\">\n      Right-click here\n    </div>\n  </ContextMenuTrigger>\n  <ContextMenuContent>\n    <ContextMenuLabel>Actions</ContextMenuLabel>\n    <ContextMenuSeparator />\n    <ContextMenuItem>Cut</ContextMenuItem>\n    <ContextMenuItem>Copy</ContextMenuItem>\n    <ContextMenuItem>Paste</ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>",
+        code: "<ContextMenu>\n  <ContextMenuTrigger>\n    <div className=\"flex h-28 w-full max-w-sm items-center justify-center rounded-onyx-lg border border-dashed border-onyx-border text-sm text-onyx-text-muted\">\n      Right-click here\n    </div>\n  </ContextMenuTrigger>\n  <ContextMenuContent>\n    <ContextMenuLabel>Actions</ContextMenuLabel>\n    <ContextMenuSeparator />\n    <ContextMenuItem>Cut</ContextMenuItem>\n    <ContextMenuItem>Copy</ContextMenuItem>\n    <ContextMenuItem>Paste</ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>",
       },
     ],
     subComponents: ['ContextMenuTrigger', 'ContextMenuContent', 'ContextMenuItem', 'ContextMenuSeparator', 'ContextMenuLabel', 'ContextMenuGroup'],
@@ -2047,7 +2047,7 @@ const theme = createTheme({
         id: 'basic',
         title: "Basic",
         description: "A month grid for picking a single date.",
-        code: "const [date, setDate] = useState<Date | undefined>(new Date());\n\n<div className=\"space-y-2\">\n  <Calendar value={date} onValueChange={setDate} />\n  <p className=\"text-sm text-veil-text-muted\">\n    {date ? date.toDateString() : 'No date selected'}\n  </p>\n</div>",
+        code: "const [date, setDate] = useState<Date | undefined>(new Date());\n\n<div className=\"space-y-2\">\n  <Calendar value={date} onValueChange={setDate} />\n  <p className=\"text-sm text-onyx-text-muted\">\n    {date ? date.toDateString() : 'No date selected'}\n  </p>\n</div>",
       },
       {
         id: 'disabled-dates',
@@ -2059,7 +2059,7 @@ const theme = createTheme({
         id: 'range',
         title: "Date Range",
         description: "Click a start then an end. Hovering previews the span, and picking earlier than the start swaps the ends.",
-        code: "const [range, setRange] = useState<DateRange>({});\n\n<div className=\"space-y-2\">\n  <Calendar mode=\"range\" range={range} onRangeChange={setRange} />\n  <p className=\"text-sm text-veil-text-muted\">\n    {range.from ? range.from.toDateString() : '—'}\n    {range.to ? ` → ${range.to.toDateString()}` : ''}\n  </p>\n</div>",
+        code: "const [range, setRange] = useState<DateRange>({});\n\n<div className=\"space-y-2\">\n  <Calendar mode=\"range\" range={range} onRangeChange={setRange} />\n  <p className=\"text-sm text-onyx-text-muted\">\n    {range.from ? range.from.toDateString() : '—'}\n    {range.to ? ` → ${range.to.toDateString()}` : ''}\n  </p>\n</div>",
       },
       {
         id: 'two-months',
@@ -2077,13 +2077,13 @@ const theme = createTheme({
         id: 'with-time',
         title: "With Time",
         description: "Add a time to the selection. The time survives picking a different day.",
-        code: "const [date, setDate] = useState<Date | undefined>(new Date());\n\n<div className=\"space-y-2\">\n  <Calendar withTime timeStep={15} value={date} onValueChange={setDate} />\n  <p className=\"text-sm text-veil-text-muted\">\n    {date ? date.toLocaleString() : 'No date selected'}\n  </p>\n</div>",
+        code: "const [date, setDate] = useState<Date | undefined>(new Date());\n\n<div className=\"space-y-2\">\n  <Calendar withTime timeStep={15} value={date} onValueChange={setDate} />\n  <p className=\"text-sm text-onyx-text-muted\">\n    {date ? date.toLocaleString() : 'No date selected'}\n  </p>\n</div>",
       },
       {
         id: 'multiple',
         title: "Multiple Dates",
         description: "Toggle any number of days on and off.",
-        code: "const [dates, setDates] = useState<Date[]>([]);\n\n<div className=\"space-y-2\">\n  <Calendar mode=\"multiple\" dates={dates} onDatesChange={setDates} />\n  <p className=\"text-sm text-veil-text-muted\">{dates.length} selected</p>\n</div>",
+        code: "const [dates, setDates] = useState<Date[]>([]);\n\n<div className=\"space-y-2\">\n  <Calendar mode=\"multiple\" dates={dates} onDatesChange={setDates} />\n  <p className=\"text-sm text-onyx-text-muted\">{dates.length} selected</p>\n</div>",
       },
       {
         id: 'week-numbers',
@@ -2194,7 +2194,7 @@ const theme = createTheme({
         id: 'custom-labels',
         title: "Custom Labels",
         description: "Override the idle and copied labels for context-specific wording.",
-        code: "<CopyButton\n  text=\"veil_sk_live_51H...\"\n  defaultLabel=\"Copy key\"\n  copiedLabel=\"Key copied\"\n/>",
+        code: "<CopyButton\n  text=\"onyx_sk_live_51H...\"\n  defaultLabel=\"Copy key\"\n  copiedLabel=\"Key copied\"\n/>",
       },
     ],
   },
@@ -2338,7 +2338,7 @@ const theme = createTheme({
         id: 'loading',
         title: "Loading",
         description: "Set loading while results are in flight; the spinner replaces the clear button.",
-        code: "<div className=\"w-full max-w-sm\">\n  <SearchInput placeholder=\"Searching\u2026\" value=\"veil\" loading readOnly />\n</div>",
+        code: "<div className=\"w-full max-w-sm\">\n  <SearchInput placeholder=\"Searching\u2026\" value=\"onyx\" loading readOnly />\n</div>",
       },
     ],
   },
@@ -2361,7 +2361,7 @@ const theme = createTheme({
         id: 'basic',
         title: "Basic",
         description: "Type and press Enter or comma to add a tag; Backspace removes the last one.",
-        code: "const [tags, setTags] = useState(['react', 'tailwind']);\n\n<div className=\"w-full max-w-sm space-y-2\">\n  <TagsInput tags={tags} onTagsChange={setTags} placeholder=\"Add a technology\u2026\" />\n  <p className=\"text-xs text-veil-text-muted\">{tags.length} tag(s)</p>\n</div>",
+        code: "const [tags, setTags] = useState(['react', 'tailwind']);\n\n<div className=\"w-full max-w-sm space-y-2\">\n  <TagsInput tags={tags} onTagsChange={setTags} placeholder=\"Add a technology\u2026\" />\n  <p className=\"text-xs text-onyx-text-muted\">{tags.length} tag(s)</p>\n</div>",
       },
       {
         id: 'max-tags',
@@ -2456,7 +2456,7 @@ const theme = createTheme({
         id: 'basic',
         title: "Basic",
         description: "A slide-over panel with a header, body and footer.",
-        code: "const [open, setOpen] = useState(false);\n\n<div>\n  <Button variant=\"outline\" onClick={() => setOpen(true)}>Open drawer</Button>\n  <Drawer open={open} onClose={() => setOpen(false)}>\n    <DrawerHeader>\n      <DrawerTitle>Notifications</DrawerTitle>\n      <DrawerClose onClick={() => setOpen(false)}>\u00d7</DrawerClose>\n    </DrawerHeader>\n    <DrawerContent>\n      <p className=\"text-sm text-veil-text-muted\">You have no new notifications.</p>\n    </DrawerContent>\n    <DrawerFooter>\n      <Button size=\"sm\" onClick={() => setOpen(false)}>Done</Button>\n    </DrawerFooter>\n  </Drawer>\n</div>",
+        code: "const [open, setOpen] = useState(false);\n\n<div>\n  <Button variant=\"outline\" onClick={() => setOpen(true)}>Open drawer</Button>\n  <Drawer open={open} onClose={() => setOpen(false)}>\n    <DrawerHeader>\n      <DrawerTitle>Notifications</DrawerTitle>\n      <DrawerClose onClick={() => setOpen(false)}>\u00d7</DrawerClose>\n    </DrawerHeader>\n    <DrawerContent>\n      <p className=\"text-sm text-onyx-text-muted\">You have no new notifications.</p>\n    </DrawerContent>\n    <DrawerFooter>\n      <Button size=\"sm\" onClick={() => setOpen(false)}>Done</Button>\n    </DrawerFooter>\n  </Drawer>\n</div>",
       },
       {
         id: 'sides',
@@ -2628,7 +2628,7 @@ const theme = createTheme({
         id: 'basic',
         title: "Basic",
         description: "Click a star to set the rating; hover to preview.",
-        code: "const [rating, setRating] = useState(3);\n\n<div className=\"flex items-center gap-3\">\n  <Rating value={rating} onValueChange={setRating} />\n  <span className=\"text-sm text-veil-text-muted\">{rating} / 5</span>\n</div>",
+        code: "const [rating, setRating] = useState(3);\n\n<div className=\"flex items-center gap-3\">\n  <Rating value={rating} onValueChange={setRating} />\n  <span className=\"text-sm text-onyx-text-muted\">{rating} / 5</span>\n</div>",
       },
       {
         id: 'readonly',
@@ -2658,7 +2658,7 @@ const theme = createTheme({
         id: 'basic',
         title: "Basic",
         description: "Increment and decrement buttons flank the field; the value clamps to min/max.",
-        code: "const [qty, setQty] = useState(1);\n\n<div className=\"flex items-center gap-3\">\n  <NumberInput value={qty} onValueChange={setQty} min={1} max={10} />\n  <span className=\"text-sm text-veil-text-muted\">Quantity: {qty}</span>\n</div>",
+        code: "const [qty, setQty] = useState(1);\n\n<div className=\"flex items-center gap-3\">\n  <NumberInput value={qty} onValueChange={setQty} min={1} max={10} />\n  <span className=\"text-sm text-onyx-text-muted\">Quantity: {qty}</span>\n</div>",
       },
       {
         id: 'step',
@@ -2706,7 +2706,7 @@ const theme = createTheme({
         id: 'basic',
         title: "Basic",
         description: "A mobile tab bar with icon and label items.",
-        code: "const [tab, setTab] = useState('home');\n\n<div className=\"relative w-full max-w-sm h-24 rounded-veil-lg border border-veil-border overflow-hidden\">\n  <BottomNavigation\n    className=\"absolute\"\n    value={tab}\n    onValueChange={setTab}\n    items={[\n      { value: 'home', label: 'Home', icon: (\n        <svg viewBox=\"0 0 15 15\" fill=\"none\" className=\"h-5 w-5\"><path d=\"M7.5 1.5l6 5v7h-4v-4h-4v4h-4v-7l6-5z\" stroke=\"currentColor\" strokeWidth=\"1.1\" strokeLinejoin=\"round\"/></svg>\n      ) },\n      { value: 'search', label: 'Search', icon: (\n        <svg viewBox=\"0 0 15 15\" fill=\"none\" className=\"h-5 w-5\"><circle cx=\"6.5\" cy=\"6.5\" r=\"4.5\" stroke=\"currentColor\" strokeWidth=\"1.1\"/><path d=\"M10 10l3 3\" stroke=\"currentColor\" strokeWidth=\"1.1\" strokeLinecap=\"round\"/></svg>\n      ) },\n      { value: 'profile', label: 'Profile', icon: (\n        <svg viewBox=\"0 0 15 15\" fill=\"none\" className=\"h-5 w-5\"><circle cx=\"7.5\" cy=\"5\" r=\"2.5\" stroke=\"currentColor\" strokeWidth=\"1.1\"/><path d=\"M2.5 13c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5\" stroke=\"currentColor\" strokeWidth=\"1.1\" strokeLinecap=\"round\"/></svg>\n      ) },\n    ]}\n  />\n</div>",
+        code: "const [tab, setTab] = useState('home');\n\n<div className=\"relative w-full max-w-sm h-24 rounded-onyx-lg border border-onyx-border overflow-hidden\">\n  <BottomNavigation\n    className=\"absolute\"\n    value={tab}\n    onValueChange={setTab}\n    items={[\n      { value: 'home', label: 'Home', icon: (\n        <svg viewBox=\"0 0 15 15\" fill=\"none\" className=\"h-5 w-5\"><path d=\"M7.5 1.5l6 5v7h-4v-4h-4v4h-4v-7l6-5z\" stroke=\"currentColor\" strokeWidth=\"1.1\" strokeLinejoin=\"round\"/></svg>\n      ) },\n      { value: 'search', label: 'Search', icon: (\n        <svg viewBox=\"0 0 15 15\" fill=\"none\" className=\"h-5 w-5\"><circle cx=\"6.5\" cy=\"6.5\" r=\"4.5\" stroke=\"currentColor\" strokeWidth=\"1.1\"/><path d=\"M10 10l3 3\" stroke=\"currentColor\" strokeWidth=\"1.1\" strokeLinecap=\"round\"/></svg>\n      ) },\n      { value: 'profile', label: 'Profile', icon: (\n        <svg viewBox=\"0 0 15 15\" fill=\"none\" className=\"h-5 w-5\"><circle cx=\"7.5\" cy=\"5\" r=\"2.5\" stroke=\"currentColor\" strokeWidth=\"1.1\"/><path d=\"M2.5 13c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5\" stroke=\"currentColor\" strokeWidth=\"1.1\" strokeLinecap=\"round\"/></svg>\n      ) },\n    ]}\n  />\n</div>",
       },
     ],
   },
@@ -2729,7 +2729,7 @@ const theme = createTheme({
         id: 'basic',
         title: "Basic",
         description: "A full-screen image viewer with previous/next navigation.",
-        code: "const images = [\n  'https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=1200',\n  'https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1200',\n];\nconst [open, setOpen] = useState(false);\nconst [index, setIndex] = useState(0);\n\n<div>\n  <div className=\"flex gap-2\">\n    {images.map((src, i) => (\n      <button\n        key={src}\n        onClick={() => { setIndex(i); setOpen(true); }}\n        className=\"h-20 w-28 overflow-hidden rounded-veil border border-veil-border\"\n      >\n        <img src={src} alt=\"\" className=\"h-full w-full object-cover\" />\n      </button>\n    ))}\n  </div>\n  <Lightbox\n    open={open}\n    onClose={() => setOpen(false)}\n    images={images}\n    currentIndex={index}\n    onIndexChange={setIndex}\n  />\n</div>",
+        code: "const images = [\n  'https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=1200',\n  'https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1200',\n];\nconst [open, setOpen] = useState(false);\nconst [index, setIndex] = useState(0);\n\n<div>\n  <div className=\"flex gap-2\">\n    {images.map((src, i) => (\n      <button\n        key={src}\n        onClick={() => { setIndex(i); setOpen(true); }}\n        className=\"h-20 w-28 overflow-hidden rounded-onyx border border-onyx-border\"\n      >\n        <img src={src} alt=\"\" className=\"h-full w-full object-cover\" />\n      </button>\n    ))}\n  </div>\n  <Lightbox\n    open={open}\n    onClose={() => setOpen(false)}\n    images={images}\n    currentIndex={index}\n    onIndexChange={setIndex}\n  />\n</div>",
       },
       {
         id: 'gallery',
@@ -2775,7 +2775,7 @@ const theme = createTheme({
         id: 'variants',
         title: "Size, Position & Percentage",
         description: "Dock it to any bottom corner, pick a size, and swap the arrow for a live percentage. These render inline so you can compare them.",
-        code: "<div className=\"flex flex-wrap items-center gap-6\">\n  {(['sm', 'md', 'lg'] as const).map((size) => (\n    <div key={size} className=\"flex flex-col items-center gap-2\">\n      <div className=\"relative h-16 w-16\">\n        <ScrollToTop size={size} threshold={0} offset={0} className=\"!absolute !inset-0 !m-auto\" />\n      </div>\n      <span className=\"text-xs text-veil-text-muted\">{size}</span>\n    </div>\n  ))}\n  <div className=\"flex flex-col items-center gap-2\">\n    <div className=\"relative h-16 w-16\">\n      <ScrollToTop showPercentage threshold={0} offset={0} className=\"!absolute !inset-0 !m-auto\" />\n    </div>\n    <span className=\"text-xs text-veil-text-muted\">percentage</span>\n  </div>\n</div>",
+        code: "<div className=\"flex flex-wrap items-center gap-6\">\n  {(['sm', 'md', 'lg'] as const).map((size) => (\n    <div key={size} className=\"flex flex-col items-center gap-2\">\n      <div className=\"relative h-16 w-16\">\n        <ScrollToTop size={size} threshold={0} offset={0} className=\"!absolute !inset-0 !m-auto\" />\n      </div>\n      <span className=\"text-xs text-onyx-text-muted\">{size}</span>\n    </div>\n  ))}\n  <div className=\"flex flex-col items-center gap-2\">\n    <div className=\"relative h-16 w-16\">\n      <ScrollToTop showPercentage threshold={0} offset={0} className=\"!absolute !inset-0 !m-auto\" />\n    </div>\n    <span className=\"text-xs text-onyx-text-muted\">percentage</span>\n  </div>\n</div>",
       },
     ],
   },

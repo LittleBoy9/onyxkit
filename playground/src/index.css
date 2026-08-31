@@ -45,8 +45,8 @@
 
 /* ─── Selection ─── */
 ::selection {
-  background: var(--veil-accent);
-  color: var(--veil-accent-ink);
+  background: var(--onyx-accent);
+  color: var(--onyx-accent-ink);
 }
 
 /* ─── Smooth scroll for anchor links ─── */
@@ -61,81 +61,81 @@ pre, code, .font-mono {
 
 /* ─────────────────────────────────────────────────────────────
    Landing page visual primitives.
-   Every colour derives from --veil-accent, so the live theme
+   Every colour derives from --onyx-accent, so the live theme
    studio recolours the whole page as you drag.
    ───────────────────────────────────────────────────────────── */
 
 /* Aurora field — three slow-drifting radial blooms */
-.veil-aurora {
+.onyx-aurora {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
-.veil-aurora span {
+.onyx-aurora span {
   position: absolute;
   display: block;
   border-radius: 9999px;
   filter: blur(72px);
   will-change: transform;
 }
-.veil-aurora span:nth-child(1) {
+.onyx-aurora span:nth-child(1) {
   width: 44rem; height: 44rem; top: -16rem; left: 50%; margin-left: -22rem;
-  background: color-mix(in srgb, var(--veil-accent) 42%, transparent);
-  animation: veil-drift 22s ease-in-out infinite;
+  background: color-mix(in srgb, var(--onyx-accent) 42%, transparent);
+  animation: onyx-drift 22s ease-in-out infinite;
 }
-.veil-aurora span:nth-child(2) {
+.onyx-aurora span:nth-child(2) {
   width: 32rem; height: 32rem; top: 2rem; left: 4%;
-  background: color-mix(in srgb, var(--veil-accent-secondary) 30%, transparent);
-  animation: veil-drift-slow 30s ease-in-out infinite;
+  background: color-mix(in srgb, var(--onyx-accent-secondary) 30%, transparent);
+  animation: onyx-drift-slow 30s ease-in-out infinite;
 }
-.veil-aurora span:nth-child(3) {
+.onyx-aurora span:nth-child(3) {
   width: 28rem; height: 28rem; top: 6rem; right: 2%;
-  background: color-mix(in srgb, var(--veil-info) 22%, transparent);
-  animation: veil-drift 26s ease-in-out infinite reverse;
+  background: color-mix(in srgb, var(--onyx-info) 22%, transparent);
+  animation: onyx-drift 26s ease-in-out infinite reverse;
 }
-[data-theme='light'] .veil-aurora span { filter: blur(84px); opacity: .55; }
+[data-theme='light'] .onyx-aurora span { filter: blur(84px); opacity: .55; }
 
 /* Grid backdrop that fades toward the edges */
-.veil-grid {
+.onyx-grid {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--veil-text-primary) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--veil-text-primary) 7%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--onyx-text-primary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--onyx-text-primary) 7%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 75% 60% at 50% 30%, #000 20%, transparent 78%);
   -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 30%, #000 20%, transparent 78%);
 }
 
 /* Accent-tinted gradient wordmark */
-.veil-gradient-text {
+.onyx-gradient-text {
   background-image: linear-gradient(
     100deg,
-    var(--veil-text-primary) 0%,
-    var(--veil-text-primary) 28%,
-    var(--veil-accent) 52%,
-    var(--veil-accent-secondary) 68%,
-    var(--veil-text-primary) 92%
+    var(--onyx-text-primary) 0%,
+    var(--onyx-text-primary) 28%,
+    var(--onyx-accent) 52%,
+    var(--onyx-accent-secondary) 68%,
+    var(--onyx-text-primary) 92%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: veil-shimmer 7s linear infinite;
+  animation: onyx-shimmer 7s linear infinite;
 }
 
 /* Frosted surface used by the floating nav and cards */
-.veil-glass {
-  background: color-mix(in srgb, var(--veil-surface) 72%, transparent);
+.onyx-glass {
+  background: color-mix(in srgb, var(--onyx-surface) 72%, transparent);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
 }
 
 /* Gradient hairline border that lights up on hover */
-.veil-glow-border { position: relative; isolation: isolate; }
-.veil-glow-border::before {
+.onyx-glow-border { position: relative; isolation: isolate; }
+.onyx-glow-border::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -143,41 +143,41 @@ pre, code, .font-mono {
   padding: 1px;
   background: linear-gradient(
     140deg,
-    color-mix(in srgb, var(--veil-accent) 55%, transparent),
+    color-mix(in srgb, var(--onyx-accent) 55%, transparent),
     transparent 42%,
     transparent 62%,
-    color-mix(in srgb, var(--veil-accent-secondary) 40%, transparent)
+    color-mix(in srgb, var(--onyx-accent-secondary) 40%, transparent)
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0;
-  transition: opacity var(--veil-transition-slow) ease;
+  transition: opacity var(--onyx-transition-slow) ease;
   z-index: -1;
 }
-.veil-glow-border:hover::before { opacity: 1; }
+.onyx-glow-border:hover::before { opacity: 1; }
 
 /* Scroll reveal.
    The hidden state is scoped to [data-reveal-ready], which the hook sets on
    mount — so if JS never runs the content is simply visible rather than stuck
    at opacity 0. */
-[data-reveal-ready] .veil-reveal {
+[data-reveal-ready] .onyx-reveal {
   opacity: 0;
   transform: translateY(22px);
   transition: opacity .75s cubic-bezier(.16,1,.3,1), transform .75s cubic-bezier(.16,1,.3,1);
 }
-[data-reveal-ready] .veil-reveal[data-visible='true'] { opacity: 1; transform: none; }
+[data-reveal-ready] .onyx-reveal[data-visible='true'] { opacity: 1; transform: none; }
 
 /* Edge-faded marquee track */
-.veil-marquee-mask {
+.onyx-marquee-mask {
   mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .veil-aurora span,
-  .veil-gradient-text { animation: none !important; }
-  [data-reveal-ready] .veil-reveal { opacity: 1; transform: none; transition: none; }
+  .onyx-aurora span,
+  .onyx-gradient-text { animation: none !important; }
+  [data-reveal-ready] .onyx-reveal { opacity: 1; transform: none; transition: none; }
 }
 
 /**
@@ -190,19 +190,19 @@ pre, code, .font-mono {
  * ~705px while the viewport is 1280px, so a viewport breakpoint would put the
  * controls side-by-side in a box far too narrow for them.
  */
-.veil-studio {
+.onyx-studio {
   container-type: inline-size;
   width: 100%;
 }
 
-.veil-studio-split {
+.onyx-studio-split {
   display: grid;
   gap: 1rem;
   grid-template-columns: minmax(0, 1fr);
 }
 
 @container (min-width: 44rem) {
-  .veil-studio-split {
+  .onyx-studio-split {
     grid-template-columns: minmax(0, 1fr) 240px;
   }
 }

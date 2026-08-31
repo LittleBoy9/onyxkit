@@ -106,7 +106,7 @@ export function Lightbox({ open, onClose, images, currentIndex = 0, onIndexChang
       />
 
       {images.length > 1 && (
-        <div data-slot="counter" className={cn('absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-veil-text-primary/70', classNames?.counter)}>
+        <div data-slot="counter" className={cn('absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-onyx-text-primary/70', classNames?.counter)}>
           {index + 1} / {images.length}
         </div>
       )}

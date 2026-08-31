@@ -133,11 +133,11 @@ function DocsApp() {
 
   const isLanding = activeId === null;
   const doc = registry.find((c) => c.id === activeId);
-  const demo = activeId ? (demoMap[activeId] || <p className="text-veil-text-muted text-sm">Demo coming soon.</p>) : null;
+  const demo = activeId ? (demoMap[activeId] || <p className="text-onyx-text-muted text-sm">Demo coming soon.</p>) : null;
 
   useEffect(() => {
     if (doc) {
-      document.title = `${doc.name} — veil.ui Documentation`;
+      document.title = `${doc.name} — onyxkit Documentation`;
     }
   }, [doc]);
 
@@ -145,15 +145,15 @@ function DocsApp() {
   // only appears once you are inside the component docs.
   if (isLanding) {
     return (
-      <div className="min-h-screen bg-veil-ink text-veil-text-primary">
+      <div className="min-h-screen bg-onyx-ink text-onyx-text-primary">
         <header className="fixed inset-x-0 top-0 z-40">
-          <div className="mx-auto mt-4 flex max-w-5xl items-center justify-between gap-4 rounded-veil-lg border border-veil-border veil-glass px-4 py-2.5">
+          <div className="mx-auto mt-4 flex max-w-5xl items-center justify-between gap-4 rounded-onyx-lg border border-onyx-border onyx-glass px-4 py-2.5">
             <button onClick={goHome} className="flex items-center gap-2.5 text-left">
-              <span className="flex h-7 w-7 items-center justify-center rounded-veil bg-veil-accent text-[12px] font-bold text-veil-accent-ink">
-                V
+              <span className="flex h-7 w-7 items-center justify-center rounded-onyx bg-onyx-accent text-[12px] font-bold text-onyx-accent-ink">
+                O
               </span>
-              <span className="text-[14px] font-semibold tracking-tight text-veil-text-primary">
-                veil<span className="text-veil-accent">.</span>ui
+              <span className="text-[14px] font-semibold tracking-tight text-onyx-text-primary">
+                onyx<span className="text-onyx-accent">kit</span>
               </span>
             </button>
 
@@ -166,7 +166,7 @@ function DocsApp() {
                 <button
                   key={item.id}
                   onClick={() => navigate(item.id)}
-                  className="rounded-veil px-3 py-1.5 text-[13px] text-veil-text-secondary transition-colors hover:bg-veil-text-primary/[0.06] hover:text-veil-text-primary"
+                  className="rounded-onyx px-3 py-1.5 text-[13px] text-onyx-text-secondary transition-colors hover:bg-onyx-text-primary/[0.06] hover:text-onyx-text-primary"
                 >
                   {item.label}
                 </button>
@@ -179,7 +179,7 @@ function DocsApp() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-veil text-veil-text-muted transition-colors hover:bg-veil-text-primary/[0.06] hover:text-veil-text-primary"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-onyx text-onyx-text-muted transition-colors hover:bg-onyx-text-primary/[0.06] hover:text-onyx-text-primary"
               >
                 <svg viewBox="0 0 15 15" className="h-4 w-4" fill="currentColor">
                   <path d="M7.5.25a7.25 7.25 0 0 0-2.29 14.13c.36.07.5-.16.5-.35v-1.24c-2.02.44-2.45-.97-2.45-.97-.33-.84-.81-1.06-.81-1.06-.66-.45.05-.44.05-.44.73.05 1.11.75 1.11.75.65 1.11 1.7.79 2.12.6.06-.47.25-.79.46-.97-1.61-.18-3.3-.8-3.3-3.58 0-.79.28-1.44.75-1.94-.08-.18-.33-.91.07-1.89 0 0 .6-.2 1.99.74a6.9 6.9 0 0 1 3.62 0c1.38-.94 1.99-.74 1.99-.74.4.98.15 1.71.07 1.89.47.5.75 1.15.75 1.94 0 2.79-1.7 3.4-3.31 3.58.26.22.49.66.49 1.34v1.98c0 .19.13.42.5.35A7.25 7.25 0 0 0 7.5.25Z" />
@@ -196,17 +196,17 @@ function DocsApp() {
   }
 
   return (
-    <div className="min-h-screen bg-veil-ink text-veil-text-primary">
+    <div className="min-h-screen bg-onyx-ink text-onyx-text-primary">
       <Sidebar activeId={activeId || ''} onSelect={navigate} onLogoClick={goHome} />
       <main className="lg:ml-[260px] min-h-screen">
         {/* Top bar */}
-        <div className="sticky top-0 z-30 flex items-center justify-end px-6 py-3 border-b border-veil-border-subtle bg-veil-ink/80 backdrop-blur-xl">
+        <div className="sticky top-0 z-30 flex items-center justify-end px-6 py-3 border-b border-onyx-border-subtle bg-onyx-ink/80 backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <a
               href="https://github.com/LittleBoy9/veil.ui"
               target="_blank"
               rel="noopener noreferrer"
-              className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-veil-border bg-veil-surface text-veil-text-muted hover:text-veil-text-primary hover:bg-veil-surface-elevated transition-colors"
+              className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-onyx-border bg-onyx-surface text-onyx-text-muted hover:text-onyx-text-primary hover:bg-onyx-surface-elevated transition-colors"
               aria-label="GitHub"
             >
               <svg viewBox="0 0 15 15" className="h-4 w-4" fill="currentColor">

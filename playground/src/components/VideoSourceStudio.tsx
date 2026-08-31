@@ -54,9 +54,9 @@ export function VideoSourceStudio() {
     .join('\n');
 
   return (
-    <div className="veil-studio space-y-4">
+    <div className="onyx-studio space-y-4">
       {/* ── source ── */}
-      <div className="rounded-veil-lg border border-veil-border bg-veil-surface/40 p-4">
+      <div className="rounded-onyx-lg border border-onyx-border bg-onyx-surface/40 p-4">
         <div className="flex flex-col gap-2 sm:flex-row">
           <Input
             value={draft}
@@ -70,7 +70,7 @@ export function VideoSourceStudio() {
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-[11px] uppercase tracking-wider text-veil-text-muted">
+          <span className="mr-1 text-[11px] uppercase tracking-wider text-onyx-text-muted">
             Try
           </span>
           {PRESETS.map((preset) => (
@@ -81,7 +81,7 @@ export function VideoSourceStudio() {
                 setPlaybackError(null);
                 setCommitted(preset.url);
               }}
-              className="rounded-veil border border-veil-border-subtle px-2 py-1 text-[12px] text-veil-text-secondary transition-colors hover:border-veil-border-strong hover:text-veil-text-primary"
+              className="rounded-onyx border border-onyx-border-subtle px-2 py-1 text-[12px] text-onyx-text-secondary transition-colors hover:border-onyx-border-strong hover:text-onyx-text-primary"
             >
               {preset.label}
             </button>
@@ -90,24 +90,24 @@ export function VideoSourceStudio() {
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {source.kind === 'invalid' ? (
-            <span className="text-[12px] font-medium text-veil-danger">{source.reason}</span>
+            <span className="text-[12px] font-medium text-onyx-danger">{source.reason}</span>
           ) : (
             <>
               <Badge variant={isEmbed ? 'warning' : 'success'}>{source.label}</Badge>
               {source.reason && (
-                <span className="text-[12px] text-veil-text-muted">{source.reason}</span>
+                <span className="text-[12px] text-onyx-text-muted">{source.reason}</span>
               )}
             </>
           )}
         </div>
       </div>
 
-      <div className="veil-studio-split">
+      <div className="onyx-studio-split">
         {/* ── preview ── */}
         <div className="min-w-0">
           {source.kind === 'invalid' ? (
             <div
-              className="flex items-center justify-center rounded-veil-lg border border-dashed border-veil-border text-sm text-veil-text-muted"
+              className="flex items-center justify-center rounded-onyx-lg border border-dashed border-onyx-border text-sm text-onyx-text-muted"
               style={{ aspectRatio }}
             >
               Nothing to play
@@ -115,7 +115,7 @@ export function VideoSourceStudio() {
           ) : isEmbed ? (
             <>
               <div
-                className="overflow-hidden rounded-veil-lg border border-veil-border bg-black"
+                className="overflow-hidden rounded-onyx-lg border border-onyx-border bg-black"
                 style={{ aspectRatio }}
               >
                 <iframe
@@ -127,15 +127,15 @@ export function VideoSourceStudio() {
                   className="h-full w-full border-0"
                 />
               </div>
-              <p className="mt-2 text-[12px] leading-relaxed text-veil-text-muted">
-                <strong className="font-medium text-veil-text-secondary">
-                  These are {source.label}&rsquo;s controls, not veil-ui&rsquo;s.
+              <p className="mt-2 text-[12px] leading-relaxed text-onyx-text-muted">
+                <strong className="font-medium text-onyx-text-secondary">
+                  These are {source.label}&rsquo;s controls, not onyxkit&rsquo;s.
                 </strong>{' '}
                 {source.label} serves adaptive streams through its own player rather than a file a{' '}
-                <code className="text-veil-text-secondary">&lt;video&gt;</code> element can load, so
+                <code className="text-onyx-text-secondary">&lt;video&gt;</code> element can load, so
                 the themed controls cannot drive it. Paste a direct{' '}
-                <code className="text-veil-text-secondary">.mp4</code> or{' '}
-                <code className="text-veil-text-secondary">.webm</code> link to get them back.
+                <code className="text-onyx-text-secondary">.mp4</code> or{' '}
+                <code className="text-onyx-text-secondary">.webm</code> link to get them back.
               </p>
             </>
           ) : (
@@ -156,7 +156,7 @@ export function VideoSourceStudio() {
                 onPlaybackError={setPlaybackError}
               />
               {playbackError && (
-                <p className="mt-2 text-[12px] text-veil-danger">
+                <p className="mt-2 text-[12px] text-onyx-danger">
                   {playbackError} — the host may block cross-origin playback, or the format may be
                   unsupported here.
                 </p>
@@ -166,9 +166,9 @@ export function VideoSourceStudio() {
         </div>
 
         {/* ── controls ── */}
-        <div className="space-y-4 rounded-veil-lg border border-veil-border bg-veil-surface/40 p-4">
+        <div className="space-y-4 rounded-onyx-lg border border-onyx-border bg-onyx-surface/40 p-4">
           <div>
-            <p className="mb-1.5 text-[11px] uppercase tracking-wider text-veil-text-muted">
+            <p className="mb-1.5 text-[11px] uppercase tracking-wider text-onyx-text-muted">
               aspectRatio
             </p>
             <div className="flex flex-wrap gap-1">
@@ -176,10 +176,10 @@ export function VideoSourceStudio() {
                 <button
                   key={r}
                   onClick={() => setAspectRatio(r)}
-                  className={`rounded-veil px-2 py-1 text-[12px] transition-colors ${
+                  className={`rounded-onyx px-2 py-1 text-[12px] transition-colors ${
                     aspectRatio === r
-                      ? 'bg-veil-accent text-veil-accent-ink'
-                      : 'text-veil-text-secondary hover:bg-veil-text-primary/[0.06]'
+                      ? 'bg-onyx-accent text-onyx-accent-ink'
+                      : 'text-onyx-text-secondary hover:bg-onyx-text-primary/[0.06]'
                   }`}
                 >
                   {r}
@@ -190,7 +190,7 @@ export function VideoSourceStudio() {
 
           <div className="flex flex-wrap gap-x-6 gap-y-4">
           <label className="block min-w-[180px] flex-1">
-            <span className="text-[11px] uppercase tracking-wider text-veil-text-muted">
+            <span className="text-[11px] uppercase tracking-wider text-onyx-text-muted">
               skipSeconds — {skipSeconds}s
             </span>
             <input
@@ -200,12 +200,12 @@ export function VideoSourceStudio() {
               step={5}
               value={skipSeconds}
               onChange={(e) => setSkipSeconds(Number(e.target.value))}
-              className="mt-1.5 w-full accent-veil-accent"
+              className="mt-1.5 w-full accent-onyx-accent"
             />
           </label>
 
           <label className="block min-w-[180px] flex-1">
-            <span className="text-[11px] uppercase tracking-wider text-veil-text-muted">
+            <span className="text-[11px] uppercase tracking-wider text-onyx-text-muted">
               autoHideDelay — {autoHideDelay === 0 ? 'never hides' : `${autoHideDelay}ms`}
             </span>
             <input
@@ -215,12 +215,12 @@ export function VideoSourceStudio() {
               step={500}
               value={autoHideDelay}
               onChange={(e) => setAutoHideDelay(Number(e.target.value))}
-              className="mt-1.5 w-full accent-veil-accent"
+              className="mt-1.5 w-full accent-onyx-accent"
             />
           </label>
           </div>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2.5 border-t border-veil-border-subtle pt-3">
+          <div className="flex flex-wrap gap-x-6 gap-y-2.5 border-t border-onyx-border-subtle pt-3">
             {(
               [
                 ['showSkipButtons', showSkipButtons, setShowSkip],
@@ -243,8 +243,8 @@ export function VideoSourceStudio() {
           </div>
 
           {isEmbed && (
-            <p className="text-[11px] leading-relaxed text-veil-text-muted">
-              Disabled while an embed is showing — these are veil-ui props.
+            <p className="text-[11px] leading-relaxed text-onyx-text-muted">
+              Disabled while an embed is showing — these are onyxkit props.
             </p>
           )}
         </div>

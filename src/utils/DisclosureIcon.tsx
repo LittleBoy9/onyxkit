@@ -23,7 +23,7 @@ export function DisclosureIcon({ kind, open, className }: DisclosureIconProps) {
         data-slot="icon"
         aria-hidden="true"
         className={cn(
-          'relative inline-flex h-4 w-4 shrink-0 items-center justify-center text-veil-text-muted',
+          'relative inline-flex h-4 w-4 shrink-0 items-center justify-center text-onyx-text-muted',
           className
         )}
       >
@@ -45,7 +45,7 @@ export function DisclosureIcon({ kind, open, className }: DisclosureIconProps) {
       data-slot="icon"
       aria-hidden="true"
       className={cn(
-        'h-4 w-4 shrink-0 text-veil-text-muted transition-transform duration-200',
+        'h-4 w-4 shrink-0 text-onyx-text-muted transition-transform duration-200',
         open && 'rotate-180',
         className
       )}

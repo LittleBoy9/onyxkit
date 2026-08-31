@@ -63,8 +63,8 @@ describe('EmptyState', () => {
   it('drops all chrome for the plain variant', () => {
     const { container } = render(<EmptyState heading="x" variant="plain" />);
     const base = container.querySelector('[data-slot="base"]')!;
-    expect(base.className).not.toMatch(/border-veil-border/);
-    expect(base.className).not.toMatch(/bg-veil-surface/);
+    expect(base.className).not.toMatch(/border-onyx-border/);
+    expect(base.className).not.toMatch(/bg-onyx-surface/);
   });
 
   // Decoration is behind the content, so it must never swallow a click on the

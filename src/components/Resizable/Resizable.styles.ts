@@ -6,11 +6,11 @@ export const panelBase = 'overflow-auto';
 
 /**
  * The handle is a real divider, not a transparent gap. It was
- * `bg-transparent` with a `bg-veil-surface-elevated` grip, which is #FFFFFF
+ * `bg-transparent` with a `bg-onyx-surface-elevated` grip, which is #FFFFFF
  * under [data-theme="light"] — an invisible seam on a light surface.
  */
 export const handleBase =
-  'group/handle relative flex shrink-0 items-center justify-center bg-veil-border-strong transition-colors hover:bg-veil-accent focus-visible:outline-none focus-visible:bg-veil-accent focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70 data-[dragging=true]:bg-veil-accent';
+  'group/handle relative flex shrink-0 items-center justify-center bg-onyx-border-strong transition-colors hover:bg-onyx-accent focus-visible:outline-none focus-visible:bg-onyx-accent focus-visible:ring-[1.5px] focus-visible:ring-onyx-accent/70 data-[dragging=true]:bg-onyx-accent';
 
 /**
  * 1px of visible seam, but a 9px pointer target — a 1px hit area is close to
@@ -25,7 +25,7 @@ export const handleVertical =
 export const handleDotBase =
   // shrink-0: the grip is a flex item inside a 1px-wide handle, so without it
   // the browser squeezes its 3px back down to 1px and the marker vanishes.
-  'pointer-events-none relative z-10 shrink-0 rounded-full bg-veil-text-muted transition-colors group-hover/handle:bg-veil-accent-ink group-data-[dragging=true]/handle:bg-veil-accent-ink';
+  'pointer-events-none relative z-10 shrink-0 rounded-full bg-onyx-text-muted transition-colors group-hover/handle:bg-onyx-accent-ink group-data-[dragging=true]/handle:bg-onyx-accent-ink';
 
 export const handleDotHorizontal = 'h-6 w-[3px]';
 export const handleDotVertical = 'h-[3px] w-6';

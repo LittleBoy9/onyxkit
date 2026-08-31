@@ -82,7 +82,7 @@ export function Drawer({ open, onClose, children, side = 'right', classNames }: 
         data-slot="overlay"
         className={cn(
           overlayBase,
-          'transition-opacity duration-veil-slow',
+          'transition-opacity duration-onyx-slow',
           visible ? 'opacity-100' : 'opacity-0',
           classNames?.overlay
         )}
@@ -96,7 +96,7 @@ export function Drawer({ open, onClose, children, side = 'right', classNames }: 
         aria-modal="true"
         className={cn(
           drawerPanelStyles({ side }),
-          'transition-transform duration-veil-slow ease-out',
+          'transition-transform duration-onyx-slow ease-out',
           visible ? 'translate-x-0 translate-y-0' : closedTransforms[side],
           classNames?.panel
         )}

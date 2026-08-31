@@ -10,13 +10,13 @@ describe('Badge', () => {
 
   it('applies variant classes', () => {
     const { rerender } = render(<Badge variant="default">Default</Badge>);
-    expect(screen.getByText('Default')).toHaveClass('bg-veil-accent');
+    expect(screen.getByText('Default')).toHaveClass('bg-onyx-accent');
 
     rerender(<Badge variant="outline">Outline</Badge>);
     expect(screen.getByText('Outline')).toHaveClass('border');
 
     rerender(<Badge variant="destructive">Destructive</Badge>);
-    expect(screen.getByText('Destructive')).toHaveClass('bg-veil-danger/10');
+    expect(screen.getByText('Destructive')).toHaveClass('bg-onyx-danger/10');
   });
 
   it('forwards ref correctly', () => {

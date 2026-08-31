@@ -7,7 +7,7 @@ import { useAnchoredPosition } from '../../utils/useAnchoredPosition';
 import type { SlotClassNames } from '../../utils/slots';
 
 const tooltipBase =
-  'z-50 rounded-veil border border-veil-border bg-veil-surface-elevated px-3 py-1.5 text-xs text-veil-text-secondary shadow-lg shadow-veil-overlay-strong';
+  'z-50 rounded-onyx border border-onyx-border bg-onyx-surface-elevated px-3 py-1.5 text-xs text-onyx-text-secondary shadow-lg shadow-onyx-overlay-strong';
 
 export type TooltipSlot = 'base' | 'content';
 
@@ -104,7 +104,7 @@ export function Tooltip({
             data-side={position?.side ?? placementProp}
             className={cn(
               tooltipBase,
-              'fixed transition-opacity duration-veil-fast',
+              'fixed transition-opacity duration-onyx-fast',
               visible && position ? 'opacity-100' : 'opacity-0',
               classNames?.content,
               className

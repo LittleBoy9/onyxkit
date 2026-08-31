@@ -74,7 +74,7 @@ const VAN = (
 type PkgRow = { id: string; name: string; owner: string; downloads: number };
 
 const PKG_ROWS: PkgRow[] = [
-  { id: '1', name: 'veil-ui', owner: 'Ada Lovelace', downloads: 1240 },
+  { id: '1', name: 'onyxkit', owner: 'Ada Lovelace', downloads: 1240 },
   { id: '2', name: 'react', owner: 'Meta', downloads: 98200 },
   { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', downloads: 44100 },
   { id: '4', name: 'vite', owner: 'Evan You', downloads: 61300 },
@@ -396,7 +396,7 @@ export const playgrounds: Record<string, PlaygroundConfig> = {
         </TableHeader>
         <TableBody>
           <TableRow>
-            <TableCell>veil-ui</TableCell>
+            <TableCell>onyxkit</TableCell>
             <TableCell><Badge variant="warning">beta</Badge></TableCell>
             <TableCell align="right">1,240</TableCell>
           </TableRow>

@@ -41,7 +41,7 @@ jobs:
       - name: Build playground
         # GitHub Pages serves this repo at /<repo>/, so assets need that prefix.
         env:
-          VEIL_BASE: /${{ github.event.repository.name }}/
+          ONYX_BASE: /${{ github.event.repository.name }}/
         run: npm --prefix playground run build
 
       - uses: actions/configure-pages@v5

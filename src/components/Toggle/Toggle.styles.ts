@@ -4,15 +4,15 @@ export type ToggleVariant = 'default' | 'outline' | 'ghost';
 export type ToggleSize = 'sm' | 'md' | 'lg';
 
 const base =
-  'inline-flex items-center justify-center rounded-veil text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-veil-ink disabled:pointer-events-none disabled:opacity-40';
+  'inline-flex items-center justify-center rounded-onyx text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-onyx-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-onyx-ink disabled:pointer-events-none disabled:opacity-40';
 
 const variants: Record<ToggleVariant, string> = {
   default:
-    'bg-transparent text-veil-text-secondary hover:bg-veil-text-primary/[0.05] hover:text-veil-text-primary data-[state=on]:bg-veil-accent data-[state=on]:text-veil-accent-ink',
+    'bg-transparent text-onyx-text-secondary hover:bg-onyx-text-primary/[0.05] hover:text-onyx-text-primary data-[state=on]:bg-onyx-accent data-[state=on]:text-onyx-accent-ink',
   outline:
-    'border border-veil-border-strong bg-transparent text-veil-text-secondary hover:bg-veil-text-primary/[0.05] hover:text-veil-text-primary data-[state=on]:bg-veil-text-primary/[0.05] data-[state=on]:border-veil-accent/50 data-[state=on]:text-veil-accent',
+    'border border-onyx-border-strong bg-transparent text-onyx-text-secondary hover:bg-onyx-text-primary/[0.05] hover:text-onyx-text-primary data-[state=on]:bg-onyx-text-primary/[0.05] data-[state=on]:border-onyx-accent/50 data-[state=on]:text-onyx-accent',
   ghost:
-    'bg-transparent text-veil-text-secondary hover:bg-veil-text-primary/[0.05] hover:text-veil-text-primary data-[state=on]:bg-veil-text-primary/[0.05] data-[state=on]:text-veil-accent',
+    'bg-transparent text-onyx-text-secondary hover:bg-onyx-text-primary/[0.05] hover:text-onyx-text-primary data-[state=on]:bg-onyx-text-primary/[0.05] data-[state=on]:text-onyx-accent',
 };
 
 const sizes: Record<ToggleSize, string> = {

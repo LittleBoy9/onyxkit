@@ -40,7 +40,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
         />
         {loading ? (
           <div data-slot="spinner" className={cn(searchInputSpinnerStyles(), classNames?.spinner)}>
-            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="animate-spin h-4 w-4 text-veil-text-muted">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="animate-spin h-4 w-4 text-onyx-text-muted">
               <path d="M1.94976 3.99967C1.94976 3.99967 2.81168 2.83333 4.50177 2.33333C6.19186 1.83333 7.75 2.58333 7.75 2.58333" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
           </div>

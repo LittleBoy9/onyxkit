@@ -18,7 +18,7 @@ export const radioGroupVariants = cva(
 export type RadioGroupOrientation = VariantProps<typeof radioGroupVariants>['orientation'];
 
 export const radioItemBase =
-  'peer h-4 w-4 shrink-0 rounded-full border bg-transparent transition-all duration-150 appearance-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 border-veil-border-strong hover:border-veil-accent/50 checked:border-veil-accent checked:bg-veil-accent checked:ring-2 checked:ring-veil-accent/30 checked:ring-offset-2 checked:ring-offset-veil-ink';
+  'peer h-4 w-4 shrink-0 rounded-full border bg-transparent transition-all duration-150 appearance-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 border-onyx-border-strong hover:border-onyx-accent/50 checked:border-onyx-accent checked:bg-onyx-accent checked:ring-2 checked:ring-onyx-accent/30 checked:ring-offset-2 checked:ring-offset-onyx-ink';
 
-export const labelBase = 'text-sm text-veil-text-secondary cursor-pointer select-none';
+export const labelBase = 'text-sm text-onyx-text-secondary cursor-pointer select-none';
 export const wrapperBase = 'inline-flex items-center gap-2.5';

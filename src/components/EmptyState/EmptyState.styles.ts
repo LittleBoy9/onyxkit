@@ -6,9 +6,9 @@ export const emptyStateVariants = cva(
     variants: {
       variant: {
         /** Dashed outline — the default, reads as "a slot waiting to be filled". */
-        dashed: 'rounded-veil-lg border border-dashed border-veil-border bg-veil-surface/30',
+        dashed: 'rounded-onyx-lg border border-dashed border-onyx-border bg-onyx-surface/30',
         /** Solid card, for an empty state that is a destination rather than a gap. */
-        solid: 'rounded-veil-lg border border-veil-border bg-veil-surface/60',
+        solid: 'rounded-onyx-lg border border-onyx-border bg-onyx-surface/60',
         /** No chrome at all — for dropping inside a card, table or panel. */
         plain: '',
       },
@@ -30,7 +30,7 @@ export type EmptyStateSize = NonNullable<VariantProps<typeof emptyStateVariants>
  * reads as a deliberate mark instead of a stray character.
  */
 export const iconVariants = cva(
-  'relative inline-flex shrink-0 items-center justify-center rounded-full bg-veil-text-primary/[0.04] text-veil-text-muted ring-1 ring-inset ring-veil-border',
+  'relative inline-flex shrink-0 items-center justify-center rounded-full bg-onyx-text-primary/[0.04] text-onyx-text-muted ring-1 ring-inset ring-onyx-border',
   {
     variants: {
       size: {
@@ -43,14 +43,14 @@ export const iconVariants = cva(
   }
 );
 
-export const titleVariants = cva('font-semibold tracking-tight text-veil-text-primary', {
+export const titleVariants = cva('font-semibold tracking-tight text-onyx-text-primary', {
   variants: {
     size: { sm: 'text-sm', md: 'text-base', lg: 'text-lg' },
   },
   defaultVariants: { size: 'md' },
 });
 
-export const descriptionVariants = cva('text-veil-text-muted', {
+export const descriptionVariants = cva('text-onyx-text-muted', {
   variants: {
     size: {
       sm: 'max-w-xs text-[13px] leading-relaxed',
@@ -77,7 +77,7 @@ export const decorationBase = 'pointer-events-none absolute inset-0 -z-10 overfl
 
 /** Soft accent bloom behind the icon, so the panel is not a flat grey box. */
 export const glowBase =
-  'absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-veil-accent/10 blur-3xl';
+  'absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-onyx-accent/10 blur-3xl';
 
 /** Faint grid, masked to fade out — gives the empty area some texture. */
-export const patternBase = 'veil-empty-pattern absolute inset-0';
+export const patternBase = 'onyx-empty-pattern absolute inset-0';

@@ -73,7 +73,7 @@ export function Dialog({ open, onClose, children, classNames }: DialogProps) {
         data-slot="overlay"
         className={cn(
           overlayBase,
-          'transition-opacity duration-veil-slow',
+          'transition-opacity duration-onyx-slow',
           visible ? 'opacity-100' : 'opacity-0',
           classNames?.overlay
         )}
@@ -87,7 +87,7 @@ export function Dialog({ open, onClose, children, classNames }: DialogProps) {
         aria-modal="true"
         className={cn(
           contentBase,
-          'transition-all duration-veil-slow',
+          'transition-all duration-onyx-slow',
           visible ? 'opacity-100 scale-100' : 'opacity-0 scale-95',
           classNames?.content
         )}

@@ -1,93 +1,93 @@
 /**
- * veil-ui — Modern CSS Animations
+ * onyxkit — Modern CSS Animations
  * Progressive enhancement using @starting-style and transition-behavior.
  * These utilities work in Chrome 117+, Safari 17.4+, Edge 117+.
  * Fallback: components use standard Tailwind transitions.
  */
 
-@layer veil-animations {
+@layer onyx-animations {
   /* Fade */
-  .veil-fade-in {
+  .onyx-fade-in {
     transition: opacity 0.2s ease-out, display 0.2s ease-out allow-discrete;
     opacity: 1;
   }
 
-  .veil-fade-in[hidden] {
+  .onyx-fade-in[hidden] {
     opacity: 0;
   }
 
   @starting-style {
-    .veil-fade-in {
+    .onyx-fade-in {
       opacity: 0;
     }
   }
 
   /* Slide Up */
-  .veil-slide-up {
+  .onyx-slide-up {
     transition: opacity 0.25s ease-out, transform 0.25s ease-out, display 0.25s ease-out allow-discrete;
     opacity: 1;
     transform: translateY(0);
   }
 
-  .veil-slide-up[hidden] {
+  .onyx-slide-up[hidden] {
     opacity: 0;
     transform: translateY(0.5rem);
   }
 
   @starting-style {
-    .veil-slide-up {
+    .onyx-slide-up {
       opacity: 0;
       transform: translateY(0.5rem);
     }
   }
 
   /* Scale In */
-  .veil-scale-in {
+  .onyx-scale-in {
     transition: opacity 0.2s ease-out, transform 0.2s ease-out, display 0.2s ease-out allow-discrete;
     opacity: 1;
     transform: scale(1);
   }
 
-  .veil-scale-in[hidden] {
+  .onyx-scale-in[hidden] {
     opacity: 0;
     transform: scale(0.96);
   }
 
   @starting-style {
-    .veil-scale-in {
+    .onyx-scale-in {
       opacity: 0;
       transform: scale(0.96);
     }
   }
 
   /* Slide from Right */
-  .veil-slide-right {
+  .onyx-slide-right {
     transition: transform 0.3s ease-out, display 0.3s ease-out allow-discrete;
     transform: translateX(0);
   }
 
-  .veil-slide-right[hidden] {
+  .onyx-slide-right[hidden] {
     transform: translateX(100%);
   }
 
   @starting-style {
-    .veil-slide-right {
+    .onyx-slide-right {
       transform: translateX(100%);
     }
   }
 
   /* Slide from Bottom */
-  .veil-slide-bottom {
+  .onyx-slide-bottom {
     transition: transform 0.3s ease-out, display 0.3s ease-out allow-discrete;
     transform: translateY(0);
   }
 
-  .veil-slide-bottom[hidden] {
+  .onyx-slide-bottom[hidden] {
     transform: translateY(100%);
   }
 
   @starting-style {
-    .veil-slide-bottom {
+    .onyx-slide-bottom {
       transform: translateY(100%);
     }
   }

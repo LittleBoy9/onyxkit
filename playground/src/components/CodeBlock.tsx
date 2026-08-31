@@ -200,16 +200,16 @@ function tokenize(code: string): Token[] {
 }
 
 const tokenColors: Record<TokenType, string> = {
-  comment: 'text-veil-text-muted/40 italic',
+  comment: 'text-onyx-text-muted/40 italic',
   string: 'text-emerald-400',
   jsxTag: 'text-sky-400',
   jsxClosingTag: 'text-sky-400',
   keyword: 'text-rose-300',
   number: 'text-orange-300',
   attribute: 'text-sky-300',
-  operator: 'text-veil-text-secondary',
-  punctuation: 'text-veil-text-muted',
-  plain: 'text-veil-text-secondary',
+  operator: 'text-onyx-text-secondary',
+  punctuation: 'text-onyx-text-muted',
+  plain: 'text-onyx-text-secondary',
 };
 
 /** Syntax-highlighted code body. Exported so the props playground renders
@@ -230,7 +230,7 @@ export function HighlightedCode({ code, wrap = false }: { code: string; wrap?: b
           const tokens = tokenize(line);
           return (
             <div key={lineIdx} className="table-row">
-              <span className="table-cell select-none text-right pr-4 text-veil-text-muted/30 text-[12px]">
+              <span className="table-cell select-none text-right pr-4 text-onyx-text-muted/30 text-[12px]">
                 {lineIdx + 1}
               </span>
               <span className={`table-cell ${wrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre'}`}>
@@ -258,9 +258,9 @@ export function CodeBlock({ code, filename }: CodeBlockProps) {
   };
 
   return (
-    <div className="rounded-xl border border-veil-border bg-veil-surface overflow-hidden">
+    <div className="rounded-xl border border-onyx-border bg-onyx-surface overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-veil-border-subtle bg-veil-surface/10">
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-onyx-border-subtle bg-onyx-surface/10">
         <div className="flex items-center gap-2.5">
           <div className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-red-400/20" />
@@ -268,12 +268,12 @@ export function CodeBlock({ code, filename }: CodeBlockProps) {
             <span className="h-2.5 w-2.5 rounded-full bg-green-400/20" />
           </div>
           {filename && (
-            <span className="text-[11px] text-veil-text-muted font-mono">{filename}</span>
+            <span className="text-[11px] text-onyx-text-muted font-mono">{filename}</span>
           )}
         </div>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] text-veil-text-muted hover:bg-white/[0.05] hover:text-veil-text-secondary transition-colors"
+          className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] text-onyx-text-muted hover:bg-white/[0.05] hover:text-onyx-text-secondary transition-colors"
           aria-label="Copy code"
         >
           {copied ? (

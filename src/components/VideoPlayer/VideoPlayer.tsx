@@ -353,9 +353,9 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
             aria-hidden="true"
             className={cn(
               'pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/55 px-3 py-1.5 text-sm font-semibold tabular-nums text-white backdrop-blur-sm',
-              // Real utility from modern-animations.css — `animate-veil-fade-in`
+              // Real utility from modern-animations.css — `animate-onyx-fade-in`
               // is not a Tailwind animation and would emit nothing.
-              'veil-fade-in',
+              'onyx-fade-in',
               skipFlash.amount < 0 ? 'left-[18%]' : 'right-[18%]'
             )}
           >
@@ -388,8 +388,8 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
 
         {state.error && (
           <div role="alert" data-slot="error" className={cn(errorOverlayBase, classNames?.error)}>
-            <p className="text-sm font-medium text-veil-text-primary">Playback failed</p>
-            <p className="text-[13px] text-veil-text-muted">{state.error}</p>
+            <p className="text-sm font-medium text-onyx-text-primary">Playback failed</p>
+            <p className="text-[13px] text-onyx-text-muted">{state.error}</p>
           </div>
         )}
 
@@ -442,13 +442,13 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
                       `Back ${backBy} seconds`,
                       () => flash(-backBy),
                       <SkipIcon seconds={backBy} dir="back" />,
-                      { className: 'veil-player-optional-skip' }
+                      { className: 'onyx-player-optional-skip' }
                     )}
                     {button(
                       `Forward ${forwardBy} seconds`,
                       () => flash(forwardBy),
                       <SkipIcon seconds={forwardBy} dir="forward" />,
-                      { className: 'veil-player-optional-skip' }
+                      { className: 'onyx-player-optional-skip' }
                     )}
                   </>
                 )}
@@ -475,7 +475,7 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
 
                 <span data-slot="time" className={cn(timeBase, classNames?.time)}>
                   {formatTime(state.currentTime)}
-                  <span className="veil-player-optional-duration">
+                  <span className="onyx-player-optional-duration">
                     {' / '}
                     {formatTime(state.duration)}
                   </span>
@@ -524,7 +524,7 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
 
                 {showPip &&
                   button('Picture in picture', controls.togglePip, <Icon>{I.pip}</Icon>, {
-                    className: 'veil-player-optional-pip',
+                    className: 'onyx-player-optional-pip',
                   })}
 
                 {showFullscreen &&

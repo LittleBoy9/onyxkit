@@ -146,13 +146,13 @@ describe('Resizable', () => {
     expect(sizes(container)).toEqual([55, 45]);
   });
 
-  // It rendered bg-veil-surface-elevated, which is #FFFFFF in light mode.
+  // It rendered bg-onyx-surface-elevated, which is #FFFFFF in light mode.
   it('does not colour the seam or grip with a surface token', () => {
     const { container } = render(<Two />);
     const h = container.querySelector('[data-slot="handle"]')!;
     const grip = container.querySelector('[data-slot="grip"]')!;
-    expect(h.className).not.toMatch(/bg-veil-surface/);
-    expect(grip.className).not.toMatch(/bg-veil-surface/);
+    expect(h.className).not.toMatch(/bg-onyx-surface/);
+    expect(grip.className).not.toMatch(/bg-onyx-surface/);
   });
 
   // The grip is a flex child of a 1px handle and collapses without shrink-0.

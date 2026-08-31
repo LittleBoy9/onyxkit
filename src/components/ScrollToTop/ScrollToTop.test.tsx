@@ -95,7 +95,7 @@ describe('ScrollToTop', () => {
     const { container, rerender } = render(<ScrollToTop size="lg" position="bottom-left" />);
     const btn = container.querySelector('[data-slot="base"]');
     expect(btn).toHaveClass('h-14');
-    expect(btn).toHaveClass('left-[var(--veil-stt-offset)]');
+    expect(btn).toHaveClass('left-[var(--onyx-stt-offset)]');
     rerender(<ScrollToTop size="sm" />);
     expect(container.querySelector('[data-slot="base"]')).toHaveClass('h-9');
   });

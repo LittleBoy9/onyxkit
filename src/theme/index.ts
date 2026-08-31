@@ -1,9 +1,9 @@
 export type {
-  VeilColors,
-  VeilRadius,
-  VeilTransitions,
-  VeilThemeConfig,
-  ResolvedVeilTheme,
+  OnyxColors,
+  OnyxRadius,
+  OnyxTransitions,
+  OnyxThemeConfig,
+  ResolvedOnyxTheme,
 } from './types';
 
 export { defaultTheme } from './defaults';

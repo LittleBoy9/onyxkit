@@ -23,7 +23,7 @@ describe('FloatingButton', () => {
 
   it('applies variant and size classes', () => {
     const { rerender } = render(<FloatingButton aria-label="a" variant="danger" size="lg" />);
-    expect(screen.getByRole('button')).toHaveClass('bg-veil-danger', 'h-16');
+    expect(screen.getByRole('button')).toHaveClass('bg-onyx-danger', 'h-16');
 
     rerender(<FloatingButton aria-label="a" variant="surface" size="sm" />);
     expect(screen.getByRole('button')).toHaveClass('h-10');
@@ -31,7 +31,7 @@ describe('FloatingButton', () => {
 
   it('sets the offset through a custom property', () => {
     render(<FloatingButton aria-label="a" offset={40} />);
-    expect(screen.getByRole('button').style.getPropertyValue('--veil-fab-offset')).toBe('40px');
+    expect(screen.getByRole('button').style.getPropertyValue('--onyx-fab-offset')).toBe('40px');
   });
 
   it('does not pin itself when position is static', () => {

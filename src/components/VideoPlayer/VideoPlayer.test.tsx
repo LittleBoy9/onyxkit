@@ -318,10 +318,10 @@ describe('VideoPlayer', () => {
   // jsdom cannot evaluate @container, so assert the hooks the CSS keys off.
   it('marks the controls that drop out on a narrow player', () => {
     const { container } = render(<VideoPlayer src="/clip.mp4" />);
-    expect(container.querySelector('[data-slot="base"]')).toHaveClass('veil-player');
-    expect(container.querySelectorAll('.veil-player-optional-skip')).toHaveLength(2);
-    expect(container.querySelectorAll('.veil-player-optional-pip')).toHaveLength(1);
-    expect(container.querySelectorAll('.veil-player-optional-duration')).toHaveLength(1);
+    expect(container.querySelector('[data-slot="base"]')).toHaveClass('onyx-player');
+    expect(container.querySelectorAll('.onyx-player-optional-skip')).toHaveLength(2);
+    expect(container.querySelectorAll('.onyx-player-optional-pip')).toHaveLength(1);
+    expect(container.querySelectorAll('.onyx-player-optional-duration')).toHaveLength(1);
   });
 
   it('keeps a per-slot class override alongside the responsive class', () => {
@@ -329,7 +329,7 @@ describe('VideoPlayer', () => {
       <VideoPlayer src="/clip.mp4" classNames={{ button: 'custom-btn' }} />
     );
     const back = container.querySelector('[aria-label^="Back"]');
-    expect(back).toHaveClass('veil-player-optional-skip', 'custom-btn');
+    expect(back).toHaveClass('onyx-player-optional-skip', 'custom-btn');
   });
 
   it('renders extra actions in the bar', () => {

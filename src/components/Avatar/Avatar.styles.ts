@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
 export const avatarVariants = cva(
-  'relative inline-flex items-center justify-center overflow-hidden bg-veil-surface-elevated border border-veil-border-strong font-medium text-veil-text-secondary select-none',
+  'relative inline-flex items-center justify-center overflow-hidden bg-onyx-surface-elevated border border-onyx-border-strong font-medium text-onyx-text-secondary select-none',
   {
     variants: {
       size: {
@@ -12,7 +12,7 @@ export const avatarVariants = cva(
       },
       shape: {
         circle: 'rounded-full',
-        square: 'rounded-veil',
+        square: 'rounded-onyx',
       },
     },
     defaultVariants: {
@@ -27,7 +27,7 @@ export type AvatarShape = VariantProps<typeof avatarVariants>['shape'];
 
 export type AvatarStatus = 'online' | 'offline' | 'away' | 'busy';
 
-const statusBase = 'absolute block rounded-full ring-2 ring-veil-ink';
+const statusBase = 'absolute block rounded-full ring-2 ring-onyx-ink';
 
 const statusSizes: Record<string, string> = {
   sm: 'h-2 w-2',
@@ -44,10 +44,10 @@ const statusPositions: Record<string, string> = {
 };
 
 const statusColors: Record<AvatarStatus, string> = {
-  online: 'bg-veil-success',
-  offline: 'bg-veil-text-muted/60',
-  away: 'bg-veil-warning',
-  busy: 'bg-veil-danger',
+  online: 'bg-onyx-success',
+  offline: 'bg-onyx-text-muted/60',
+  away: 'bg-onyx-warning',
+  busy: 'bg-onyx-danger',
 };
 
 export interface AvatarStatusStyleProps {

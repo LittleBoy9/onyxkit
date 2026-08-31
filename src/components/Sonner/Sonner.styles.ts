@@ -1,19 +1,19 @@
 import { cn } from '../../utils/cn';
 
 export const toastBase =
-  'pointer-events-auto relative flex w-full items-center gap-3 rounded-veil-lg border border-veil-border bg-veil-surface p-4 shadow-xl shadow-veil-overlay-strong transition-all';
+  'pointer-events-auto relative flex w-full items-center gap-3 rounded-onyx-lg border border-onyx-border bg-onyx-surface p-4 shadow-xl shadow-onyx-overlay-strong transition-all';
 
-export const titleBase = 'text-sm font-medium text-veil-text-primary';
+export const titleBase = 'text-sm font-medium text-onyx-text-primary';
 
-export const descriptionBase = 'text-xs text-veil-text-muted';
+export const descriptionBase = 'text-xs text-onyx-text-muted';
 
 export const closeBase =
-  'absolute right-2 top-2 inline-flex h-5 w-5 items-center justify-center rounded-veil text-veil-text-muted hover:text-veil-text-secondary transition-colors';
+  'absolute right-2 top-2 inline-flex h-5 w-5 items-center justify-center rounded-onyx text-onyx-text-muted hover:text-onyx-text-secondary transition-colors';
 
-export const iconSuccess = 'text-veil-success';
-export const iconError = 'text-veil-danger';
-export const iconLoading = 'text-veil-accent';
-export const iconInfo = 'text-veil-info';
+export const iconSuccess = 'text-onyx-success';
+export const iconError = 'text-onyx-danger';
+export const iconLoading = 'text-onyx-accent';
+export const iconInfo = 'text-onyx-info';
 
 export function sonnerToastStyles(className?: string): string {
   return cn(toastBase, className);

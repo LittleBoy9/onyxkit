@@ -10,7 +10,7 @@ describe('Rating', () => {
 
   it('sets initial value', () => {
     render(<Rating defaultValue={3} />);
-    expect(screen.getByLabelText('Rate 3 out of 5')).toHaveClass('text-veil-accent');
+    expect(screen.getByLabelText('Rate 3 out of 5')).toHaveClass('text-onyx-accent');
   });
 
   it('calls onValueChange when clicking a star', () => {

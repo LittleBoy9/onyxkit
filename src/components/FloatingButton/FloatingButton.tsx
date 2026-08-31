@@ -142,7 +142,7 @@ export const FloatingButton = React.forwardRef<HTMLButtonElement, FloatingButton
     }, [hasDial, open, setOpen]);
 
     const extended = !!label;
-    const offsetStyle = position === 'static' ? undefined : { '--veil-fab-offset': `${offset}px` };
+    const offsetStyle = position === 'static' ? undefined : { '--onyx-fab-offset': `${offset}px` };
 
     const badgeNode =
       badge !== undefined && badge > 0 ? (
@@ -187,7 +187,7 @@ export const FloatingButton = React.forwardRef<HTMLButtonElement, FloatingButton
         <span
           data-slot="icon"
           className={cn(
-            'inline-flex transition-transform duration-veil-base',
+            'inline-flex transition-transform duration-onyx-base',
             classNames?.icon
           )}
           style={open && hasDial ? { transform: `rotate(${openIconRotation}deg)` } : undefined}

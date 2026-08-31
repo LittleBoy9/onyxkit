@@ -95,7 +95,7 @@ describe('Tour', () => {
     const { baseElement } = setup();
     const overlay = baseElement.querySelector('[data-slot="overlay"]')!;
     expect(overlay).toHaveAttribute('data-spotlight', 'true');
-    expect(overlay.className).not.toMatch(/bg-veil-overlay\b/);
+    expect(overlay.className).not.toMatch(/bg-onyx-overlay\b/);
     expect(overlay.className).not.toMatch(/backdrop-blur/);
   });
 });

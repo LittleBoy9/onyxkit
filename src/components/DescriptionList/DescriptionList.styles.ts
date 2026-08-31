@@ -1,13 +1,13 @@
 import { cn } from '../../utils/cn';
 
 export const listBase =
-  'w-full rounded-veil-lg border border-veil-border bg-veil-surface/30 divide-y divide-veil-border-subtle';
+  'w-full rounded-onyx-lg border border-onyx-border bg-onyx-surface/30 divide-y divide-onyx-border-subtle';
 
 export const itemBase = 'flex flex-col sm:flex-row sm:items-center px-4 py-3 gap-1 sm:gap-4';
 
-export const termBase = 'text-xs font-medium text-veil-text-muted uppercase tracking-wider sm:w-1/3 sm:flex-shrink-0';
+export const termBase = 'text-xs font-medium text-onyx-text-muted uppercase tracking-wider sm:w-1/3 sm:flex-shrink-0';
 
-export const detailBase = 'text-sm text-veil-text-primary';
+export const detailBase = 'text-sm text-onyx-text-primary';
 
 export function descriptionListStyles(className?: string): string {
   return cn(listBase, className);

@@ -38,12 +38,12 @@ describe('Skeleton', () => {
     expect(screen.getByRole('status')).toHaveClass('animate-pulse');
 
     rerender(<Skeleton animation="shimmer" />);
-    expect(screen.getByRole('status')).toHaveClass('veil-skeleton-shimmer');
+    expect(screen.getByRole('status')).toHaveClass('onyx-skeleton-shimmer');
 
     rerender(<Skeleton animation="none" />);
     const el = screen.getByRole('status');
     expect(el).not.toHaveClass('animate-pulse');
-    expect(el).not.toHaveClass('veil-skeleton-shimmer');
+    expect(el).not.toHaveClass('onyx-skeleton-shimmer');
   });
 
   it('accepts explicit width and height', () => {

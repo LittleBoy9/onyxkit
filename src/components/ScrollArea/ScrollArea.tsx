@@ -23,7 +23,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
       <div
         ref={ref}
         data-slot="base"
-        data-veil-scroll-area=""
+        data-onyx-scroll-area=""
         className={scrollAreaRootStyles(cn(classNames?.base, className))}
         {...props}
       >

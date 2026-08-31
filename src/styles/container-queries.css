@@ -1,50 +1,50 @@
 /**
- * veil-ui — Container Query Utilities
+ * onyxkit — Container Query Utilities
  * Component-level responsive design without media queries.
  */
 
-@layer veil-utilities {
-  .veil-cq {
+@layer onyx-utilities {
+  .onyx-cq {
     container-type: inline-size;
   }
 
   /* Hide below container width */
-  .veil-cq-hide-xs {
+  .onyx-cq-hide-xs {
     display: none;
   }
 
   @container (min-width: 20rem) {
-    .veil-cq-hide-xs {
+    .onyx-cq-hide-xs {
       display: revert;
     }
 
-    .veil-cq-hide-sm {
+    .onyx-cq-hide-sm {
       display: none;
     }
   }
 
   @container (min-width: 24rem) {
-    .veil-cq-hide-sm {
+    .onyx-cq-hide-sm {
       display: revert;
     }
 
-    .veil-cq-hide-md {
+    .onyx-cq-hide-md {
       display: none;
     }
   }
 
   @container (min-width: 28rem) {
-    .veil-cq-hide-md {
+    .onyx-cq-hide-md {
       display: revert;
     }
 
-    .veil-cq-hide-lg {
+    .onyx-cq-hide-lg {
       display: none;
     }
   }
 
   @container (min-width: 32rem) {
-    .veil-cq-hide-lg {
+    .onyx-cq-hide-lg {
       display: revert;
     }
   }

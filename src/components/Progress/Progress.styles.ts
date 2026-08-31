@@ -2,10 +2,10 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../utils/cn';
 
 export const progressTrackVariants = cva(
-  // A track has to contrast with the page. --veil-surface-elevated is
+  // A track has to contrast with the page. --onyx-surface-elevated is
   // #FFFFFF under [data-theme="light"], so the track vanished and only the
   // fill showed. Text-derived neutrals invert with the theme.
-  'relative w-full overflow-hidden rounded-full bg-veil-text-muted/25',
+  'relative w-full overflow-hidden rounded-full bg-onyx-text-muted/25',
   {
     variants: {
       size: {
@@ -22,7 +22,7 @@ export const progressTrackVariants = cva(
 
 export type ProgressSize = VariantProps<typeof progressTrackVariants>['size'];
 
-const indicatorBase = 'h-full w-full flex-1 rounded-full bg-veil-accent transition-all duration-500 ease-out';
+const indicatorBase = 'h-full w-full flex-1 rounded-full bg-onyx-accent transition-all duration-500 ease-out';
 
 export function progressIndicatorStyles({
   indeterminate,

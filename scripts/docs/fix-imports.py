@@ -1,4 +1,4 @@
-"""Scan a playground file for veil-ui components it uses and repair the import."""
+"""Scan a playground file for onyxkit components it uses and repair the import."""
 import re, pathlib, sys, subprocess
 
 TARGET = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'playground/src/demos/exampleDemos.tsx')

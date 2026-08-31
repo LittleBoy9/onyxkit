@@ -49,7 +49,7 @@ export const ToastItem = React.forwardRef<HTMLDivElement, ToastProps>(
             <button
               onClick={() => onDismiss?.(id)}
               data-slot="close"
-              className={cn('rounded-veil p-1 text-veil-text-muted hover:text-veil-text-primary hover:bg-veil-text-primary/[0.05] transition-colors', classNames?.close)}
+              className={cn('rounded-onyx p-1 text-onyx-text-muted hover:text-onyx-text-primary hover:bg-onyx-text-primary/[0.05] transition-colors', classNames?.close)}
               aria-label="Dismiss notification"
             >
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="h-3.5 w-3.5">

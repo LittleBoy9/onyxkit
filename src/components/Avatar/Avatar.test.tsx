@@ -31,7 +31,7 @@ describe('Avatar', () => {
     expect(screen.getByText('A').parentElement).toHaveClass('rounded-full');
 
     rerender(<Avatar shape="square" name="A" />);
-    expect(screen.getByText('A').parentElement).toHaveClass('rounded-veil');
+    expect(screen.getByText('A').parentElement).toHaveClass('rounded-onyx');
   });
 
   it('renders status indicator', () => {

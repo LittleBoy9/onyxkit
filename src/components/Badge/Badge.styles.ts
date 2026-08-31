@@ -1,16 +1,16 @@
 import { cva, type VariantProps } from '../../utils/cva';
 
 export const badgeVariants = cva(
-  'inline-flex items-center rounded-veil border px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-veil-accent focus:ring-offset-1 focus:ring-offset-veil-ink',
+  'inline-flex items-center rounded-onyx border px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-onyx-accent focus:ring-offset-1 focus:ring-offset-onyx-ink',
   {
     variants: {
       variant: {
-        default: 'border-transparent bg-veil-accent text-veil-accent-ink',
-        secondary: 'border-transparent bg-veil-accent-secondary text-veil-accent-ink',
-        outline: 'border-veil-border text-veil-text-secondary',
-        success: 'border-transparent bg-veil-success/10 text-veil-success',
-        warning: 'border-transparent bg-veil-warning/10 text-veil-warning',
-        destructive: 'border-transparent bg-veil-danger/10 text-veil-danger',
+        default: 'border-transparent bg-onyx-accent text-onyx-accent-ink',
+        secondary: 'border-transparent bg-onyx-accent-secondary text-onyx-accent-ink',
+        outline: 'border-onyx-border text-onyx-text-secondary',
+        success: 'border-transparent bg-onyx-success/10 text-onyx-success',
+        warning: 'border-transparent bg-onyx-warning/10 text-onyx-warning',
+        destructive: 'border-transparent bg-onyx-danger/10 text-onyx-danger',
       },
     },
     defaultVariants: {

@@ -9,7 +9,7 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'default' | 'outline' | 'ghost' | 'destructive';
   size?: 'sm' | 'md' | 'lg';
-  /** Corner rounding, mapped to the `--veil-radius-*` tokens. */
+  /** Corner rounding, mapped to the `--onyx-radius-*` tokens. */
   radius?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
   /** Content rendered before the label (icon, spinner, …). */
   startContent?: React.ReactNode;

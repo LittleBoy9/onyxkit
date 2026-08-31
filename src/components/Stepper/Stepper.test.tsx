@@ -23,12 +23,12 @@ describe('Stepper', () => {
 
   it('shows completed step', () => {
     render(<Stepper steps={steps3} currentStep={1} />);
-    expect(screen.getByText('Step 1')).toHaveClass('text-veil-text-primary');
+    expect(screen.getByText('Step 1')).toHaveClass('text-onyx-text-primary');
   });
 
   it('shows current step', () => {
     render(<Stepper steps={steps3} currentStep={1} />);
-    expect(screen.getByText('Step 2')).toHaveClass('text-veil-accent');
+    expect(screen.getByText('Step 2')).toHaveClass('text-onyx-accent');
   });
 
   it('draws one connector between each pair of steps, and none after the last', () => {
@@ -45,12 +45,12 @@ describe('Stepper', () => {
     ]);
   });
 
-  // The connector was bg-veil-surface-elevated, which is #FFFFFF under
+  // The connector was bg-onyx-surface-elevated, which is #FFFFFF under
   // [data-theme="light"] — an invisible line on a white page.
   it('does not colour the connector with a surface token', () => {
     const { container } = render(<Stepper steps={steps3} currentStep={1} />);
     for (const c of container.querySelectorAll('[data-slot="connector"]')) {
-      expect(c.className).not.toMatch(/bg-veil-surface/);
+      expect(c.className).not.toMatch(/bg-onyx-surface/);
     }
   });
 

@@ -86,7 +86,7 @@ export function ButtonCustomStylingDemo() {
   return (
     <div className="flex flex-wrap gap-3">
       <Button className="rounded-full px-6">Pill Shape</Button>
-      <Button className="bg-veil-accent/10 text-veil-accent hover:bg-veil-accent/20 border border-veil-accent/20">
+      <Button className="bg-onyx-accent/10 text-onyx-accent hover:bg-onyx-accent/20 border border-onyx-accent/20">
         Accent Subtle
       </Button>
       <Button className="w-full max-w-[200px]">Full Width</Button>
@@ -111,7 +111,7 @@ export function BadgeVariantsDemo() {
 export function BadgeInContextDemo() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="text-sm text-veil-text-secondary">Notifications</span>
+      <span className="text-sm text-onyx-text-secondary">Notifications</span>
       <Badge variant="destructive">12</Badge>
       <Button size="sm" variant="outline">
         Messages <Badge variant="secondary" className="ml-1.5">3</Badge>
@@ -186,7 +186,7 @@ export function TooltipPositionsDemo() {
 export function TooltipWithIconDemo() {
   return (
     <Tooltip content="Add to library">
-      <button className="p-2 rounded-lg border border-veil-border hover:bg-veil-surface text-veil-text-secondary transition-colors">
+      <button className="p-2 rounded-lg border border-onyx-border hover:bg-onyx-surface text-onyx-text-secondary transition-colors">
         <svg width="16" height="16" viewBox="0 0 15 15" fill="none">
           <path d="M7.5 0.875C3.84187 0.875 0.875 3.84187 0.875 7.5C0.875 11.1581 3.84187 14.125 7.5 14.125C11.1581 14.125 14.125 11.1581 14.125 7.5C14.125 3.84187 11.1581 0.875 7.5 0.875ZM7.875 4.375C7.875 4.16789 7.70711 4 7.5 4C7.29289 4 7.125 4.16789 7.125 4.375V7.125H4.375C4.16789 7.125 4 7.29289 4 7.5C4 7.70711 4.16789 7.875 4.375 7.875H7.125V10.625C7.125 10.8321 7.29289 11 7.5 11C7.70711 11 7.875 10.8321 7.875 10.625V7.875H10.625C10.8321 7.875 11 7.70711 11 7.5C11 7.29289 10.8321 7.125 10.625 7.125H7.875V4.375Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
         </svg>
@@ -200,9 +200,9 @@ export function TooltipWithIconDemo() {
 export function SeparatorBasicDemo() {
   return (
     <div className="space-y-4 max-w-sm">
-      <p className="text-sm text-veil-text-secondary">Content above</p>
+      <p className="text-sm text-onyx-text-secondary">Content above</p>
       <Separator />
-      <p className="text-sm text-veil-text-secondary">Content below</p>
+      <p className="text-sm text-onyx-text-secondary">Content below</p>
     </div>
   );
 }
@@ -218,11 +218,11 @@ export function SeparatorWithLabelDemo() {
 export function SeparatorVerticalDemo() {
   return (
     <div className="flex items-center gap-3 h-8">
-      <span className="text-sm text-veil-text-secondary">Item 1</span>
+      <span className="text-sm text-onyx-text-secondary">Item 1</span>
       <Separator orientation="vertical" />
-      <span className="text-sm text-veil-text-secondary">Item 2</span>
+      <span className="text-sm text-onyx-text-secondary">Item 2</span>
       <Separator orientation="vertical" />
-      <span className="text-sm text-veil-text-secondary">Item 3</span>
+      <span className="text-sm text-onyx-text-secondary">Item 3</span>
     </div>
   );
 }
@@ -247,7 +247,7 @@ export function InputErrorStateDemo() {
     <div className="space-y-1.5 max-w-sm">
       <Label htmlFor="password">Password</Label>
       <Input id="password" type="password" placeholder="••••••••" error />
-      <p className="text-xs text-veil-danger">Must be at least 8 characters</p>
+      <p className="text-xs text-onyx-danger">Must be at least 8 characters</p>
     </div>
   );
 }
@@ -343,7 +343,7 @@ export function OTPInputBasicDemo() {
   return (
     <div className="space-y-3">
       <OTPInput length={6} value={val} onChange={setVal} separator="-" />
-      <p className="text-sm text-veil-text-muted">Value: {val || '—'}</p>
+      <p className="text-sm text-onyx-text-muted">Value: {val || '—'}</p>
     </div>
   );
 }
@@ -429,7 +429,7 @@ export function CardBasicDemo() {
   return (
     <Card className="max-w-sm">
       <CardContent>
-        <p className="text-sm text-veil-text-muted">
+        <p className="text-sm text-onyx-text-muted">
           Cards provide a flexible container for related content.
         </p>
       </CardContent>
@@ -441,11 +441,11 @@ export function CardWithHeaderFooterDemo() {
   return (
     <Card className="max-w-sm">
       <CardHeader>
-        <h3 className="font-semibold text-veil-text-primary">Team Plan</h3>
-        <p className="text-sm text-veil-text-muted">$29/month per user</p>
+        <h3 className="font-semibold text-onyx-text-primary">Team Plan</h3>
+        <p className="text-sm text-onyx-text-muted">$29/month per user</p>
       </CardHeader>
       <CardContent>
-        <ul className="space-y-2 text-sm text-veil-text-secondary">
+        <ul className="space-y-2 text-sm text-onyx-text-secondary">
           <li>Unlimited projects</li>
           <li>Priority support</li>
           <li>Advanced analytics</li>
@@ -463,7 +463,7 @@ export function CardInteractiveDemo() {
   return (
     <Card className="max-w-sm">
       <CardHeader>
-        <h3 className="font-semibold text-veil-text-primary">Settings</h3>
+        <h3 className="font-semibold text-onyx-text-primary">Settings</h3>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-1.5">
@@ -563,13 +563,13 @@ export function TabsVerticalDemo() {
         <TabsTrigger value="billing">Billing</TabsTrigger>
       </TabsList>
       <TabsContent value="general">
-        <p className="text-sm text-veil-text-muted">General settings content.</p>
+        <p className="text-sm text-onyx-text-muted">General settings content.</p>
       </TabsContent>
       <TabsContent value="security">
-        <p className="text-sm text-veil-text-muted">Security settings content.</p>
+        <p className="text-sm text-onyx-text-muted">Security settings content.</p>
       </TabsContent>
       <TabsContent value="billing">
-        <p className="text-sm text-veil-text-muted">Billing settings content.</p>
+        <p className="text-sm text-onyx-text-muted">Billing settings content.</p>
       </TabsContent>
     </Tabs>
   );
@@ -726,7 +726,7 @@ export function SpinnerWithLabelDemo() {
 
 export function KbdBasicDemo() {
   return (
-      <div className="flex items-center gap-2 text-sm text-veil-text-secondary">
+      <div className="flex items-center gap-2 text-sm text-onyx-text-secondary">
         Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> to open the command menu.
       </div>
   );
@@ -758,7 +758,7 @@ export function ToggleControlledDemo() {
         <Toggle pressed={pressed} onPressedChange={setPressed}>
           Notifications
         </Toggle>
-        <span className="text-sm text-veil-text-muted">
+        <span className="text-sm text-onyx-text-muted">
           {pressed ? 'On' : 'Off'}
         </span>
       </div>
@@ -789,7 +789,7 @@ export function AspectRatioBasicDemo() {
   return (
       <div className="w-full max-w-sm">
         <AspectRatio ratio={16 / 9}>
-          <div className="h-full w-full rounded-veil-lg border border-veil-border bg-veil-surface flex items-center justify-center text-sm text-veil-text-muted">
+          <div className="h-full w-full rounded-onyx-lg border border-onyx-border bg-onyx-surface flex items-center justify-center text-sm text-onyx-text-muted">
             16 / 9
           </div>
         </AspectRatio>
@@ -801,7 +801,7 @@ export function AspectRatioSquareDemo() {
   return (
       <div className="w-40">
         <AspectRatio ratio={1}>
-          <div className="h-full w-full rounded-veil-lg border border-veil-border bg-veil-surface flex items-center justify-center text-sm text-veil-text-muted">
+          <div className="h-full w-full rounded-onyx-lg border border-onyx-border bg-onyx-surface flex items-center justify-center text-sm text-onyx-text-muted">
             1 / 1
           </div>
         </AspectRatio>
@@ -831,7 +831,7 @@ export function CopyButtonBasicDemo() {
 export function CopyButtonCustomLabelsDemo() {
   return (
       <CopyButton
-        text="veil_sk_live_51H..."
+        text="onyx_sk_live_51H..."
         defaultLabel="Copy key"
         copiedLabel="Key copied"
       />
@@ -1015,7 +1015,7 @@ export function RadioGroupControlledDemo() {
           <RadioItem value="free" label="Free" />
           <RadioItem value="pro" label="Pro" />
         </RadioGroup>
-        <p className="text-sm text-veil-text-muted">Selected: {plan}</p>
+        <p className="text-sm text-onyx-text-muted">Selected: {plan}</p>
       </div>
   );
 }
@@ -1025,7 +1025,7 @@ export function SliderBasicDemo() {
   return (
       <div className="w-full max-w-sm space-y-3">
         <Slider value={value} onValueChange={setValue} />
-        <p className="text-sm text-veil-text-muted">Value: {value}</p>
+        <p className="text-sm text-onyx-text-muted">Value: {value}</p>
       </div>
   );
 }
@@ -1035,7 +1035,7 @@ export function SliderRangeDemo() {
   return (
       <div className="w-full max-w-sm space-y-3">
         <Slider value={temp} onValueChange={setTemp} min={16} max={30} step={0.5} />
-        <p className="text-sm text-veil-text-muted">{temp}°C</p>
+        <p className="text-sm text-onyx-text-muted">{temp}°C</p>
       </div>
   );
 }
@@ -1154,7 +1154,7 @@ export function RatingBasicDemo() {
   return (
       <div className="flex items-center gap-3">
         <Rating value={rating} onValueChange={setRating} />
-        <span className="text-sm text-veil-text-muted">{rating} / 5</span>
+        <span className="text-sm text-onyx-text-muted">{rating} / 5</span>
       </div>
   );
 }
@@ -1174,7 +1174,7 @@ export function NumberInputBasicDemo() {
   return (
       <div className="flex items-center gap-3">
         <NumberInput value={qty} onValueChange={setQty} min={1} max={10} />
-        <span className="text-sm text-veil-text-muted">Quantity: {qty}</span>
+        <span className="text-sm text-onyx-text-muted">Quantity: {qty}</span>
       </div>
   );
 }
@@ -1203,7 +1203,7 @@ export function SearchInputBasicDemo() {
 export function SearchInputLoadingDemo() {
   return (
       <div className="w-full max-w-sm">
-        <SearchInput placeholder="Searching…" value="veil" loading readOnly />
+        <SearchInput placeholder="Searching…" value="onyx" loading readOnly />
       </div>
   );
 }
@@ -1221,7 +1221,7 @@ export function TagsInputBasicDemo() {
   return (
       <div className="w-full max-w-sm space-y-2">
         <TagsInput tags={tags} onTagsChange={setTags} placeholder="Add a technology…" />
-        <p className="text-xs text-veil-text-muted">{tags.length} tag(s)</p>
+        <p className="text-xs text-onyx-text-muted">{tags.length} tag(s)</p>
       </div>
   );
 }
@@ -1308,9 +1308,9 @@ export function CollapsibleBasicDemo() {
   return (
       <div className="w-full max-w-md">
         <Collapsible defaultOpen>
-          <CollapsibleTrigger>What is veil-ui?</CollapsibleTrigger>
+          <CollapsibleTrigger>What is onyxkit?</CollapsibleTrigger>
           <CollapsibleContent>
-            <p className="text-sm text-veil-text-muted">
+            <p className="text-sm text-onyx-text-muted">
               A lightweight React component library built on Tailwind CSS, with no
               CSS-in-JS and no runtime style generation.
             </p>
@@ -1327,10 +1327,10 @@ export function CollapsibleControlledDemo() {
         <Collapsible open={open} onOpenChange={setOpen}>
           <CollapsibleTrigger>Advanced options</CollapsibleTrigger>
           <CollapsibleContent>
-            <p className="text-sm text-veil-text-muted">Only shown while open.</p>
+            <p className="text-sm text-onyx-text-muted">Only shown while open.</p>
           </CollapsibleContent>
         </Collapsible>
-        <p className="text-xs text-veil-text-muted">open: {String(open)}</p>
+        <p className="text-xs text-onyx-text-muted">open: {String(open)}</p>
       </div>
   );
 }
@@ -1338,10 +1338,10 @@ export function CollapsibleControlledDemo() {
 export function ScrollAreaBasicDemo() {
   return (
       <div className="w-full max-w-sm">
-        <ScrollArea className="h-40 rounded-veil-lg border border-veil-border p-3">
+        <ScrollArea className="h-40 rounded-onyx-lg border border-onyx-border p-3">
           <div className="space-y-2">
             {Array.from({ length: 20 }, (_, i) => (
-              <p key={i} className="text-sm text-veil-text-secondary">
+              <p key={i} className="text-sm text-onyx-text-secondary">
                 Item number {i + 1}
               </p>
             ))}
@@ -1375,7 +1375,7 @@ export function CalendarBasicDemo() {
   return (
       <div className="space-y-2">
         <Calendar value={date} onValueChange={setDate} />
-        <p className="text-sm text-veil-text-muted">
+        <p className="text-sm text-onyx-text-muted">
           {date ? date.toDateString() : 'No date selected'}
         </p>
       </div>
@@ -1387,7 +1387,7 @@ export function CalendarRangeDemo() {
   return (
       <div className="space-y-2">
         <Calendar mode="range" range={range} onRangeChange={setRange} />
-        <p className="text-sm text-veil-text-muted">
+        <p className="text-sm text-onyx-text-muted">
           {range.from ? range.from.toDateString() : '—'}
           {range.to ? ` → ${range.to.toDateString()}` : ''}
         </p>
@@ -1416,7 +1416,7 @@ export function CalendarValidationDemo() {
           minRangeDays={2}
           maxRangeDays={7}
         />
-        <p className="text-sm text-veil-text-muted">
+        <p className="text-sm text-onyx-text-muted">
           Between 2 and 7 nights, starting today or later.
         </p>
       </div>
@@ -1428,7 +1428,7 @@ export function CalendarWithTimeDemo() {
   return (
       <div className="space-y-2">
         <Calendar withTime timeStep={15} value={date} onValueChange={setDate} />
-        <p className="text-sm text-veil-text-muted">
+        <p className="text-sm text-onyx-text-muted">
           {date ? date.toLocaleString() : 'No date selected'}
         </p>
       </div>
@@ -1440,7 +1440,7 @@ export function CalendarMultipleDemo() {
   return (
       <div className="space-y-2">
         <Calendar mode="multiple" dates={dates} onDatesChange={setDates} />
-        <p className="text-sm text-veil-text-muted">{dates.length} selected</p>
+        <p className="text-sm text-onyx-text-muted">{dates.length} selected</p>
       </div>
   );
 }
@@ -1476,7 +1476,7 @@ export function CarouselBasicDemo() {
           {['One', 'Two', 'Three'].map((label) => (
             <div
               key={label}
-              className="flex h-40 items-center justify-center rounded-veil-lg border border-veil-border bg-veil-surface text-veil-text-secondary"
+              className="flex h-40 items-center justify-center rounded-onyx-lg border border-onyx-border bg-onyx-surface text-onyx-text-secondary"
             >
               Slide {label}
             </div>
@@ -1488,14 +1488,14 @@ export function CarouselBasicDemo() {
 
 export function ResizableBasicDemo() {
   return (
-      <div className="w-full h-40 rounded-veil-lg border border-veil-border overflow-hidden">
+      <div className="w-full h-40 rounded-onyx-lg border border-onyx-border overflow-hidden">
         <ResizablePanelGroup orientation="horizontal">
           <ResizablePanel defaultSize={35}>
-            <div className="h-full p-4 text-sm text-veil-text-secondary">Sidebar</div>
+            <div className="h-full p-4 text-sm text-onyx-text-secondary">Sidebar</div>
           </ResizablePanel>
           <ResizableHandle />
           <ResizablePanel defaultSize={65}>
-            <div className="h-full p-4 text-sm text-veil-text-secondary">Content</div>
+            <div className="h-full p-4 text-sm text-onyx-text-secondary">Content</div>
           </ResizablePanel>
         </ResizablePanelGroup>
       </div>
@@ -1504,14 +1504,14 @@ export function ResizableBasicDemo() {
 
 export function ResizableVerticalDemo() {
   return (
-      <div className="w-full h-56 rounded-veil-lg border border-veil-border overflow-hidden">
+      <div className="w-full h-56 rounded-onyx-lg border border-onyx-border overflow-hidden">
         <ResizablePanelGroup orientation="vertical">
           <ResizablePanel defaultSize={60}>
-            <div className="h-full p-4 text-sm text-veil-text-secondary">Editor</div>
+            <div className="h-full p-4 text-sm text-onyx-text-secondary">Editor</div>
           </ResizablePanel>
           <ResizableHandle />
           <ResizablePanel defaultSize={40}>
-            <div className="h-full p-4 text-sm text-veil-text-secondary">Terminal</div>
+            <div className="h-full p-4 text-sm text-onyx-text-secondary">Terminal</div>
           </ResizablePanel>
         </ResizablePanelGroup>
       </div>
@@ -1520,18 +1520,18 @@ export function ResizableVerticalDemo() {
 
 export function ResizableConstraintsDemo() {
   return (
-      <div className="w-full h-40 rounded-veil-lg border border-veil-border overflow-hidden">
+      <div className="w-full h-40 rounded-onyx-lg border border-onyx-border overflow-hidden">
         <ResizablePanelGroup>
           <ResizablePanel defaultSize={25} minSize={15}>
-            <div className="h-full p-4 text-sm text-veil-text-secondary">Files</div>
+            <div className="h-full p-4 text-sm text-onyx-text-secondary">Files</div>
           </ResizablePanel>
           <ResizableHandle />
           <ResizablePanel defaultSize={50} minSize={20} maxSize={50}>
-            <div className="h-full p-4 text-sm text-veil-text-secondary">Editor</div>
+            <div className="h-full p-4 text-sm text-onyx-text-secondary">Editor</div>
           </ResizablePanel>
           <ResizableHandle />
           <ResizablePanel defaultSize={25} minSize={15}>
-            <div className="h-full p-4 text-sm text-veil-text-secondary">Preview</div>
+            <div className="h-full p-4 text-sm text-onyx-text-secondary">Preview</div>
           </ResizablePanel>
         </ResizablePanelGroup>
       </div>
@@ -1542,18 +1542,18 @@ export function ResizableOnLayoutDemo() {
   const [sizes, setSizes] = useState<number[]>([40, 60]);
   return (
       <div className="w-full space-y-2">
-        <div className="h-40 rounded-veil-lg border border-veil-border overflow-hidden">
+        <div className="h-40 rounded-onyx-lg border border-onyx-border overflow-hidden">
           <ResizablePanelGroup onLayout={setSizes}>
             <ResizablePanel defaultSize={40}>
-              <div className="h-full p-4 text-sm text-veil-text-secondary">Left</div>
+              <div className="h-full p-4 text-sm text-onyx-text-secondary">Left</div>
             </ResizablePanel>
             <ResizableHandle />
             <ResizablePanel defaultSize={60}>
-              <div className="h-full p-4 text-sm text-veil-text-secondary">Right</div>
+              <div className="h-full p-4 text-sm text-onyx-text-secondary">Right</div>
             </ResizablePanel>
           </ResizablePanelGroup>
         </div>
-        <p className="font-mono text-[12px] tabular-nums text-veil-text-muted">
+        <p className="font-mono text-[12px] tabular-nums text-onyx-text-muted">
           [{sizes.map((n) => n.toFixed(1)).join(', ')}]
         </p>
       </div>
@@ -1563,7 +1563,7 @@ export function ResizableOnLayoutDemo() {
 export function BottomNavigationBasicDemo() {
   const [tab, setTab] = useState('home');
   return (
-      <div className="relative w-full max-w-sm h-24 rounded-veil-lg border border-veil-border overflow-hidden">
+      <div className="relative w-full max-w-sm h-24 rounded-onyx-lg border border-onyx-border overflow-hidden">
         <BottomNavigation
           className="absolute"
           value={tab}
@@ -1591,8 +1591,8 @@ export function PopoverBasicDemo() {
           <Button variant="outline">Open popover</Button>
         </PopoverTrigger>
         <PopoverContent className="w-64 p-4">
-          <p className="text-sm font-medium text-veil-text-primary">Dimensions</p>
-          <p className="mt-1 text-sm text-veil-text-muted">
+          <p className="text-sm font-medium text-onyx-text-primary">Dimensions</p>
+          <p className="mt-1 text-sm text-onyx-text-muted">
             Set the width and height for the layer.
           </p>
         </PopoverContent>
@@ -1609,7 +1609,7 @@ export function PopoverSidesDemo() {
               <Button size="sm" variant="outline">{side}</Button>
             </PopoverTrigger>
             <PopoverContent side={side} className="px-3 py-2">
-              <p className="text-sm text-veil-text-secondary">Side: {side}</p>
+              <p className="text-sm text-onyx-text-secondary">Side: {side}</p>
             </PopoverContent>
           </Popover>
         ))}
@@ -1621,16 +1621,16 @@ export function HoverCardBasicDemo() {
   return (
       <HoverCard>
         <HoverCardTrigger>
-          <span className="text-veil-accent underline underline-offset-4 cursor-default">
-            @veil-ui
+          <span className="text-onyx-accent underline underline-offset-4 cursor-default">
+            @onyxkit
           </span>
         </HoverCardTrigger>
         <HoverCardContent className="w-64">
           <div className="flex gap-3">
-            <Avatar name="Veil UI" size="md" />
+            <Avatar name="Onyx Kit" size="md" />
             <div>
-              <p className="text-sm font-medium text-veil-text-primary">veil-ui</p>
-              <p className="text-xs text-veil-text-muted">
+              <p className="text-sm font-medium text-onyx-text-primary">onyxkit</p>
+              <p className="text-xs text-onyx-text-muted">
                 A lightweight React component library.
               </p>
             </div>
@@ -1660,7 +1660,7 @@ export function ContextMenuBasicDemo() {
   return (
       <ContextMenu>
         <ContextMenuTrigger>
-          <div className="flex h-28 w-full max-w-sm items-center justify-center rounded-veil-lg border border-dashed border-veil-border text-sm text-veil-text-muted">
+          <div className="flex h-28 w-full max-w-sm items-center justify-center rounded-onyx-lg border border-dashed border-onyx-border text-sm text-onyx-text-muted">
             Right-click here
           </div>
         </ContextMenuTrigger>
@@ -1750,7 +1750,7 @@ export function LightboxGalleryDemo() {
               key={src}
               onClick={() => { setIndex(i); setOpen(true); }}
               aria-label={`Open image ${i + 1}`}
-              className="aspect-square overflow-hidden rounded-veil border border-veil-border transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70"
+              className="aspect-square overflow-hidden rounded-onyx border border-onyx-border transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-onyx-accent/70"
             >
               <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
             </button>
@@ -1781,7 +1781,7 @@ export function LightboxMixedSizesDemo() {
               onClick={() => { setIndex(i); setOpen(true); }}
               className="group space-y-1 focus-visible:outline-none"
             >
-              <span className="block overflow-hidden rounded-veil border border-veil-border transition-transform group-hover:scale-[1.03] group-focus-visible:ring-[1.5px] group-focus-visible:ring-veil-accent/70">
+              <span className="block overflow-hidden rounded-onyx border border-onyx-border transition-transform group-hover:scale-[1.03] group-focus-visible:ring-[1.5px] group-focus-visible:ring-onyx-accent/70">
                 <img
                   src={img.src}
                   alt=""
@@ -1789,11 +1789,11 @@ export function LightboxMixedSizesDemo() {
                   className="block h-20 w-auto max-w-[160px] object-cover"
                 />
               </span>
-              <span className="block text-[11px] text-veil-text-muted">{img.label}</span>
+              <span className="block text-[11px] text-onyx-text-muted">{img.label}</span>
             </button>
           ))}
         </div>
-        <p className="text-[12px] text-veil-text-muted">
+        <p className="text-[12px] text-onyx-text-muted">
           Each is contained rather than cropped, so the ratio survives and the panorama
           never overflows the viewport.
         </p>
@@ -1819,7 +1819,7 @@ export function DrawerBasicDemo() {
             <DrawerClose onClick={() => setOpen(false)}>×</DrawerClose>
           </DrawerHeader>
           <DrawerContent>
-            <p className="text-sm text-veil-text-muted">You have no new notifications.</p>
+            <p className="text-sm text-onyx-text-muted">You have no new notifications.</p>
           </DrawerContent>
           <DrawerFooter>
             <Button size="sm" onClick={() => setOpen(false)}>Done</Button>
@@ -1845,7 +1845,7 @@ export function DrawerSidesDemo() {
             <DrawerClose onClick={() => setSide(null)}>×</DrawerClose>
           </DrawerHeader>
           <DrawerContent>
-            <p className="text-sm text-veil-text-muted">
+            <p className="text-sm text-onyx-text-muted">
               Right suits detail panels, left navigation, bottom mobile sheets, and top
               search or announcements.
             </p>
@@ -1891,7 +1891,7 @@ export function LightboxBasicDemo() {
             <button
               key={src}
               onClick={() => { setIndex(i); setOpen(true); }}
-              className="h-20 w-28 overflow-hidden rounded-veil border border-veil-border"
+              className="h-20 w-28 overflow-hidden rounded-onyx border border-onyx-border"
             >
               <img src={src} alt="" className="h-full w-full object-cover" />
             </button>
@@ -2159,7 +2159,7 @@ export function DataTableSortingDemo() {
   };
 
   const rows: Row[] = [
-    { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
+    { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
     { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },
     { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },
     { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },
@@ -2169,7 +2169,7 @@ export function DataTableSortingDemo() {
   
   const columns: DataTableColumn<Row>[] = [
     { key: 'name', header: 'Package', sortable: true, cell: (r) => (
-      <span className="font-medium text-veil-text-primary">{r.name}</span>
+      <span className="font-medium text-onyx-text-primary">{r.name}</span>
     ) },
     { key: 'owner', header: 'Owner', sortable: true },
     { key: 'status', header: 'Status', sortable: true, cell: (r) => (
@@ -2197,7 +2197,7 @@ export function DataTableSearchAndFiltersDemo() {
   };
 
   const rows: Row[] = [
-    { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
+    { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
     { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },
     { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },
     { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },
@@ -2207,7 +2207,7 @@ export function DataTableSearchAndFiltersDemo() {
   
   const columns: DataTableColumn<Row>[] = [
     { key: 'name', header: 'Package', sortable: true, cell: (r) => (
-      <span className="font-medium text-veil-text-primary">{r.name}</span>
+      <span className="font-medium text-onyx-text-primary">{r.name}</span>
     ) },
     { key: 'owner', header: 'Owner', sortable: true },
     { key: 'status', header: 'Status', sortable: true, cell: (r) => (
@@ -2236,7 +2236,7 @@ export function DataTablePaginationDemo() {
   };
 
   const rows: Row[] = [
-    { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
+    { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
     { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },
     { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },
     { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },
@@ -2246,7 +2246,7 @@ export function DataTablePaginationDemo() {
   
   const columns: DataTableColumn<Row>[] = [
     { key: 'name', header: 'Package', sortable: true, cell: (r) => (
-      <span className="font-medium text-veil-text-primary">{r.name}</span>
+      <span className="font-medium text-onyx-text-primary">{r.name}</span>
     ) },
     { key: 'owner', header: 'Owner', sortable: true },
     { key: 'status', header: 'Status', sortable: true, cell: (r) => (
@@ -2275,7 +2275,7 @@ export function DataTableSelectionDemo() {
   };
 
   const rows: Row[] = [
-    { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
+    { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
     { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },
     { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },
     { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },
@@ -2285,7 +2285,7 @@ export function DataTableSelectionDemo() {
   
   const columns: DataTableColumn<Row>[] = [
     { key: 'name', header: 'Package', sortable: true, cell: (r) => (
-      <span className="font-medium text-veil-text-primary">{r.name}</span>
+      <span className="font-medium text-onyx-text-primary">{r.name}</span>
     ) },
     { key: 'owner', header: 'Owner', sortable: true },
     { key: 'status', header: 'Status', sortable: true, cell: (r) => (
@@ -2307,7 +2307,7 @@ export function DataTableSelectionDemo() {
           selectedKeys={selected}
           onSelectionChange={setSelected}
         />
-        <p className="text-sm text-veil-text-muted">
+        <p className="text-sm text-onyx-text-muted">
           Selected: {selected.length ? selected.join(', ') : 'none'}
         </p>
       </div>
@@ -2321,7 +2321,7 @@ export function DataTableExpandableDemo() {
   };
 
   const rows: Row[] = [
-    { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
+    { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
     { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },
     { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },
     { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },
@@ -2331,7 +2331,7 @@ export function DataTableExpandableDemo() {
   
   const columns: DataTableColumn<Row>[] = [
     { key: 'name', header: 'Package', sortable: true, cell: (r) => (
-      <span className="font-medium text-veil-text-primary">{r.name}</span>
+      <span className="font-medium text-onyx-text-primary">{r.name}</span>
     ) },
     { key: 'owner', header: 'Owner', sortable: true },
     { key: 'status', header: 'Status', sortable: true, cell: (r) => (
@@ -2348,8 +2348,8 @@ export function DataTableExpandableDemo() {
         rowKey={(r) => r.id}
         expandedContent={(r) => (
           <div className="space-y-1 text-sm">
-            <p className="font-medium text-veil-text-primary">{r.name}</p>
-            <p className="text-veil-text-muted">
+            <p className="font-medium text-onyx-text-primary">{r.name}</p>
+            <p className="text-onyx-text-muted">
               Maintained by {r.owner} — {r.downloads.toLocaleString()} downloads, last updated {r.updated}.
             </p>
           </div>
@@ -2365,7 +2365,7 @@ export function DataTableColumnToolsDemo() {
   };
 
   const rows: Row[] = [
-    { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
+    { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
     { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },
     { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },
     { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },
@@ -2375,7 +2375,7 @@ export function DataTableColumnToolsDemo() {
   
   const columns: DataTableColumn<Row>[] = [
     { key: 'name', header: 'Package', sortable: true, cell: (r) => (
-      <span className="font-medium text-veil-text-primary">{r.name}</span>
+      <span className="font-medium text-onyx-text-primary">{r.name}</span>
     ) },
     { key: 'owner', header: 'Owner', sortable: true },
     { key: 'status', header: 'Status', sortable: true, cell: (r) => (
@@ -2426,7 +2426,7 @@ export function DataTableEverythingDemo() {
   };
 
   const rows: Row[] = [
-    { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
+    { id: '1', name: 'onyxkit',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },
     { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },
     { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },
     { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },
@@ -2436,7 +2436,7 @@ export function DataTableEverythingDemo() {
   
   const columns: DataTableColumn<Row>[] = [
     { key: 'name', header: 'Package', sortable: true, cell: (r) => (
-      <span className="font-medium text-veil-text-primary">{r.name}</span>
+      <span className="font-medium text-onyx-text-primary">{r.name}</span>
     ) },
     { key: 'owner', header: 'Owner', sortable: true },
     { key: 'status', header: 'Status', sortable: true, cell: (r) => (
@@ -2467,7 +2467,7 @@ export function DataTableEverythingDemo() {
         selectedKeys={selected}
         onSelectionChange={setSelected}
         expandedContent={(r) => (
-          <p className="text-sm text-veil-text-muted">
+          <p className="text-sm text-onyx-text-muted">
             {r.name} is maintained by {r.owner}.
           </p>
         )}
@@ -2656,7 +2656,7 @@ export function TreeViewCheckboxDemo() {
           onSelectionChange={setSelected}
           defaultExpandedIds={['src', 'components']}
         />
-        <p className="text-xs text-veil-text-muted">{selected.length} selected</p>
+        <p className="text-xs text-onyx-text-muted">{selected.length} selected</p>
       </div>
   );
 }
@@ -2734,7 +2734,7 @@ export function TreeViewKeyboardDemo() {
       <div className="grid w-full gap-6 sm:grid-cols-2">
         {(['sm', 'lg'] as const).map((size) => (
           <div key={size} className="space-y-2">
-            <p className="text-xs text-veil-text-muted">size=&quot;{size}&quot;</p>
+            <p className="text-xs text-onyx-text-muted">size=&quot;{size}&quot;</p>
             <TreeView nodes={tree} size={size} defaultExpandedIds={['src']} />
           </div>
         ))}
@@ -2756,14 +2756,14 @@ export function ScrollToTopVariantsDemo() {
             <div className="relative h-16 w-16">
               <ScrollToTop size={size} threshold={0} offset={0} className="!absolute !inset-0 !m-auto" />
             </div>
-            <span className="text-xs text-veil-text-muted">{size}</span>
+            <span className="text-xs text-onyx-text-muted">{size}</span>
           </div>
         ))}
         <div className="flex flex-col items-center gap-2">
           <div className="relative h-16 w-16">
             <ScrollToTop showPercentage threshold={0} offset={0} className="!absolute !inset-0 !m-auto" />
           </div>
-          <span className="text-xs text-veil-text-muted">percentage</span>
+          <span className="text-xs text-onyx-text-muted">percentage</span>
         </div>
       </div>
   );
@@ -2855,7 +2855,7 @@ export function SkeletonAnimationDemo() {
       <div className="w-full max-w-sm space-y-5">
         {(['pulse', 'shimmer', 'none'] as const).map((animation) => (
           <div key={animation} className="space-y-2">
-            <p className="text-xs text-veil-text-muted">animation=&quot;{animation}&quot;</p>
+            <p className="text-xs text-onyx-text-muted">animation=&quot;{animation}&quot;</p>
             <Skeleton animation={animation} height={48} />
           </div>
         ))}
@@ -3090,7 +3090,7 @@ export function CardInteractiveGridDemo() {
             </Card>
           ))}
         </div>
-        <p className="text-[13px] text-veil-text-muted">Selected: {picked}</p>
+        <p className="text-[13px] text-onyx-text-muted">Selected: {picked}</p>
       </div>
   );
 }

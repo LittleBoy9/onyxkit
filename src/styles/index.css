@@ -3,46 +3,46 @@
 @import './modern-animations.css';
 @import './container-queries.css';
 
-@layer veil-reset, veil-base, veil-components, veil-utilities, veil-animations, veil-theme;
+@layer onyx-reset, onyx-base, onyx-components, onyx-utilities, onyx-animations, onyx-theme;
 
-@layer veil-reset {
-  /* Minimal reset for veil-ui components */
-  [data-veil-component] {
+@layer onyx-reset {
+  /* Minimal reset for onyxkit components */
+  [data-onyx-component] {
     box-sizing: border-box;
   }
 }
 
-@layer veil-components {
+@layer onyx-components {
   /* ScrollArea — themed scrollbars. Scoped to the component root so the rest
      of the host page keeps its own scrollbar styling. */
-  [data-veil-scroll-area] [data-slot='viewport'] {
+  [data-onyx-scroll-area] [data-slot='viewport'] {
     scrollbar-width: thin;
-    scrollbar-color: var(--veil-border-strong) transparent;
+    scrollbar-color: var(--onyx-border-strong) transparent;
   }
-  [data-veil-scroll-area] [data-slot='viewport']::-webkit-scrollbar {
+  [data-onyx-scroll-area] [data-slot='viewport']::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
-  [data-veil-scroll-area] [data-slot='viewport']::-webkit-scrollbar-track {
+  [data-onyx-scroll-area] [data-slot='viewport']::-webkit-scrollbar-track {
     background: transparent;
   }
-  [data-veil-scroll-area] [data-slot='viewport']::-webkit-scrollbar-thumb {
-    background: var(--veil-border-strong);
-    border-radius: var(--veil-radius-xs);
+  [data-onyx-scroll-area] [data-slot='viewport']::-webkit-scrollbar-thumb {
+    background: var(--onyx-border-strong);
+    border-radius: var(--onyx-radius-xs);
   }
-  [data-veil-scroll-area] [data-slot='viewport']::-webkit-scrollbar-thumb:hover {
-    background: var(--veil-text-muted);
+  [data-onyx-scroll-area] [data-slot='viewport']::-webkit-scrollbar-thumb:hover {
+    background: var(--onyx-text-muted);
   }
 }
 
-@layer veil-components {
+@layer onyx-components {
   /* Skeleton shimmer. Shipped here rather than as a Tailwind keyframe so it
      works without the consumer extending their own tailwind config. */
-  .veil-skeleton-shimmer {
+  .onyx-skeleton-shimmer {
     position: relative;
     overflow: hidden;
   }
-  .veil-skeleton-shimmer::after {
+  .onyx-skeleton-shimmer::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -50,16 +50,16 @@
     background-image: linear-gradient(
       90deg,
       transparent 0%,
-      color-mix(in srgb, var(--veil-text-primary) 10%, transparent) 50%,
+      color-mix(in srgb, var(--onyx-text-primary) 10%, transparent) 50%,
       transparent 100%
     );
-    animation: veil-skeleton-sweep 1.6s ease-in-out infinite;
+    animation: onyx-skeleton-sweep 1.6s ease-in-out infinite;
   }
-  @keyframes veil-skeleton-sweep {
+  @keyframes onyx-skeleton-sweep {
     100% { transform: translateX(100%); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .veil-skeleton-shimmer::after { animation: none; }
+    .onyx-skeleton-shimmer::after { animation: none; }
   }
 }
 
@@ -69,28 +69,28 @@
  * a media query cannot see it. Below these widths the row would otherwise
  * overflow and clip the fullscreen button off the edge.
  *
- * Deliberately unlayered, and scoped through `.veil-player` for specificity:
+ * Deliberately unlayered, and scoped through `.onyx-player` for specificity:
  * Tailwind emits its utilities unlayered in the consumer's build, and unlayered
  * rules beat every layered one, so `display: none` inside @layer would lose to
  * the button's own `inline-flex`.
  *
- * Not using the .veil-cq-hide-* utilities because they restore visibility with
+ * Not using the .onyx-cq-hide-* utilities because they restore visibility with
  * `display: revert`, which drops a button back to the user-agent `inline-block`
  * and breaks the icon centring.
  */
-.veil-player {
+.onyx-player {
   container-type: inline-size;
 }
 
 @container (max-width: 28rem) {
-  .veil-player .veil-player-optional-skip {
+  .onyx-player .onyx-player-optional-skip {
     display: none;
   }
 }
 
 @container (max-width: 22rem) {
-  .veil-player .veil-player-optional-pip,
-  .veil-player .veil-player-optional-duration {
+  .onyx-player .onyx-player-optional-pip,
+  .onyx-player .onyx-player-optional-duration {
     display: none;
   }
 }
@@ -100,16 +100,16 @@
  * panel reads as a designed surface rather than a blank rectangle. Derived
  * from the text colour so it inverts with the theme.
  */
-.veil-empty-pattern {
+.onyx-empty-pattern {
   background-image:
     linear-gradient(
       to right,
-      color-mix(in srgb, var(--veil-text-primary) 5%, transparent) 1px,
+      color-mix(in srgb, var(--onyx-text-primary) 5%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--veil-text-primary) 5%, transparent) 1px,
+      color-mix(in srgb, var(--onyx-text-primary) 5%, transparent) 1px,
       transparent 1px
     );
   background-size: 22px 22px;
@@ -122,7 +122,7 @@
  * Progress.styles.ts that no component ever injected, so
  * `animate-progress-indeterminate` matched no rule and the bar never moved.
  */
-@keyframes veil-progress-indeterminate {
+@keyframes onyx-progress-indeterminate {
   0%   { transform: translateX(-100%) scaleX(0.35); }
   50%  { transform: translateX(0%)    scaleX(0.55); }
   100% { transform: translateX(100%)  scaleX(0.35); }
@@ -130,7 +130,7 @@
 
 .animate-progress-indeterminate {
   transform-origin: left;
-  animation: veil-progress-indeterminate 1.5s ease-in-out infinite;
+  animation: onyx-progress-indeterminate 1.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

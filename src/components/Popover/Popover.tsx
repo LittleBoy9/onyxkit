@@ -6,7 +6,7 @@ import { cn } from '../../utils/cn';
 import { useAnchoredPosition } from '../../utils/useAnchoredPosition';
 
 const popoverBase =
-  'z-50 min-w-[8rem] rounded-veil border border-veil-border bg-veil-surface-elevated p-1 shadow-xl shadow-veil-overlay-strong text-veil-text-primary outline-none';
+  'z-50 min-w-[8rem] rounded-onyx border border-onyx-border bg-onyx-surface-elevated p-1 shadow-xl shadow-onyx-overlay-strong text-onyx-text-primary outline-none';
 
 /* ------------------------------------------------------------------ */
 // Context
@@ -185,7 +185,7 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
         data-side={position?.side ?? side}
         className={cn(
           popoverBase,
-          'fixed transition-opacity duration-veil-fast',
+          'fixed transition-opacity duration-onyx-fast',
           visible && position ? 'opacity-100' : 'opacity-0',
           className
         )}

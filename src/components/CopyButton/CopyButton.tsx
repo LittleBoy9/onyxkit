@@ -40,7 +40,7 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
       >
         {copied ? (
           <>
-            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" data-slot="icon" className={cn('h-3.5 w-3.5 text-veil-success', classNames?.icon)}>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" data-slot="icon" className={cn('h-3.5 w-3.5 text-onyx-success', classNames?.icon)}>
               <path d="M11.4669 3.72684C11.7558 3.91574 11.8362 4.30308 11.6473 4.59198L7.39739 11.092C7.29719 11.2452 7.13718 11.3467 6.95817 11.3697C6.77916 11.3927 6.59877 11.3346 6.46967 11.2124L3.96967 8.8791C3.67678 8.60624 3.67678 8.16051 3.94966 7.86762C4.22254 7.57473 4.66827 7.57473 4.96116 7.84761L6.81254 9.56519L10.4021 3.90792C10.591 3.61902 10.9783 3.53856 11.2672 3.72746L11.4669 3.72684Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
             </svg>
             {copiedLabel}

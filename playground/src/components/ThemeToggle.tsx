@@ -6,7 +6,7 @@ type Theme = 'dark' | 'light';
 
 function getStoredTheme(): Theme | null {
   try {
-    return localStorage.getItem('veil-theme') as Theme | null;
+    return localStorage.getItem('onyx-theme') as Theme | null;
   } catch {
     return null;
   }
@@ -26,7 +26,7 @@ export function applyTheme(theme: Theme) {
   const root = document.documentElement;
   root.setAttribute('data-theme', theme);
   try {
-    localStorage.setItem('veil-theme', theme);
+    localStorage.setItem('onyx-theme', theme);
   } catch {
     // ignore
   }
@@ -53,7 +53,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
   if (!mounted) {
     return (
       <button
-        className={`h-9 w-9 inline-flex items-center justify-center rounded-lg border border-veil-border bg-veil-surface text-veil-text-muted ${className}`}
+        className={`h-9 w-9 inline-flex items-center justify-center rounded-lg border border-onyx-border bg-onyx-surface text-onyx-text-muted ${className}`}
         aria-label="Toggle theme"
       >
         <div className="h-4 w-4" />
@@ -64,7 +64,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
   return (
     <button
       onClick={toggle}
-      className={`h-9 w-9 inline-flex items-center justify-center rounded-lg border border-veil-border bg-veil-surface text-veil-text-muted hover:text-veil-text-primary hover:bg-veil-surface-elevated transition-colors ${className}`}
+      className={`h-9 w-9 inline-flex items-center justify-center rounded-lg border border-onyx-border bg-onyx-surface text-onyx-text-muted hover:text-onyx-text-primary hover:bg-onyx-surface-elevated transition-colors ${className}`}
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
     >

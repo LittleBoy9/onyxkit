@@ -19,10 +19,10 @@ describe('Toast', () => {
 
   it('applies variant classes', () => {
     const { rerender } = render(<ToastItem id="1" variant="success" title="Success" />);
-    expect(screen.getByRole('status')).toHaveClass('bg-veil-success/10');
+    expect(screen.getByRole('status')).toHaveClass('bg-onyx-success/10');
 
     rerender(<ToastItem id="1" variant="error" title="Error" />);
-    expect(screen.getByRole('status')).toHaveClass('bg-veil-danger/10');
+    expect(screen.getByRole('status')).toHaveClass('bg-onyx-danger/10');
   });
 
   it('calls onDismiss when clicking dismiss', () => {

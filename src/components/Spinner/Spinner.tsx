@@ -23,7 +23,7 @@ export const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
           role="status"
           aria-label={label || 'Loading'}
         />
-        {label && <span data-slot="label" className={cn('text-xs text-veil-text-muted', classNames?.label)}>{label}</span>}
+        {label && <span data-slot="label" className={cn('text-xs text-onyx-text-muted', classNames?.label)}>{label}</span>}
       </div>
     );
   }

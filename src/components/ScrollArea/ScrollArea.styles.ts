@@ -5,7 +5,7 @@ import { cn } from '../../utils/cn';
  * styles/index.css rather than rendering its own scrollbar elements, so the
  * scrollbar/thumb style exports that used to live here had no consumer.
  */
-export const rootBase = 'relative overflow-hidden rounded-veil-lg border border-veil-border';
+export const rootBase = 'relative overflow-hidden rounded-onyx-lg border border-onyx-border';
 
 export const viewportBase = 'h-full w-full rounded-[inherit]';
 

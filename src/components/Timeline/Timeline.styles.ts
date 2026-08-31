@@ -43,7 +43,7 @@ export function indicatorClasses({ orientation, responsive }: TimelineLayout): s
 }
 
 export function connectorClasses({ orientation, responsive }: TimelineLayout): string {
-  const base = 'shrink-0 bg-veil-border-strong';
+  const base = 'shrink-0 bg-onyx-border-strong';
   if (orientation === 'vertical') return `${base} my-1 w-px flex-1`;
   return responsive
     ? `${base} my-1 w-px flex-1 sm:mx-2 sm:my-0 sm:h-px sm:w-auto`
@@ -71,25 +71,25 @@ export const dotVariants = cva(
         lg: 'h-9 w-9 [&_svg]:h-4 [&_svg]:w-4',
       },
       variant: {
-        default: 'border-veil-border-strong bg-veil-surface-elevated text-veil-text-muted',
-        active: 'border-veil-accent bg-veil-accent text-veil-accent-ink',
-        success: 'border-veil-success bg-veil-success/15 text-veil-success',
-        warning: 'border-veil-warning bg-veil-warning/15 text-veil-warning',
-        error: 'border-veil-danger bg-veil-danger/15 text-veil-danger',
+        default: 'border-onyx-border-strong bg-onyx-surface-elevated text-onyx-text-muted',
+        active: 'border-onyx-accent bg-onyx-accent text-onyx-accent-ink',
+        success: 'border-onyx-success bg-onyx-success/15 text-onyx-success',
+        warning: 'border-onyx-warning bg-onyx-warning/15 text-onyx-warning',
+        error: 'border-onyx-danger bg-onyx-danger/15 text-onyx-danger',
       },
       /** Solid dot when there is no icon. */
       filled: { true: '', false: '' },
     },
     compoundVariants: [
-      { filled: true, variant: 'success', class: 'bg-veil-success' },
-      { filled: true, variant: 'warning', class: 'bg-veil-warning' },
-      { filled: true, variant: 'error', class: 'bg-veil-danger' },
+      { filled: true, variant: 'success', class: 'bg-onyx-success' },
+      { filled: true, variant: 'warning', class: 'bg-onyx-warning' },
+      { filled: true, variant: 'error', class: 'bg-onyx-danger' },
     ],
     defaultVariants: { size: 'md', variant: 'default', filled: false },
   }
 );
 
-export const connectorVariants = cva('shrink-0 bg-veil-border-strong', {
+export const connectorVariants = cva('shrink-0 bg-onyx-border-strong', {
   variants: {
     orientation: {
       vertical: 'w-px flex-1 my-1',
@@ -117,17 +117,17 @@ export const contentVariants = cva('min-w-0', {
   defaultVariants: { orientation: 'vertical', responsive: true },
 });
 
-export const titleVariants = cva('font-medium text-veil-text-primary', {
+export const titleVariants = cva('font-medium text-onyx-text-primary', {
   variants: { size: { sm: 'text-xs', md: 'text-sm', lg: 'text-[15px]' } },
   defaultVariants: { size: 'md' },
 });
 
-export const descriptionVariants = cva('mt-0.5 text-veil-text-muted', {
+export const descriptionVariants = cva('mt-0.5 text-onyx-text-muted', {
   variants: { size: { sm: 'text-[11px]', md: 'text-sm', lg: 'text-sm' } },
   defaultVariants: { size: 'md' },
 });
 
-export const timeVariants = cva('mt-1 text-veil-text-muted', {
+export const timeVariants = cva('mt-1 text-onyx-text-muted', {
   variants: { size: { sm: 'text-[10px]', md: 'text-xs', lg: 'text-xs' } },
   defaultVariants: { size: 'md' },
 });

@@ -533,11 +533,11 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
           <div data-slot="time" className={cn(timeRowBase, classNames?.time)}>
             {mode === 'single' ? (
               <>
-                <label htmlFor="veil-cal-time" className={timeLabelBase}>
+                <label htmlFor="onyx-cal-time" className={timeLabelBase}>
                   Time
                 </label>
                 <input
-                  id="veil-cal-time"
+                  id="onyx-cal-time"
                   type="time"
                   step={timeStep * 60}
                   disabled={disabled || !single}
@@ -557,7 +557,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                   onChange={(e) => applyTime('from', e.target.value)}
                   className={timeInputBase}
                 />
-                <span className="text-veil-text-muted">–</span>
+                <span className="text-onyx-text-muted">–</span>
                 <input
                   type="time"
                   aria-label="End time"
