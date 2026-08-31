@@ -32,15 +32,54 @@ interface LandingPageProps {
 
 /* ─────────────────────────── bits ─────────────────────────── */
 
+/* Masthead rule shared by every editorial section: index, label, rule, note. */
+function SectionHead({
+  index,
+  label,
+  title,
+  note,
+  children,
+}: {
+  index: string;
+  label: string;
+  title: React.ReactNode;
+  note?: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className="veil-reveal mb-12">
+      <div className="mb-7 flex items-center gap-4">
+        <span className="font-mono text-[11px] tracking-wider text-veil-accent">{index}</span>
+        <span className="text-[11px] font-medium uppercase tracking-[0.32em] text-veil-text-muted">
+          {label}
+        </span>
+        <span className="h-px flex-1 bg-gradient-to-r from-veil-border-strong to-transparent" />
+        {note && (
+          <span className="hidden font-mono text-[11px] tracking-wider text-veil-text-muted sm:block">
+            {note}
+          </span>
+        )}
+      </div>
+      <h2 className="max-w-3xl text-[34px] font-bold leading-[1.06] tracking-tight text-veil-text-primary sm:text-[44px]">
+        {title}
+      </h2>
+      {children}
+    </div>
+  );
+}
+
 function Stat({ value, suffix, label }: { value: number; suffix?: string; label: string }) {
   const { ref, value: n } = useCountUp(value);
   return (
-    <div className="text-center">
-      <div className="text-3xl sm:text-4xl font-bold tracking-tight text-veil-text-primary tabular-nums">
+    <div className="group relative">
+      <div className="text-[46px] font-black leading-none tracking-tighter text-veil-text-primary tabular-nums sm:text-[64px]">
         <span ref={ref}>{n}</span>
-        {suffix}
+        <span className="text-veil-accent">{suffix}</span>
       </div>
-      <div className="mt-1 text-[11px] uppercase tracking-wider text-veil-text-muted">{label}</div>
+      <div className="mt-3 flex items-center gap-2.5">
+        <span className="h-px w-5 bg-veil-accent/70" />
+        <span className="text-[11px] uppercase tracking-[0.18em] text-veil-text-muted">{label}</span>
+      </div>
     </div>
   );
 }
@@ -88,20 +127,41 @@ function BentoCard({
 
 function Feature({
   icon,
+  index,
   title,
   desc,
+  span = '',
+  wide = false,
 }: {
   icon: React.ReactNode;
+  index: string;
   title: string;
   desc: string;
+  span?: string;
+  wide?: boolean;
 }) {
   return (
-    <div className="veil-reveal veil-glow-border group rounded-veil-lg border border-veil-border bg-veil-surface/40 p-5 transition-all duration-veil-slow hover:-translate-y-1 hover:bg-veil-surface">
-      <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-veil bg-veil-accent/10 text-veil-accent transition-transform duration-veil-slow group-hover:scale-110">
+    <div
+      className={`veil-reveal veil-glow-border group relative overflow-hidden rounded-veil-lg border border-veil-border bg-veil-surface/40 transition-all duration-veil-slow hover:-translate-y-1 hover:bg-veil-surface ${wide ? 'p-7' : 'p-5'} ${span}`}
+    >
+      <span className="pointer-events-none absolute right-4 top-3 select-none font-mono text-[11px] tracking-wider text-veil-text-muted/50">
+        {index}
+      </span>
+      <div
+        className={`mb-3 inline-flex items-center justify-center rounded-veil bg-veil-accent/10 text-veil-accent transition-transform duration-veil-slow group-hover:scale-110 ${wide ? 'h-11 w-11' : 'h-9 w-9'}`}
+      >
         {icon}
       </div>
-      <h3 className="text-[15px] font-semibold text-veil-text-primary">{title}</h3>
-      <p className="mt-1.5 text-[13px] leading-relaxed text-veil-text-muted">{desc}</p>
+      <h3
+        className={`font-semibold tracking-tight text-veil-text-primary ${wide ? 'text-[20px]' : 'text-[15px]'}`}
+      >
+        {title}
+      </h3>
+      <p
+        className={`mt-1.5 leading-relaxed text-veil-text-muted ${wide ? 'max-w-lg text-[14px]' : 'text-[13px]'}`}
+      >
+        {desc}
+      </p>
     </div>
   );
 }
@@ -157,7 +217,7 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
     document.title = 'veil-ui — Zero-Runtime React UI Kit';
   }, []);
 
-  // gentle自 movement so the progress bento cell feels alive
+  // gentle movement so the progress bento cell feels alive
   useEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
@@ -240,7 +300,7 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
 
       {/* ══════════ stats ══════════ */}
       <section className="relative border-y border-veil-border-subtle bg-veil-surface/20">
-        <div className="mx-auto grid max-w-4xl grid-cols-2 gap-8 px-6 py-12 sm:grid-cols-4">
+        <div className="veil-reveal mx-auto grid max-w-6xl grid-cols-2 gap-x-8 gap-y-10 px-6 py-16 sm:grid-cols-4">
           <Stat value={70} label="Components" />
           <Stat value={0} label="CSS-in-JS" />
           <Stat value={52} suffix="KB" label="Gzipped, all 70" />
@@ -250,14 +310,22 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
 
       {/* ══════════ live bento ══════════ */}
       <section className="mx-auto max-w-6xl px-6 py-24">
-        <div className="veil-reveal mb-12 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-veil-text-primary">
-            Real components, right here
-          </h2>
-          <p className="mt-2 text-[14px] text-veil-text-muted">
-            Everything below is live. Click through to the docs for any of them.
+        <SectionHead
+          index="01"
+          label="Live"
+          note="click any card"
+          title={
+            <>
+              Real components,{' '}
+              <span className="text-veil-text-muted">right here.</span>
+            </>
+          }
+        >
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-veil-text-muted">
+            Everything below is the real library, running on this page. Drag it, toggle it,
+            then click through to the docs.
           </p>
-        </div>
+        </SectionHead>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <BentoCard title="Button" onClick={() => onNavigate('button')} span="lg:col-span-2">
@@ -349,45 +417,61 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
       {/* ══════════ features ══════════ */}
       <section className="relative border-t border-veil-border-subtle">
         <div className="mx-auto max-w-5xl px-6 py-24">
-          <div className="veil-reveal mb-12 text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-veil-text-primary">
-              Built to be customised
-            </h2>
-            <p className="mt-2 text-[14px] text-veil-text-muted">
+          <SectionHead
+            index="02"
+            label="Principles"
+            note="six of them"
+            title={
+              <>
+                Built to be <span className="text-veil-accent">customised.</span>
+              </>
+            }
+          >
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-veil-text-muted">
               Not just themed — restyled, down to any internal element.
             </p>
-          </div>
+          </SectionHead>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <Feature
+              index="01"
               icon={icons.bolt}
               title="Zero runtime styling"
-              desc="No CSS-in-JS engine, no style injection at render. Static Tailwind classes, tree-shakeable per component."
+              desc="No CSS-in-JS engine, no style injection at render. Static Tailwind classes, tree-shakeable per component — the whole reason the bundle stays small."
+              span="lg:col-span-2"
+              wide
             />
             <Feature
+              index="02"
               icon={icons.layers}
               title="Style every slot"
               desc="A typed classNames map plus data-slot attributes on 66 of 70 components. Restyle internals without forking."
             />
             <Feature
+              index="03"
               icon={icons.palette}
               title="Any colour format"
               desc="Tokens accept hex, rgb, hsl, oklch or named colours — and opacity modifiers keep working on all of them."
             />
             <Feature
+              index="04"
               icon={icons.moon}
               title="Dark-first, light ready"
               desc="Midnight Iris by default. Flip data-theme='light' and the neutrals invert while your accent carries across."
             />
             <Feature
+              index="05"
               icon={icons.shield}
               title="Typed end to end"
               desc="Every prop, variant and slot union is exported. Prop tables in these docs are generated from the real interfaces."
             />
             <Feature
+              index="06"
               icon={icons.keyboard}
               title="Accessible by default"
-              desc="Real focus management, aria wiring, keyboard navigation and prefers-reduced-motion support throughout."
+              desc="Real focus management, aria wiring, keyboard navigation and prefers-reduced-motion support throughout — not bolted on afterwards."
+              span="lg:col-span-3"
+              wide
             />
           </div>
         </div>
@@ -410,13 +494,13 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
       </section>
 
       {/* ══════════ closing CTA ══════════ */}
-      <section className="relative overflow-hidden px-6 py-28 text-center">
-        <div className="veil-aurora opacity-60" aria-hidden="true"><span /><span /><span /></div>
+      <section className="relative overflow-hidden px-6 py-32 text-center">
+        <div className="veil-grid" aria-hidden="true" />
         <div className="veil-reveal relative">
-          <h2 className="text-4xl font-bold tracking-tight text-veil-text-primary">
-            Start building
+          <h2 className="text-[44px] font-black leading-[0.95] tracking-tighter text-veil-text-primary sm:text-[68px]">
+            Start building.
           </h2>
-          <p className="mx-auto mt-3 max-w-md text-[15px] text-veil-text-muted">
+          <p className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-veil-text-muted">
             70 components, one install, and a token system that bends to your brand.
           </p>
           <div className="mt-8 flex flex-col items-center gap-4">
