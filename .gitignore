@@ -52,3 +52,7 @@ Thumbs.db
 # Package manager locks (optional — keep one)
 # yarn.lock
 # pnpm-lock.yaml
+
+# Source images kept outside the package and outside the docs site.
+# The served copy lives in playground/public/.
+/public/

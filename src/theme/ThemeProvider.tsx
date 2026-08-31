@@ -35,7 +35,14 @@ export function ThemeProvider({ theme, className, children }: ThemeProviderProps
 
   return (
     <ThemeContext.Provider value={theme ?? {}}>
-      <div className={className} style={cssVars} data-veil-theme="">
+      <div
+        className={className}
+        // colorScheme so native controls (date/time inputs, scrollbars) inside
+        // a themed subtree render against the right ground.
+        style={{ colorScheme: resolved.mode, ...cssVars }}
+        data-veil-theme=""
+        data-mode={resolved.mode}
+      >
         {children}
       </div>
     </ThemeContext.Provider>

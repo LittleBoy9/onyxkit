@@ -92,6 +92,12 @@ export interface VeilTransitions {
 }
 
 export interface VeilThemeConfig {
+  /**
+   * Which ground the theme sits on. Decides whether the derived accent
+   * hover/active states lighten or darken, and sets `color-scheme` so native
+   * controls inside the provider render against the right background.
+   */
+  mode?: 'dark' | 'light';
   /** Color tokens */
   colors?: VeilColors;
   /** Border radius tokens */
@@ -102,6 +108,7 @@ export interface VeilThemeConfig {
 
 /** Resolved theme with all values guaranteed */
 export interface ResolvedVeilTheme {
+  mode: 'dark' | 'light';
   colors: Required<VeilColors>;
   radius: Required<VeilRadius>;
   transitions: Required<VeilTransitions>;

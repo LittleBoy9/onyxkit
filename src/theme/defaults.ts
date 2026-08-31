@@ -12,6 +12,8 @@ import type { ResolvedVeilTheme } from './types';
  * opacity modifiers work whatever format you choose.
  */
 export const defaultTheme: ResolvedVeilTheme = {
+  // Midnight Iris is dark-first; light ships as [data-theme="light"].
+  mode: 'dark',
   colors: {
     ink: '#0E0F12',
     surface: '#16181C',

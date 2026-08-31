@@ -1,54 +1,67 @@
 # veil-ui
 
-A lightweight, zero-runtime-overhead React UI component library built on Tailwind CSS.
+A lightweight React component library built on Tailwind CSS, with **no CSS-in-JS
+and no runtime style generation** — every style is a static Tailwind class string.
+
+**70 components** · dark-first with light mode · fully typed · tree-shakeable.
 
 ## Philosophy
 
-- **No CSS-in-JS** — Styles are plain Tailwind class strings, not generated at runtime.
-- **No heavy dependencies** — Just `clsx` + `tailwind-merge` for class composition.
-- **Plain object variants** — No `class-variance-authority`, no runtime variant libraries. Just base + variant maps merged with `cn()`.
-- **Bring your own Tailwind** — React, React DOM, and Tailwind CSS are peer dependencies.
+- **Zero runtime styling.** No CSS-in-JS engine, no style injection at render.
+  Classes are composed once with `cn()` (`clsx` + `tailwind-merge`).
+- **Style anything.** Components expose a typed `classNames` map and
+  `data-slot` attributes, so you can restyle *any* internal element — not just
+  the root.
+- **Themeable by tokens.** Every colour, radius and duration is a `--veil-*`
+  CSS variable, overridable in CSS or at runtime via `<ThemeProvider>`.
+- **Bring your own Tailwind.** React, React DOM and Tailwind are peer
+  dependencies.
 
 ## Install
 
 ```bash
-npm install veil-ui clsx tailwind-merge react react-dom tailwindcss
+npm install veil-ui
 ```
 
-Make sure Tailwind is scanning the library files in your `tailwind.config.js`:
+`react`, `react-dom` and `tailwindcss` are peer dependencies you almost
+certainly already have. `clsx` and `tailwind-merge` come along automatically —
+they are imported at runtime and left external in the bundle, so they are real
+dependencies rather than something for you to install by hand.
+
+Point Tailwind at the library so it generates the classes the components use:
 
 ```js
-module.exports = {
+// tailwind.config.js
+export default {
   content: [
     './src/**/*.{ts,tsx}',
-    './node_modules/veil-ui/dist/**/*.{js,ts,tsx}',
+    './node_modules/veil-ui/dist/**/*.js',
   ],
-  // ...
 };
+```
+
+Import the design tokens once, at your app entry:
+
+```ts
+import 'veil-ui/styles';
 ```
 
 ## Usage
 
 ```tsx
-import { Button, Card, CardHeader, CardContent, Input, Badge, Dialog } from 'veil-ui';
+import { Button, Card, CardHeader, CardContent, Input, Badge } from 'veil-ui';
 
 export default function App() {
   return (
     <>
-      <Button variant="destructive" size="lg">
-        Delete
-      </Button>
+      <Button variant="destructive" size="lg">Delete</Button>
 
       <Card>
-        <CardHeader>
-          <h3>Title</h3>
-        </CardHeader>
+        <CardHeader>Project settings</CardHeader>
         <CardContent>
-          <p>Content goes here.</p>
+          <Input placeholder="you@example.com" />
         </CardContent>
       </Card>
-
-      <Input label="Email" placeholder="you@example.com" error="Invalid email" />
 
       <Badge variant="success">Live</Badge>
     </>
@@ -56,29 +69,92 @@ export default function App() {
 }
 ```
 
+## Styling internal parts
+
+Most components accept a `classNames` map keyed by slot. Each slot also carries
+a `data-slot` attribute, so you can target it from plain CSS too.
+
+```tsx
+<Button
+  startContent={<PlusIcon />}
+  classNames={{
+    base: 'rounded-full',
+    startContent: 'text-veil-accent',
+  }}
+>
+  New project
+</Button>
+```
+
+```css
+/* or globally, without touching the markup */
+[data-slot='startContent'] { opacity: 0.7; }
+```
+
+Slot unions are exported for every component (`ButtonSlot`, `DialogSlot`, …), so
+the map is autocompleted and typo-checked.
+
+## Theming
+
+Every token is a `--veil-*` CSS variable holding a plain CSS colour — hex,
+`rgb()`, `hsl()`, `oklch()`, a named colour, whatever you prefer. Tailwind reads
+them through `color-mix()`, so opacity modifiers such as `bg-veil-accent/10`
+work regardless of the format you choose.
+
+Override them in CSS:
+
+```css
+:root {
+  --veil-accent: oklch(62% 0.2 285);
+  --veil-radius: 8px;
+}
+```
+
+…or at runtime for a subtree:
+
+```tsx
+import { ThemeProvider, createTheme } from 'veil-ui';
+
+const theme = createTheme({
+  colors: { accent: '#2FA084', danger: '#ef4444' },
+  radius: { base: '8px', lg: '14px' },
+});
+
+<ThemeProvider theme={theme}>
+  <App />
+</ThemeProvider>;
+```
+
+**Light mode** ships built in — set `data-theme="light"` on `<html>` or any
+ancestor. The neutrals flip; your accent carries across both modes.
+
 ## Components
 
-| Component | Description |
-|-----------|-------------|
-| `Button` | default, outline, ghost, destructive variants; sm, md, lg sizes |
-| `Card` | Composable with `CardHeader`, `CardContent`, `CardFooter` |
-| `Input` | Label support, error states, accessible |
-| `Badge` | default, secondary, success, warning, danger variants |
-| `Dialog` | Portal-based overlay with header, title, description, footer slots |
+71 documented pages across seven categories — Foundation (12), Forms (19),
+Feedback (6), Navigation (6), Overlay (10), Data Display (14) and Advanced (4).
+
+Run the docs site locally to browse every component with live examples,
+copyable code and a full API reference:
+
+```bash
+npm install
+npm run build                      # the playground consumes dist/
+npm install --prefix playground
+npm run dev --prefix playground    # http://localhost:5173
+```
 
 ## Development
 
 ```bash
-# Install dependencies
-npm install
-
-# Build the library
-npm run build
-
-# Run the playground
-npm install --prefix playground
-npm run dev --prefix playground
+npm run lint         # ESLint (flat config, type-aware on src/)
+npm run typecheck    # tsc --noEmit
+npm test             # Vitest + Testing Library
+npm run build        # Rollup → dist/{esm,cjs,types,styles}
 ```
+
+> The playground imports the **built** library through a symlink, so run
+> `npm run build` after changing anything under `src/` before checking the
+> docs site.
 
 ## License
 
