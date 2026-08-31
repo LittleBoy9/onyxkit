@@ -49,7 +49,24 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
     }, [autoPlay, interval, total, next]);
 
     return (
-      <div ref={ref} data-slot="base" className={cn('w-full', classNames?.base, className)} {...props}>
+      // A carousel with only mouse controls is unusable from the keyboard.
+      // role="region" + roledescription is the carousel pattern's wrapper.
+      <div
+        ref={ref}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={props['aria-label'] ?? 'Carousel'}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+          else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+          else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+        }}
+        data-slot="base"
+        className={cn('w-full focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70', classNames?.base, className)}
+        {...props}
+      >
         <div data-slot="viewport" className={cn(carouselViewportStyles(), classNames?.viewport)}>
           <div
             data-slot="track"

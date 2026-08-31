@@ -96,6 +96,20 @@ function TourOverlay({
     if (current > 0) setCurrent((c) => c - 1);
   };
 
+  /*
+   * A full-screen overlay that cannot be dismissed with Escape traps the user
+   * in it. Arrows walk the steps, matching the buttons.
+   */
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); onClose(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); handleNext(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); handlePrev(); }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  });
+
   const step = steps[current];
 
   return createPortal(
