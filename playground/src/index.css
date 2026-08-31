@@ -179,3 +179,30 @@ pre, code, .font-mono {
   .veil-gradient-text { animation: none !important; }
   [data-reveal-ready] .veil-reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/**
+ * The docs preview box is `flex items-center flex-wrap`, so a block child
+ * shrinks to its content instead of filling — the video studio came out 457px
+ * wide inside a 705px box, and its fixed side panel then squeezed the player
+ * down to 201px.
+ *
+ * The split is a container query, not a `lg:` breakpoint: the studio's box is
+ * ~705px while the viewport is 1280px, so a viewport breakpoint would put the
+ * controls side-by-side in a box far too narrow for them.
+ */
+.veil-studio {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.veil-studio-split {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 44rem) {
+  .veil-studio-split {
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
+}

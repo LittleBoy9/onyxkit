@@ -1431,7 +1431,7 @@ export function FloatingButtonDemo() {
 
 export function VideoPlayerDemo() {
   return (
-    <div className="w-full max-w-xl">
+    <div className="w-full">
       <VideoPlayer src="./sample.mp4" poster="./sample-poster.jpg" />
     </div>
   );

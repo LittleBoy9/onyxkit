@@ -1426,6 +1426,64 @@ export function ResizableBasicDemo() {
   );
 }
 
+export function ResizableVerticalDemo() {
+  return (
+      <div className="w-full h-56 rounded-veil-lg border border-veil-border overflow-hidden">
+        <ResizablePanelGroup orientation="vertical">
+          <ResizablePanel defaultSize={60}>
+            <div className="h-full p-4 text-sm text-veil-text-secondary">Editor</div>
+          </ResizablePanel>
+          <ResizableHandle />
+          <ResizablePanel defaultSize={40}>
+            <div className="h-full p-4 text-sm text-veil-text-secondary">Terminal</div>
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      </div>
+  );
+}
+
+export function ResizableConstraintsDemo() {
+  return (
+      <div className="w-full h-40 rounded-veil-lg border border-veil-border overflow-hidden">
+        <ResizablePanelGroup>
+          <ResizablePanel defaultSize={25} minSize={15}>
+            <div className="h-full p-4 text-sm text-veil-text-secondary">Files</div>
+          </ResizablePanel>
+          <ResizableHandle />
+          <ResizablePanel defaultSize={50} minSize={20} maxSize={50}>
+            <div className="h-full p-4 text-sm text-veil-text-secondary">Editor</div>
+          </ResizablePanel>
+          <ResizableHandle />
+          <ResizablePanel defaultSize={25} minSize={15}>
+            <div className="h-full p-4 text-sm text-veil-text-secondary">Preview</div>
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      </div>
+  );
+}
+
+export function ResizableOnLayoutDemo() {
+  const [sizes, setSizes] = useState<number[]>([40, 60]);
+  return (
+      <div className="w-full space-y-2">
+        <div className="h-40 rounded-veil-lg border border-veil-border overflow-hidden">
+          <ResizablePanelGroup onLayout={setSizes}>
+            <ResizablePanel defaultSize={40}>
+              <div className="h-full p-4 text-sm text-veil-text-secondary">Left</div>
+            </ResizablePanel>
+            <ResizableHandle />
+            <ResizablePanel defaultSize={60}>
+              <div className="h-full p-4 text-sm text-veil-text-secondary">Right</div>
+            </ResizablePanel>
+          </ResizablePanelGroup>
+        </div>
+        <p className="font-mono text-[12px] tabular-nums text-veil-text-muted">
+          [{sizes.map((n) => n.toFixed(1)).join(', ')}]
+        </p>
+      </div>
+  );
+}
+
 export function BottomNavigationBasicDemo() {
   const [tab, setTab] = useState('home');
   return (
@@ -2693,7 +2751,7 @@ export function FloatingButtonSpeedDialDemo() {
 
 export function VideoPlayerBasicDemo() {
   return (
-      <div className="w-full max-w-xl">
+      <div className="w-full">
         <VideoPlayer src="./sample.mp4" poster="./sample-poster.jpg" />
       </div>
   );
@@ -2701,7 +2759,7 @@ export function VideoPlayerBasicDemo() {
 
 export function VideoPlayerSkipDemo() {
   return (
-      <div className="w-full max-w-xl">
+      <div className="w-full">
         <VideoPlayer
           src="./sample.mp4"
           poster="./sample-poster.jpg"
@@ -2715,7 +2773,7 @@ export function VideoPlayerSkipDemo() {
 
 export function VideoPlayerMinimalDemo() {
   return (
-      <div className="w-full max-w-xl">
+      <div className="w-full">
         <VideoPlayer
           src="./sample.mp4"
           poster="./sample-poster.jpg"
@@ -2730,7 +2788,7 @@ export function VideoPlayerMinimalDemo() {
 
 export function VideoPlayerNativeDemo() {
   return (
-      <div className="w-full max-w-xl">
+      <div className="w-full">
         <VideoPlayer src="./sample.mp4" poster="./sample-poster.jpg" nativeControls />
       </div>
   );
@@ -2878,6 +2936,9 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   'date-picker/basic': <DatePickerBasicDemo />,
   'carousel/basic': <CarouselBasicDemo />,
   'resizable/basic': <ResizableBasicDemo />,
+  'resizable/vertical': <ResizableVerticalDemo />,
+  'resizable/constraints': <ResizableConstraintsDemo />,
+  'resizable/on-layout': <ResizableOnLayoutDemo />,
   'bottom-navigation/basic': <BottomNavigationBasicDemo />,
   'popover/basic': <PopoverBasicDemo />,
   'popover/sides': <PopoverSidesDemo />,

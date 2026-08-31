@@ -54,7 +54,7 @@ export function VideoSourceStudio() {
     .join('\n');
 
   return (
-    <div className="space-y-4">
+    <div className="veil-studio space-y-4">
       {/* ── source ── */}
       <div className="rounded-veil-lg border border-veil-border bg-veil-surface/40 p-4">
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -102,7 +102,7 @@ export function VideoSourceStudio() {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_240px]">
+      <div className="veil-studio-split">
         {/* ── preview ── */}
         <div className="min-w-0">
           {source.kind === 'invalid' ? (
@@ -188,7 +188,8 @@ export function VideoSourceStudio() {
             </div>
           </div>
 
-          <label className="block">
+          <div className="flex flex-wrap gap-x-6 gap-y-4">
+          <label className="block min-w-[180px] flex-1">
             <span className="text-[11px] uppercase tracking-wider text-veil-text-muted">
               skipSeconds — {skipSeconds}s
             </span>
@@ -203,7 +204,7 @@ export function VideoSourceStudio() {
             />
           </label>
 
-          <label className="block">
+          <label className="block min-w-[180px] flex-1">
             <span className="text-[11px] uppercase tracking-wider text-veil-text-muted">
               autoHideDelay — {autoHideDelay === 0 ? 'never hides' : `${autoHideDelay}ms`}
             </span>
@@ -217,8 +218,9 @@ export function VideoSourceStudio() {
               className="mt-1.5 w-full accent-veil-accent"
             />
           </label>
+          </div>
 
-          <div className="space-y-2.5 border-t border-veil-border-subtle pt-3">
+          <div className="flex flex-wrap gap-x-6 gap-y-2.5 border-t border-veil-border-subtle pt-3">
             {(
               [
                 ['showSkipButtons', showSkipButtons, setShowSkip],

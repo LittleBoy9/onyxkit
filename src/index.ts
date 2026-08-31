@@ -227,6 +227,7 @@ export {
   type ResizablePanelGroupProps,
   type ResizablePanelProps,
   type ResizableHandleProps,
+  type ResizableOrientation,
 } from './components/Resizable/Resizable';
 
 export { Carousel, type CarouselProps } from './components/Carousel/Carousel';
@@ -501,7 +502,11 @@ export { type PasswordInputSlot } from './components/PasswordInput/PasswordInput
 export { type ProgressSlot } from './components/Progress/Progress';
 export { type RadioGroupSlot, type RadioItemSlot } from './components/RadioGroup/RadioGroup';
 export { type RatingSlot } from './components/Rating/Rating';
-export { type ResizableHandleSlot } from './components/Resizable/Resizable';
+export {
+  type ResizableHandleSlot,
+  type ResizablePanelSlot,
+  type ResizablePanelGroupSlot,
+} from './components/Resizable/Resizable';
 export { type ScrollAreaSlot } from './components/ScrollArea/ScrollArea';
 export { type ScrollToTopSlot } from './components/ScrollToTop/ScrollToTop';
 export { type SearchInputSlot } from './components/SearchInput/SearchInput';
