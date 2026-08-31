@@ -931,20 +931,6 @@ export function EmptyStateTwoActionsDemo() {
   );
 }
 
-export function EmptyStateWithIconDemo() {
-  return (
-      <EmptyState
-        icon={
-          <svg width="24" height="24" viewBox="0 0 15 15" fill="none">
-            <path d="M7.5 0.875a6.625 6.625 0 100 13.25 6.625 6.625 0 000-13.25zM1.875 7.5a5.625 5.625 0 1111.25 0 5.625 5.625 0 01-11.25 0z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
-          </svg>
-        }
-        heading="No results found"
-        description="Try adjusting your filters or search terms."
-      />
-  );
-}
-
 export function BannerVariantsDemo() {
   return (
       <div className="w-full space-y-2">
@@ -3224,7 +3210,6 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   'avatar-group/basic': <AvatarGroupBasicDemo />,
   'avatar-group/limit': <AvatarGroupLimitDemo />,
   'empty-state/basic': <EmptyStateBasicDemo />,
-  'empty-state/with-icon': <EmptyStateWithIconDemo />,
   'empty-state/variants': <EmptyStateVariantsDemo />,
   'empty-state/sizes': <EmptyStateSizesDemo />,
   'empty-state/two-actions': <EmptyStateTwoActionsDemo />,

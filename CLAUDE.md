@@ -73,7 +73,7 @@ Run from the repo root unless noted.
 npm run lint             # eslint .              ✅ clean (0 problems)
 npm run lint:fix
 npm run typecheck        # tsc --noEmit          ✅ clean
-npm test                 # vitest run            ✅ 43 files / 155 tests pass
+npm test                 # vitest run            ✅ 79 files / 693 tests pass
 npm run test:watch
 npm run test:coverage
 npm run build            # rollup → dist/{esm,cjs,types,styles}  ✅ works
@@ -157,7 +157,11 @@ export const badgeVariants = cva('base classes …', {
 export type BadgeVariant = VariantProps<typeof badgeVariants>['variant'];
 ```
 
-**29 of 72** components use CVA. The other **43** predate it and use a plain
+**29 of 72** components use CVA — though only 14 import it through
+[src/utils/cva.ts](src/utils/cva.ts); the other 15 import `cva` straight from
+`class-variance-authority`. That wrapper is a bare re-export, so the two are
+functionally identical and this is cosmetic — prefer the wrapper in new code,
+but don't churn a file only to switch it. The other **43** predate it and use a plain
 function returning `cn(base, variants[variant], className)`. Both are valid —
 **do not bulk-migrate**, but write new components with CVA and convert a legacy
 file only when you're already changing its variants.
@@ -186,8 +190,8 @@ Badge.displayName = 'Badge';
 
 Multi-part components let consumers style *internal* elements, not just the root.
 **61 of 72 components** accept a typed `classNames` map and **69 of 72** carry
-`data-slot` attributes. The 4 with neither (Kbd, Skeleton, Toggle, Typography)
-render a single element, where `className` is already the complete API.
+`data-slot` attributes. The 3 with neither (Kbd, Toggle, Typography) render a
+single element, where `className` is already the complete API.
 
 Every slot union is exported from the barrel (`ButtonSlot`, `DialogSlot`, …).
 
@@ -214,7 +218,8 @@ keeps the common case allocation- and DOM-free.
 
 ### `'use client'`
 
-41 components carry a `'use client'` directive. Rollup strips directives, so
+48 of the 72 components carry a `'use client'` directive (plus the internal
+`DataTable/ColumnMenu.tsx`). Rollup strips directives, so
 [scripts/preserve-directives.js](scripts/preserve-directives.js) re-adds them to
 `dist/esm` and `dist/cjs` as the last build step.
 
@@ -222,9 +227,9 @@ keeps the common case allocation- and DOM-free.
 APIs needs `'use client'` at the top of its `.tsx`.** Purely presentational
 components must not have it (it would opt consumers out of RSC unnecessarily).
 
-Known gaps: [Avatar.tsx](src/components/Avatar/Avatar.tsx) (`useState` for image
-fallback) and [ScrollToTop.tsx](src/components/ScrollToTop/ScrollToTop.tsx)
-(`useState` + `useEffect` scroll listener) use hooks but lack the directive.
+The directive is written `'use client';` in 13 files and `"use client";` in 36.
+Both work — Rollup's directive handling and the preserve step accept either — so
+don't churn a file just to normalise the quotes.
 
 ### Barrel exports
 
@@ -288,6 +293,13 @@ Consequences worth knowing:
 
 - **Opacity modifiers work on every colour token** — `bg-onyx-danger/10`,
   `ring-onyx-accent/70`, `border-onyx-border/40` all emit real CSS.
+- **…but only for values on Tailwind's opacity scale, which steps by 5.** A bare
+  slash value is a *scale lookup*, not an arbitrary value, so `bg-onyx-accent/12`
+  matches nothing and emits **no CSS at all** — silently, with no build warning.
+  For an off-scale opacity use the arbitrary form: `bg-onyx-accent/[0.12]`.
+  This is not hypothetical: `/12` backed the Calendar range-selection fill and
+  the TreeView selected row, and both rendered with no background until it was
+  caught. Grep for `onyx-[a-z-]*/<n>` where `n % 5 != 0` after touching styles.
 - **Never write a bare `r, g, b` tuple** into `variables.css` or `defaults.ts`.
   Tuples are not valid CSS colours and `color-mix()` will reject them, silently
   dropping the declaration.
@@ -342,7 +354,9 @@ is a virtual entry documenting `ThemeProvider`.
 
 If a component has `examples`, `DocPage` renders those and skips the single
 `Preview` block; the kitchen-sink demo from `demoMap` is then only a fallback.
-All 71 pages have examples (128 in total), and every one has a matching live demo.
+All 73 doc pages have examples — **184 in total** — and every one has a matching
+live demo, with no orphaned demos. (73 = the 72 components plus the virtual
+`theme-configurator` entry; every component has a page.)
 
 The example code string in `registry.ts` and the JSX in `exampleDemos.tsx` are
 two copies of the same snippet and **can drift** — when you change one, change
@@ -395,6 +409,22 @@ CSS for it, and jsdom applies no stylesheet at all. A green suite does not prove
 a style renders — that is exactly how ~113 dead colour classes survived. For
 anything visual, check the playground in a real browser.
 
+**Auditing for dead classes.** The reliable check is against built CSS, not the
+test suite. Build the playground, then in the browser compare every class the
+DOM actually uses against the selectors the stylesheet actually defines:
+
+```js
+const rules = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules] } catch { return [] } });
+const flat = rs => rs.flatMap(r => r.cssRules ? [r, ...flat([...r.cssRules])] : [r]);
+const blob = flat(rules).map(r => r.selectorText || '').join(' ');
+const dead = [...document.querySelectorAll('*')]
+  .flatMap(el => [...el.classList])
+  .filter(c => c.includes('onyx') && !blob.includes('.' + CSS.escape(c)));
+```
+
+`CSS.escape` matters — Tailwind writes `.bg-onyx-surface\/60`, so a naive
+string match reports false positives on every class containing `/`, `:` or `[`.
+
 ---
 
 ## Accessibility
@@ -431,10 +461,22 @@ when directly in the way.
    design (alias) — don't "dedupe" one away.
 3. `npm audit` reports issues in transitive **dev** dependencies (vite, postcss,
    undici). None affect the published package.
-4. Git history is a single commit with a large uncommitted working tree. Don't
-   rely on `git log` for context.
+4. Git history was squashed early on, so `git log` before the `onyxkit` rename
+   is not a reliable record of how the code got here.
 
 ### Recently fixed — don't reintroduce
+
+- **The `veil` → `onyx` rename.** Every `--veil-*` token, `veil-*` Tailwind
+  alias, `.veil-*` shipped utility, `data-veil-*` attribute, `Veil*` theme type
+  and `VEIL_BASE` env var is now `onyx`. Two things deliberately did **not**
+  change: `data-theme` (the public light/dark hook, never namespaced) and the
+  `github.com/LittleBoy9/veil.ui` URLs (that repo has not been renamed).
+- **`bg-veil-accent/12` emitted no CSS**, so the Calendar range fill and the
+  TreeView selected row had no background. Now `/[0.12]` — see the opacity-scale
+  note in the colour-token section.
+- **An orphaned playground demo** (`empty-state/with-icon`) had no matching
+  registry example. Removed. `registry.ts` examples and `exampleDemos.tsx` keys
+  are now 1:1 in both directions.
 
 - **`require('onyxkit')` threw for every CommonJS consumer.** The root
   `package.json` is `"type": "module"`, so Node read `dist/cjs/*.js` as ESM
@@ -524,7 +566,7 @@ any host.
 | Host | Setting |
 |---|---|
 | Vercel / Netlify / Cloudflare Pages (domain root) | leave `ONYX_BASE` unset |
-| GitHub Pages (served at `/<repo>/`) | `ONYX_BASE=/onyxkit/` |
+| GitHub Pages (served at `/<repo>/`) | `ONYX_BASE=/<repo>/` — the workflow fills this in from the repo name, currently `/veil.ui/` |
 
 [.github/workflows/deploy-docs.yml](.github/workflows/deploy-docs.yml) builds and
 publishes to GitHub Pages on every push to `main`, setting `ONYX_BASE` from the

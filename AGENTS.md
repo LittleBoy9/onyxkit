@@ -1,7 +1,7 @@
 # AGENTS.md — onyxkit
 
-**onyxkit** (published to npm as `onyxkit`) is a lightweight React 18 + TypeScript UI component library built on
-Tailwind CSS, with no CSS-in-JS and no runtime style generation.
+**onyxkit** is a lightweight React 18 + TypeScript UI component library built
+on Tailwind CSS, with no CSS-in-JS and no runtime style generation.
 
 ---
 
@@ -20,7 +20,7 @@ auto-load `AGENTS.md` instead get routed to the same place.
 
 - Project identity and the invariants every change must preserve
 - Repo map and the two-file-per-component architecture
-- Verified commands, the standard verification loop, and which scripts are broken
+- Verified commands and the standard verification loop
 - The two-layer theming system and how the two token sources stay in sync
 - Design-token rules — including a sharp trap around Tailwind opacity modifiers
 - The playground / docs site data model and how to register a new component
