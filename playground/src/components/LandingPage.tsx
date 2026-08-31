@@ -553,19 +553,16 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
 
             {/* ── quote + name ── */}
             <div>
-              <blockquote className="veil-reveal relative">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-2 -top-12 select-none font-serif text-[10rem] leading-none text-veil-accent/15 sm:-left-6 sm:text-[14rem]"
-                >
-                  &ldquo;
-                </span>
-                <p className="relative font-serif text-[26px] font-medium italic leading-[1.28] tracking-tight text-veil-text-primary sm:text-[34px] lg:text-[40px]">
-                  Great interfaces don&rsquo;t announce themselves.
+              {/* A statement about the library, not a quotation. This was a
+                  pull quote in quotation marks under the photo, which reads as
+                  the creator's own words — and they were not his. */}
+              <div className="veil-reveal">
+                <p className="font-serif text-[26px] font-medium italic leading-[1.28] tracking-tight text-veil-text-primary sm:text-[34px] lg:text-[40px]">
+                  Seventy-two components,
                   <br className="hidden sm:block" />{' '}
-                  <span className="veil-gradient-text">They get out of the way.</span>
+                  <span className="veil-gradient-text">zero runtime CSS.</span>
                 </p>
-              </blockquote>
+              </div>
 
               <div className="veil-reveal mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
                 <span className="h-px w-10 bg-veil-accent" />
