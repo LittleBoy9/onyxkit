@@ -121,6 +121,10 @@ export {
   Collapsible,
   CollapsibleTrigger,
   CollapsibleContent,
+  type CollapsibleProps,
+  type CollapsibleTriggerProps,
+  type CollapsibleContentProps,
+  type CollapsibleVariant,
 } from './components/Collapsible/Collapsible';
 
 export {
@@ -129,6 +133,11 @@ export {
   AccordionTrigger,
   AccordionContent,
   type AccordionProps,
+  type AccordionItemProps,
+  type AccordionTriggerProps,
+  type AccordionContentProps,
+  type AccordionVariant,
+  type DisclosureIconKind,
 } from './components/Accordion/Accordion';
 
 export {

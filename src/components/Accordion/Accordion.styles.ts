@@ -1,42 +1,75 @@
-import { cva } from 'class-variance-authority';
+import { cva, type VariantProps } from '../../utils/cva';
 import { cn } from '../../utils/cn';
 
-export const accordionRootVariants = cva(
-  'w-full rounded-veil-lg border divide-y',
+export const accordionRootVariants = cva('w-full', {
+  variants: {
+    variant: {
+      /** Hairline-divided list inside one border. */
+      default: 'rounded-veil-lg border border-veil-border divide-y divide-veil-border-subtle',
+      /** Dividers only, no outer chrome. */
+      ghost: 'divide-y divide-veil-border-subtle',
+      /** Each item its own card, for a looser, more scannable list. */
+      separated: 'flex flex-col gap-2',
+    },
+  },
+  defaultVariants: { variant: 'default' },
+});
+
+export type AccordionVariant = NonNullable<VariantProps<typeof accordionRootVariants>['variant']>;
+
+export const accordionItemVariants = cva('', {
+  variants: {
+    variant: {
+      default: '',
+      ghost: '',
+      separated:
+        'rounded-veil-lg border border-veil-border bg-veil-surface/30 transition-colors data-[state=open]:bg-veil-surface/60',
+    },
+  },
+  defaultVariants: { variant: 'default' },
+});
+
+export const triggerVariants = cva(
+  'group/trigger flex w-full items-center gap-3 py-4 px-5 text-left text-sm font-medium text-veil-text-primary transition-colors hover:text-veil-accent focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-veil-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-veil-text-primary',
   {
     variants: {
-      variant: {
-        default: 'border-veil-border divide-veil-border-subtle',
-        ghost: 'border-transparent divide-veil-border-subtle',
+      iconPosition: {
+        end: 'justify-between',
+        // The marker leads, so every label starts at the same x.
+        start: 'flex-row-reverse justify-end',
       },
     },
-    defaultVariants: {
-      variant: 'default',
-    },
+    defaultVariants: { iconPosition: 'end' },
   }
 );
 
-export type AccordionVariant = 'default' | 'ghost';
+/**
+ * Height animates through grid-template-rows 0fr → 1fr, which is the only way
+ * to transition to an auto height without measuring in JS. The content stays
+ * mounted so the transition has something to run on — it used to unmount, so
+ * `transition-all` had no effect and the panel simply popped.
+ */
+export const contentBase =
+  'grid transition-[grid-template-rows] duration-veil-base ease-out motion-reduce:transition-none';
 
-export const itemBase = '';
+export const contentOpen = 'grid-rows-[1fr]';
+export const contentClosed = 'grid-rows-[0fr]';
 
-export const triggerBase =
-  'flex w-full items-center justify-between py-4 px-5 text-sm font-medium text-veil-text-primary transition-all hover:text-veil-accent focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-veil-ink';
+/** The row that actually clips. Height animation needs min-h-0 on the child. */
+export const contentClipBase = 'min-h-0 overflow-hidden';
 
-export const contentBase = 'overflow-hidden transition-all';
+export const innerBase = 'px-5 pb-4 text-sm leading-relaxed text-veil-text-muted';
 
-export const innerBase = 'pb-4 px-5 text-sm text-veil-text-muted leading-relaxed';
+export const iconBase = 'transition-colors group-hover/trigger:text-veil-accent';
 
-export function accordionItemStyles(className?: string): string {
-  return cn(itemBase, className);
+export function accordionTriggerStyles(
+  opts: { iconPosition?: 'start' | 'end'; className?: string } = {}
+): string {
+  return triggerVariants({ iconPosition: opts.iconPosition, className: opts.className });
 }
 
-export function accordionTriggerStyles(className?: string): string {
-  return cn(triggerBase, className);
-}
-
-export function accordionContentStyles(className?: string): string {
-  return cn(contentBase, className);
+export function accordionContentStyles(open: boolean, className?: string): string {
+  return cn(contentBase, open ? contentOpen : contentClosed, className);
 }
 
 export function accordionInnerStyles(className?: string): string {

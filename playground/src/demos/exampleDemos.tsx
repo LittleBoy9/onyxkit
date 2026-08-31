@@ -1260,6 +1260,47 @@ export function ColorPickerBasicDemo() {
   );
 }
 
+export function AccordionPlusMinusDemo() {
+  return (
+      <Accordion icon="plus" collapsible className="w-full">
+        <AccordionItem value="a">
+          <AccordionTrigger>Shipping</AccordionTrigger>
+          <AccordionContent>Free over £50, next-day across the UK.</AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="b">
+          <AccordionTrigger>Returns</AccordionTrigger>
+          <AccordionContent>30 days, no questions asked.</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+  );
+}
+
+export function AccordionSeparatedDemo() {
+  return (
+      <Accordion variant="separated" icon="plus" collapsible defaultValue="a" className="w-full">
+        <AccordionItem value="a">
+          <AccordionTrigger>Billing</AccordionTrigger>
+          <AccordionContent>Cards, invoices and receipts.</AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="b">
+          <AccordionTrigger>Members</AccordionTrigger>
+          <AccordionContent>Invite your team and set roles.</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+  );
+}
+
+export function CollapsiblePlusMinusDemo() {
+  return (
+      <div className="w-full max-w-md">
+        <Collapsible variant="card" icon="plus">
+          <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>
+          <CollapsibleContent>Retry policy, timeouts and logging.</CollapsibleContent>
+        </Collapsible>
+      </div>
+  );
+}
+
 export function CollapsibleBasicDemo() {
   return (
       <div className="w-full max-w-md">
@@ -2893,6 +2934,8 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   // Accordion
   'accordion/single': <AccordionSingleDemo />,
   'accordion/multiple': <AccordionMultipleDemo />,
+  'accordion/plus-minus': <AccordionPlusMinusDemo />,
+  'accordion/separated': <AccordionSeparatedDemo />,
   // Theme Configurator
   'theme-configurator/basic': <ThemeBasicDemo />,
   'theme-configurator/full-theme': <ThemeFullDemo />,
@@ -2949,6 +2992,7 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   'color-picker/basic': <ColorPickerBasicDemo />,
   'collapsible/basic': <CollapsibleBasicDemo />,
   'collapsible/controlled': <CollapsibleControlledDemo />,
+  'collapsible/plus-minus': <CollapsiblePlusMinusDemo />,
   'scroll-area/basic': <ScrollAreaBasicDemo />,
   'combobox/basic': <ComboboxBasicDemo />,
   'calendar/basic': <CalendarBasicDemo />,

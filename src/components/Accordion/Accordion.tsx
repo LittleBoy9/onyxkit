@@ -1,30 +1,40 @@
-"use client";
+'use client';
 import * as React from 'react';
 import {
   accordionRootVariants,
-  accordionItemStyles,
+  accordionItemVariants,
   accordionTriggerStyles,
   accordionContentStyles,
   accordionInnerStyles,
+  contentClipBase,
+  iconBase,
   type AccordionVariant,
 } from './Accordion.styles';
+export type { AccordionVariant } from './Accordion.styles';
 import { cn } from '../../utils/cn';
+import { DisclosureIcon, type DisclosureIconKind } from '../../utils/DisclosureIcon';
+export type { DisclosureIconKind } from '../../utils/DisclosureIcon';
 import type { SlotClassNames } from '../../utils/slots';
 
 export type AccordionSlot = 'base';
 export type AccordionItemSlot = 'base';
-export type AccordionTriggerSlot = 'base' | 'icon';
+export type AccordionTriggerSlot = 'base' | 'heading' | 'icon' | 'label';
 export type AccordionContentSlot = 'base' | 'inner';
 
-export interface AccordionProps {
+export interface AccordionProps extends React.HTMLAttributes<HTMLDivElement> {
   type?: 'single' | 'multiple';
   collapsible?: boolean;
   value?: string | string[];
   defaultValue?: string | string[];
   onValueChange?: (value: string | string[]) => void;
   variant?: AccordionVariant;
+  /** Marker shown on every trigger. */
+  icon?: DisclosureIconKind;
+  /** Which side the marker sits on. */
+  iconPosition?: 'start' | 'end';
+  /** Heading level wrapping each trigger, per the ARIA accordion pattern. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
   children: React.ReactNode;
-  /** Per-slot class overrides. `base` also merges with `className`. */
   classNames?: SlotClassNames<AccordionSlot>;
 }
 
@@ -32,26 +42,31 @@ interface AccordionContextValue {
   type: 'single' | 'multiple';
   collapsible: boolean;
   value: string[];
+  variant: AccordionVariant;
+  icon: DisclosureIconKind;
+  iconPosition: 'start' | 'end';
+  headingLevel: 2 | 3 | 4 | 5 | 6;
+  baseId: string;
   onItemOpen: (itemValue: string) => void;
   onItemClose: (itemValue: string) => void;
+  /** Roving focus across the triggers, per the ARIA accordion pattern. */
+  onTriggerKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => void;
 }
 
 const AccordionContext = React.createContext<AccordionContextValue | null>(null);
 
 function useAccordion() {
   const context = React.useContext(AccordionContext);
-  if (!context) {
-    throw new Error('Accordion parts must be used within an Accordion');
-  }
+  if (!context) throw new Error('Accordion parts must be used within an Accordion');
   return context;
 }
 
-function normalizeValue(value: string | string[] | undefined): string[] {
-  if (value === undefined) return [];
-  return Array.isArray(value) ? value : [value];
-}
+const ItemContext = React.createContext<{ value: string; disabled: boolean } | null>(null);
 
-export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps & React.HTMLAttributes<HTMLDivElement>>(
+const normalizeValue = (value: string | string[] | undefined): string[] =>
+  value === undefined ? [] : Array.isArray(value) ? value : [value];
+
+export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
   (
     {
       type = 'single',
@@ -59,8 +74,11 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps & React
       value: controlledValue,
       defaultValue,
       onValueChange,
-      children,
       variant = 'default',
+      icon = 'chevron',
+      iconPosition = 'end',
+      headingLevel = 3,
+      children,
       className,
       classNames,
       ...props
@@ -68,43 +86,78 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps & React
     ref
   ) => {
     const isControlled = controlledValue !== undefined;
-    const [internalValue, setInternalValue] = React.useState<string[]>(normalizeValue(defaultValue));
-
+    const [internalValue, setInternalValue] = React.useState<string[]>(
+      normalizeValue(defaultValue)
+    );
     const value = isControlled ? normalizeValue(controlledValue) : internalValue;
+    const baseId = React.useId();
+    const rootRef = React.useRef<HTMLDivElement>(null);
+    React.useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
 
-    const handleItemOpen = (itemValue: string) => {
-      let newValue: string[];
-      if (type === 'single') {
-        newValue = [itemValue];
-      } else {
-        newValue = [...value, itemValue];
-      }
-
-      if (!isControlled) {
-        setInternalValue(newValue);
-      }
-      onValueChange?.(type === 'single' ? newValue[0] || '' : newValue);
+    const emit = (next: string[]) => {
+      if (!isControlled) setInternalValue(next);
+      onValueChange?.(type === 'single' ? (next[0] ?? '') : next);
     };
 
-    const handleItemClose = (itemValue: string) => {
-      let newValue: string[];
-      if (type === 'single') {
-        newValue = collapsible ? [] : value;
-      } else {
-        newValue = value.filter((v) => v !== itemValue);
-      }
+    const onItemOpen = (itemValue: string) =>
+      emit(type === 'single' ? [itemValue] : [...value, itemValue]);
 
-      if (!isControlled) {
-        setInternalValue(newValue);
-      }
-      onValueChange?.(type === 'single' ? newValue[0] || '' : newValue);
+    const onItemClose = (itemValue: string) =>
+      emit(
+        type === 'single'
+          ? collapsible
+            ? []
+            : value
+          : value.filter((v) => v !== itemValue)
+      );
+
+    const onTriggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+      const keys = ['ArrowDown', 'ArrowUp', 'Home', 'End'];
+      if (!keys.includes(event.key)) return;
+
+      const triggers = [
+        ...(rootRef.current?.querySelectorAll<HTMLButtonElement>(
+          '[data-slot="trigger"]:not([disabled])'
+        ) ?? []),
+      ];
+      const index = triggers.indexOf(event.currentTarget);
+      if (index === -1) return;
+
+      event.preventDefault();
+      const next =
+        event.key === 'ArrowDown'
+          ? triggers[(index + 1) % triggers.length]
+          : event.key === 'ArrowUp'
+            ? triggers[(index - 1 + triggers.length) % triggers.length]
+            : event.key === 'Home'
+              ? triggers[0]
+              : triggers[triggers.length - 1];
+      next?.focus();
     };
 
     return (
       <AccordionContext.Provider
-        value={{ type, collapsible, value, onItemOpen: handleItemOpen, onItemClose: handleItemClose }}
+        value={{
+          type,
+          collapsible,
+          value,
+          variant,
+          icon,
+          iconPosition,
+          headingLevel,
+          baseId,
+          onItemOpen,
+          onItemClose,
+          onTriggerKeyDown,
+        }}
       >
-        <div ref={ref} data-slot="base" className={accordionRootVariants({ variant, className: cn(classNames?.base, className) })} {...props}>
+        <div
+          ref={rootRef}
+          data-slot="base"
+          data-variant={variant}
+          className={cn(accordionRootVariants({ variant }), classNames?.base, className)}
+          {...props}
+        >
           {children}
         </div>
       </AccordionContext.Provider>
@@ -116,91 +169,129 @@ Accordion.displayName = 'Accordion';
 export interface AccordionItemProps extends React.HTMLAttributes<HTMLDivElement> {
   value: string;
   disabled?: boolean;
-  /** Per-slot class overrides. `base` also merges with `className`. */
   classNames?: SlotClassNames<AccordionItemSlot>;
 }
 
 export const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
-  ({ value, disabled, children, className, classNames, ...props }, ref) => {
+  ({ value, disabled = false, children, className, classNames, ...props }, ref) => {
+    const { value: open, variant } = useAccordion();
+    const isOpen = open.includes(value);
+
     return (
-      <div ref={ref} data-slot="base" className={accordionItemStyles(cn(classNames?.base, className))} data-value={value} {...props}>
-        {React.Children.map(children, (child) => {
-          if (React.isValidElement(child)) {
-            return React.cloneElement(child as React.ReactElement<{ value?: string; disabled?: boolean }>, { value, disabled });
-          }
-          return child;
-        })}
-      </div>
+      <ItemContext.Provider value={{ value, disabled }}>
+        <div
+          ref={ref}
+          data-slot="item"
+          data-value={value}
+          data-state={isOpen ? 'open' : 'closed'}
+          data-disabled={disabled || undefined}
+          className={cn(accordionItemVariants({ variant }), classNames?.base, className)}
+          {...props}
+        >
+          {children}
+        </div>
+      </ItemContext.Provider>
     );
   }
 );
 AccordionItem.displayName = 'AccordionItem';
 
-interface AccordionTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  value?: string;
-  disabled?: boolean;
-  /** Per-slot class overrides. `base` also merges with `className`. */
+export interface AccordionTriggerProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Overrides the Accordion's marker for this trigger. */
+  icon?: DisclosureIconKind;
   classNames?: SlotClassNames<AccordionTriggerSlot>;
 }
 
 export const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerProps>(
-  ({ value, disabled, children, className, classNames, onClick, ...props }, ref) => {
-    const { value: openValues, onItemOpen, onItemClose } = useAccordion();
-    const isOpen = value !== undefined && openValues.includes(value);
+  ({ icon, children, className, classNames, onClick, onKeyDown, ...props }, ref) => {
+    const ctx = useAccordion();
+    const item = React.useContext(ItemContext);
+    const value = item?.value;
+    const disabled = item?.disabled ?? false;
+    const isOpen = value !== undefined && ctx.value.includes(value);
+
+    const Heading = `h${ctx.headingLevel}` as 'h3';
+    const triggerId = `${ctx.baseId}-trigger-${value ?? ''}`;
+    const panelId = `${ctx.baseId}-panel-${value ?? ''}`;
 
     return (
-      <button
-        ref={ref}
-        type="button"
-        disabled={disabled}
-        data-slot="base"
-        data-state={isOpen ? 'open' : 'closed'}
-        className={accordionTriggerStyles(cn(classNames?.base, className))}
-        onClick={(e) => {
-          if (disabled || value === undefined) return;
-          if (isOpen) {
-            onItemClose(value);
-          } else {
-            onItemOpen(value);
-          }
-          onClick?.(e);
-        }}
-        aria-expanded={isOpen}
-        {...props}
-      >
-        {children}
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 15 15"
-          fill="none"
-          data-slot="icon"
-          className={cn('h-4 w-4 text-veil-text-muted transition-transform duration-200', isOpen && 'rotate-180', classNames?.icon)}
+      // The pattern wants each trigger to be the only content of a heading, so
+      // assistive tech can list the sections.
+      <Heading data-slot="heading" className={cn('m-0', classNames?.heading)}>
+        <button
+          ref={ref}
+          type="button"
+          id={triggerId}
+          disabled={disabled}
+          data-slot="trigger"
+          data-state={isOpen ? 'open' : 'closed'}
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          onClick={(e) => {
+            if (disabled || value === undefined) return;
+            if (isOpen) ctx.onItemClose(value);
+            else ctx.onItemOpen(value);
+            onClick?.(e);
+          }}
+          onKeyDown={(e) => {
+            ctx.onTriggerKeyDown(e);
+            onKeyDown?.(e);
+          }}
+          className={accordionTriggerStyles({
+            iconPosition: ctx.iconPosition,
+            className: cn(classNames?.base, className),
+          })}
+          {...props}
         >
-          <path d="M3.13523 6.15803C3.3241 5.95657 3.64052 5.94637 3.84197 6.13523L7.5 9.56464L11.158 6.13523C11.3595 5.94637 11.6759 5.95657 11.8648 6.15803C12.0536 6.35949 12.0434 6.67591 11.842 6.86477L7.84197 10.6148C7.64964 10.7951 7.35036 10.7951 7.15803 10.6148L3.15803 6.86477C2.95657 6.67591 2.94637 6.35949 3.13523 6.15803Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
-        </svg>
-      </button>
+          <span data-slot="label" className={cn('min-w-0 flex-1', classNames?.label)}>
+            {children}
+          </span>
+          <DisclosureIcon
+            kind={icon ?? ctx.icon}
+            open={isOpen}
+            className={cn(iconBase, classNames?.icon)}
+          />
+        </button>
+      </Heading>
     );
   }
 );
 AccordionTrigger.displayName = 'AccordionTrigger';
 
-interface AccordionContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  value?: string;
-  /** Per-slot class overrides. `base` also merges with `className`. */
+export interface AccordionContentProps extends React.HTMLAttributes<HTMLDivElement> {
   classNames?: SlotClassNames<AccordionContentSlot>;
 }
 
 export const AccordionContent = React.forwardRef<HTMLDivElement, AccordionContentProps>(
-  ({ value, children, className, classNames, ...props }, ref) => {
-    const { value: openValues } = useAccordion();
-    const isOpen = value !== undefined && openValues.includes(value);
+  ({ children, className, classNames, ...props }, ref) => {
+    const ctx = useAccordion();
+    const item = React.useContext(ItemContext);
+    const value = item?.value;
+    const isOpen = value !== undefined && ctx.value.includes(value);
 
-    if (!isOpen) return null;
+    const triggerId = `${ctx.baseId}-trigger-${value ?? ''}`;
+    const panelId = `${ctx.baseId}-panel-${value ?? ''}`;
 
     return (
-      <div ref={ref} data-slot="base" data-state={isOpen ? 'open' : 'closed'} className={accordionContentStyles(cn(classNames?.base, className))} {...props}>
-        <div data-slot="inner" className={cn(accordionInnerStyles(), classNames?.inner)}>{children}</div>
+      <div
+        ref={ref}
+        id={panelId}
+        role="region"
+        aria-labelledby={triggerId}
+        data-slot="content"
+        data-state={isOpen ? 'open' : 'closed'}
+        // Stays mounted so the height can transition; `inert` keeps a collapsed
+        // panel out of the tab order and the accessibility tree.
+        {...(!isOpen ? { inert: '' } : {})}
+        className={accordionContentStyles(isOpen, cn(classNames?.base, className))}
+        {...props}
+      >
+        <div className={contentClipBase}>
+          <div data-slot="inner" className={accordionInnerStyles(classNames?.inner)}>
+            {children}
+          </div>
+        </div>
       </div>
     );
   }

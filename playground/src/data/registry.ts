@@ -1373,6 +1373,10 @@ const [open, setOpen] = useState(false);
     props: [
       { name: 'type', type: "'single' | 'multiple'", default: "'single'", description: 'Expansion mode' },
       { name: 'collapsible', type: 'boolean', default: 'false', description: 'Allow collapsing all (single only)' },
+      { name: 'icon', type: "'chevron' | 'plus' | 'none'", default: "'chevron'", description: 'Marker on every trigger. `plus` morphs into a minus when open.' },
+      { name: 'iconPosition', type: "'start' | 'end'", default: "'end'", description: 'Which side the marker sits on' },
+      { name: 'variant', type: "'default' | 'ghost' | 'separated'", default: "'default'", description: '`separated` gives each item its own card' },
+      { name: 'headingLevel', type: '2 | 3 | 4 | 5 | 6', default: '3', description: 'Heading level wrapping each trigger, per the ARIA accordion pattern' },
       { name: 'defaultValue', type: 'string | string[]', description: 'Default open item(s)' },
       { name: 'value', type: "string | string[]", description: 'Controlled value.' },
       { name: 'onValueChange', type: "(value: string | string[]) => void", description: 'Called with the new value when it changes.' },
@@ -1418,6 +1422,18 @@ const [open, setOpen] = useState(false);
   </AccordionItem>
 </Accordion>`,
       },
+      {
+        id: 'plus-minus',
+        title: "Plus / Minus",
+        description: "Set icon=\"plus\" for a + that morphs into a \u2212 as the section opens. iconPosition=\"start\" moves it before the label so every heading lines up.",
+        code: "<Accordion icon=\"plus\" collapsible>\n  <AccordionItem value=\"a\">\n    <AccordionTrigger>Shipping</AccordionTrigger>\n    <AccordionContent>Free over \u00a350.</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"b\">\n    <AccordionTrigger>Returns</AccordionTrigger>\n    <AccordionContent>30 days, no questions.</AccordionContent>\n  </AccordionItem>\n</Accordion>",
+      },
+      {
+        id: 'separated',
+        title: "Separated",
+        description: "Each section as its own card, which tints as it opens.",
+        code: "<Accordion variant=\"separated\" icon=\"plus\" collapsible defaultValue=\"a\">\n  <AccordionItem value=\"a\">\n    <AccordionTrigger>Billing</AccordionTrigger>\n    <AccordionContent>Cards and invoices.</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"b\">\n    <AccordionTrigger>Members</AccordionTrigger>\n    <AccordionContent>Invite your team.</AccordionContent>\n  </AccordionItem>\n</Accordion>",
+      },
     ],
   },
   {
@@ -1430,6 +1446,10 @@ const [open, setOpen] = useState(false);
       { name: 'open', type: 'boolean', description: 'Controlled state' },
       { name: 'defaultOpen', type: 'boolean', default: 'false', description: 'Default state' },
       { name: 'onOpenChange', type: '(open: boolean) => void', description: 'Change handler' },
+      { name: 'icon', type: "'chevron' | 'plus' | 'none'", default: "'chevron'", description: 'Marker on the trigger. `plus` morphs into a minus when open.' },
+      { name: 'iconPosition', type: "'start' | 'end'", default: "'end'", description: 'Which side the marker sits on' },
+      { name: 'variant', type: "'plain' | 'card'", default: "'plain'", description: '`card` wraps it in a bordered surface that tints when open' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the trigger' },
       { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
       { name: 'classNames', type: "SlotClassNames<CollapsibleSlot>", description: 'Per-slot class overrides. Slots: `base`.' },
     ],
@@ -1445,6 +1465,12 @@ const [open, setOpen] = useState(false);
         title: "Controlled",
         description: "Own the state with open + onOpenChange.",
         code: "const [open, setOpen] = useState(false);\n\n<div className=\"w-full max-w-md space-y-2\">\n  <Collapsible open={open} onOpenChange={setOpen}>\n    <CollapsibleTrigger>Advanced options</CollapsibleTrigger>\n    <CollapsibleContent>\n      <p className=\"text-sm text-veil-text-muted\">Only shown while open.</p>\n    </CollapsibleContent>\n  </Collapsible>\n  <p className=\"text-xs text-veil-text-muted\">open: {String(open)}</p>\n</div>",
+      },
+      {
+        id: 'plus-minus',
+        title: "Plus / Minus",
+        description: "The same marker options as Accordion, in a card that tints when open.",
+        code: "<Collapsible variant=\"card\" icon=\"plus\">\n  <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>\n  <CollapsibleContent>\n    Retry policy, timeouts and logging.\n  </CollapsibleContent>\n</Collapsible>",
       },
     ],
     subComponents: ['CollapsibleTrigger', 'CollapsibleContent'],
