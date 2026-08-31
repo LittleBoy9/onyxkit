@@ -25,7 +25,19 @@ export const CircularProgress = React.forwardRef<HTMLDivElement, CircularProgres
     const offset = circumference - (clamped / 100) * circumference;
 
     return (
-      <div ref={ref} data-slot="base" className={circularProgressStyles(cn(classNames?.base, className))} {...props}>
+      // The linear Progress reports itself as a progressbar; this one carried
+      // no role or value at all, so a screen reader saw an empty box.
+      <div
+        ref={ref}
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(clamped)}
+        aria-valuetext={`${Math.round(clamped)}%`}
+        data-slot="base"
+        className={circularProgressStyles(cn(classNames?.base, className))}
+        {...props}
+      >
         <svg data-slot="svg" width={size} height={size} viewBox={`0 0 ${size} ${size}`} className={cn('-rotate-90', classNames?.svg)}>
           <circle
             cx={size / 2}
