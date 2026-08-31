@@ -2,10 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>veil-ui — React UI Component Library Documentation</title>
-    <meta name="description" content="veil-ui is a lightweight React UI component library built on Tailwind CSS with zero runtime overhead. 36 components, dark-first Midnight Ink design system.">
+    <meta name="description" content="veil-ui is a lightweight React UI component library built on Tailwind CSS with zero runtime overhead. 70 components, dark-first Midnight Iris design system with light mode.">
+    <script>
+      (function() {
+        // Dark-first: default to dark unless the visitor explicitly chose light.
+        var theme = localStorage.getItem('veil-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

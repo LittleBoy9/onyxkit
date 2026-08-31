@@ -56,3 +56,7 @@ Thumbs.db
 # Source images kept outside the package and outside the docs site.
 # The served copy lives in playground/public/.
 /public/
+
+# Python bytecode from the docs generation scripts
+__pycache__/
+*.pyc
