@@ -428,46 +428,105 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
         </div>
       </section>
 
-      {/* ══════════ creator ══════════ */}
-      <section className="border-t border-veil-border-subtle">
-        <div className="veil-reveal mx-auto max-w-3xl px-6 py-16 text-center">
-          <p className="text-[11px] uppercase tracking-wider text-veil-text-muted">Created by</p>
+      {/* ══════════ creator poster ══════════ */}
+      <section className="relative overflow-hidden border-t border-veil-border-subtle">
+        <div className="veil-aurora opacity-60" aria-hidden="true">
+          <span /><span /><span />
+        </div>
+        <div className="veil-grid" aria-hidden="true" />
 
-          <div className="mt-6 flex flex-col items-center gap-4">
-            <span className="relative">
+        <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-24 sm:pb-20 sm:pt-32">
+          {/* masthead rule */}
+          <div className="veil-reveal mb-14 flex items-center gap-4">
+            <span className="text-[11px] font-medium uppercase tracking-[0.32em] text-veil-accent">
+              Creator
+            </span>
+            <span className="h-px flex-1 bg-gradient-to-r from-veil-accent/50 to-transparent" />
+            <span className="font-mono text-[11px] tracking-wider text-veil-text-muted">v0.1.0</span>
+          </div>
+
+          <div className="grid items-center gap-12 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-16">
+            {/* ── portrait ── */}
+            <div className="veil-reveal relative mx-auto w-full max-w-[340px]">
               <span
                 aria-hidden="true"
-                className="absolute -inset-1 rounded-full bg-gradient-to-br from-veil-accent to-veil-accent-secondary opacity-70 blur-[6px]"
+                className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-veil-accent/45 via-veil-accent-secondary/25 to-transparent blur-3xl"
+              />
+              {/* offset accent plate behind the photo */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-3 translate-y-3 rounded-veil-lg border border-veil-accent/40"
               />
               <img
-                src="./creator.png"
+                src="./creator.jpg"
                 alt="Sounak Das"
-                width={96}
-                height={96}
+                width={800}
+                height={800}
                 loading="lazy"
-                className="relative h-24 w-24 rounded-full border border-veil-border object-cover"
+                className="relative aspect-square w-full rounded-veil-lg border border-veil-border object-cover shadow-veil-overlay"
               />
-            </span>
-
-            <div>
-              <p className="text-lg font-semibold tracking-tight text-veil-text-primary">Sounak Das</p>
-              <p className="mt-1 text-[13px] text-veil-text-muted">
-                Designer and engineer behind veil-ui
-              </p>
             </div>
 
-            <div className="flex items-center gap-2">
-              <a
-                href="https://github.com/LittleBoy9"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="veil-glow-border inline-flex items-center gap-2 rounded-veil border border-veil-border px-3 py-1.5 text-[13px] text-veil-text-secondary transition-colors hover:bg-veil-surface hover:text-veil-text-primary"
-              >
-                <svg viewBox="0 0 15 15" className="h-3.5 w-3.5" fill="currentColor">
-                  <path d="M7.5.25a7.25 7.25 0 0 0-2.29 14.13c.36.07.5-.16.5-.35v-1.24c-2.02.44-2.45-.97-2.45-.97-.33-.84-.81-1.06-.81-1.06-.66-.45.05-.44.05-.44.73.05 1.11.75 1.11.75.65 1.11 1.7.79 2.12.6.06-.47.25-.79.46-.97-1.61-.18-3.3-.8-3.3-3.58 0-.79.28-1.44.75-1.94-.08-.18-.33-.91.07-1.89 0 0 .6-.2 1.99.74a6.9 6.9 0 0 1 3.62 0c1.38-.94 1.99-.74 1.99-.74.4.98.15 1.71.07 1.89.47.5.75 1.15.75 1.94 0 2.79-1.7 3.4-3.31 3.58.26.22.49.66.49 1.34v1.98c0 .19.13.42.5.35A7.25 7.25 0 0 0 7.5.25Z" />
-                </svg>
-                GitHub
-              </a>
+            {/* ── quote + name ── */}
+            <div>
+              <blockquote className="veil-reveal relative">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-2 -top-12 select-none font-serif text-[10rem] leading-none text-veil-accent/15 sm:-left-6 sm:text-[14rem]"
+                >
+                  &ldquo;
+                </span>
+                <p className="relative font-serif text-[26px] font-medium italic leading-[1.28] tracking-tight text-veil-text-primary sm:text-[34px] lg:text-[40px]">
+                  Great interfaces don&rsquo;t announce themselves.
+                  <br className="hidden sm:block" />{' '}
+                  <span className="veil-gradient-text">They get out of the way.</span>
+                </p>
+              </blockquote>
+
+              <div className="veil-reveal mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
+                <span className="h-px w-10 bg-veil-accent" />
+                <div>
+                  <p className="text-[22px] font-bold uppercase tracking-tight text-veil-text-primary sm:text-[26px]">
+                    Sounak Das
+                  </p>
+                  <p className="mt-0.5 text-[13px] uppercase tracking-[0.18em] text-veil-text-muted">
+                    Designer &amp; Engineer
+                  </p>
+                </div>
+              </div>
+
+              <div className="veil-reveal mt-8 flex flex-wrap gap-2.5">
+                <a
+                  href="https://github.com/LittleBoy9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="veil-glow-border inline-flex items-center gap-2 rounded-veil border border-veil-border bg-veil-surface/50 px-4 py-2 text-[13px] font-medium text-veil-text-secondary backdrop-blur-sm transition-all duration-veil-base hover:-translate-y-0.5 hover:border-veil-border-strong hover:text-veil-text-primary"
+                >
+                  <svg viewBox="0 0 15 15" className="h-4 w-4" fill="currentColor">
+                    <path d="M7.5.25a7.25 7.25 0 0 0-2.29 14.13c.36.07.5-.16.5-.35v-1.24c-2.02.44-2.45-.97-2.45-.97-.33-.84-.81-1.06-.81-1.06-.66-.45.05-.44.05-.44.73.05 1.11.75 1.11.75.65 1.11 1.7.79 2.12.6.06-.47.25-.79.46-.97-1.61-.18-3.3-.8-3.3-3.58 0-.79.28-1.44.75-1.94-.08-.18-.33-.91.07-1.89 0 0 .6-.2 1.99.74a6.9 6.9 0 0 1 3.62 0c1.38-.94 1.99-.74 1.99-.74.4.98.15 1.71.07 1.89.47.5.75 1.15.75 1.94 0 2.79-1.7 3.4-3.31 3.58.26.22.49.66.49 1.34v1.98c0 .19.13.42.5.35A7.25 7.25 0 0 0 7.5.25Z" />
+                  </svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* ── oversized wordmark ── */}
+          <div className="veil-reveal mt-20 border-t border-veil-border-subtle pt-8">
+            <p
+              aria-hidden="true"
+              className="select-none text-center text-[13vw] font-black uppercase leading-[0.85] tracking-tighter lg:text-[11rem]"
+            >
+              <span className="veil-gradient-text">veil</span>
+              <span className="text-veil-accent">.</span>
+              <span className="veil-gradient-text">ui</span>
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-veil-text-muted">
+              <span>70 Components</span>
+              <span className="text-veil-accent/60">/</span>
+              <span>Zero Runtime CSS</span>
+              <span className="text-veil-accent/60">/</span>
+              <span>MIT</span>
             </div>
           </div>
         </div>
