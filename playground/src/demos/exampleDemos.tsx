@@ -32,6 +32,7 @@ import {
   VideoPlayer,
 } from 'veil-ui';
 import type { DateRange } from 'veil-ui';
+import { VideoSourceStudio } from '../components/VideoSourceStudio';
 import type { DataTableColumn, FileUploadFile } from 'veil-ui';
 
 // ─── Button ───
@@ -2855,6 +2856,7 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   'floating-button/sizes': <FloatingButtonSizesDemo />,
   'floating-button/badge': <FloatingButtonBadgeDemo />,
   'floating-button/speed-dial': <FloatingButtonSpeedDialDemo />,
+  'video-player/try-your-own': <VideoSourceStudio />,
   'video-player/basic': <VideoPlayerBasicDemo />,
   'video-player/minimal': <VideoPlayerMinimalDemo />,
   'video-player/native': <VideoPlayerNativeDemo />,

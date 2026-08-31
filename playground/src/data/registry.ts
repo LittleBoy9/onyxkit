@@ -1836,6 +1836,12 @@ const theme = createTheme({
     ],
     examples: [
       {
+        id: 'try-your-own',
+        title: "Try Any Video",
+        description: "Paste a direct .mp4 or .webm link and drive it with the themed controls, tweaking every prop live. YouTube and Vimeo links are detected and shown in the provider's own player \u2014 they serve adaptive streams rather than a file a <video> element can load, so veil-ui's controls cannot drive them.",
+        code: "<VideoPlayer\n  src={url}\n  aspectRatio=\"16/9\"\n  skipSeconds={10}\n  onPlaybackError={setError}\n/>",
+      },
+      {
         id: 'basic',
         title: "Basic",
         description: "Themed controls over a standard video element. Keyboard: space or k to play, arrows to seek and change volume, m to mute, f for fullscreen.",
