@@ -1,5 +1,5 @@
 {
-  "name": "veil-ui",
+  "name": "veil-uikit",
   "version": "0.1.0",
   "type": "module",
   "description": "A lightweight React UI component library built on Tailwind CSS with zero runtime overhead.",

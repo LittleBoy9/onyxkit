@@ -1,4 +1,4 @@
-# veil-ui
+# veil-uikit
 
 A lightweight React component library built on Tailwind CSS, with **no CSS-in-JS
 and no runtime style generation** — every style is a static Tailwind class string.
@@ -20,7 +20,7 @@ and no runtime style generation** — every style is a static Tailwind class str
 ## Install
 
 ```bash
-npm install veil-ui
+npm install veil-uikit
 ```
 
 `react`, `react-dom` and `tailwindcss` are peer dependencies you almost
@@ -43,13 +43,13 @@ export default {
 Import the design tokens once, at your app entry:
 
 ```ts
-import 'veil-ui/styles';
+import 'veil-uikit/styles';
 ```
 
 ## Usage
 
 ```tsx
-import { Button, Card, CardHeader, CardContent, Input, Badge } from 'veil-ui';
+import { Button, Card, CardHeader, CardContent, Input, Badge } from 'veil-uikit';
 
 export default function App() {
   return (
@@ -113,7 +113,7 @@ Override them in CSS:
 …or at runtime for a subtree:
 
 ```tsx
-import { ThemeProvider, createTheme } from 'veil-ui';
+import { ThemeProvider, createTheme } from 'veil-uikit';
 
 const theme = createTheme({
   colors: { accent: '#2FA084', danger: '#ef4444' },

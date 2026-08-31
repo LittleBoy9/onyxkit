@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { VideoPlayer, Button, Input, Switch, Badge } from 'veil-ui';
+import { VideoPlayer, Button, Input, Switch, Badge } from 'veil-uikit';
 import { parseVideoSource } from '../utils/videoSource';
 import { HighlightedCode } from './CodeBlock';
 

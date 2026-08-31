@@ -47,8 +47,8 @@ import {
   createTheme,
   FloatingButton,
   VideoPlayer,
-} from 'veil-ui';
-import type { FileUploadFile } from 'veil-ui';
+} from 'veil-uikit';
+import type { FileUploadFile } from 'veil-uikit';
 
 // ─── Tiny inline icons for slot demos ───
 const ico = 'h-4 w-4';
@@ -892,8 +892,8 @@ export function EmptyStateDemo() {
 export function CopyButtonDemo() {
   return (
     <div className="flex items-center gap-3">
-      <code className="rounded-veil bg-veil-surface px-3 py-1.5 text-sm text-veil-text-secondary border border-veil-border-subtle">npm install veil-ui</code>
-      <CopyButton text="npm install veil-ui" />
+      <code className="rounded-veil bg-veil-surface px-3 py-1.5 text-sm text-veil-text-secondary border border-veil-border-subtle">npm install veil-uikit</code>
+      <CopyButton text="npm install veil-uikit" />
     </div>
   );
 }

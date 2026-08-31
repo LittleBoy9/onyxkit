@@ -5,7 +5,7 @@ import { LandingPage } from './components/LandingPage';
 import { ThemeToggle } from './components/ThemeToggle';
 import { registry } from './data/registry';
 import { exampleDemoMap } from './demos/exampleDemos';
-import { ToastProvider } from 'veil-ui';
+import { ToastProvider } from 'veil-uikit';
 import {
   ButtonDemo, BadgeDemo, AvatarDemo, SeparatorDemo, SkeletonDemo, TooltipDemo,
   InputDemo, TextareaDemo, LabelDemo, CheckboxDemo, RadioGroupDemo, SwitchDemo, SliderDemo, OTPInputDemo,
@@ -137,7 +137,7 @@ function DocsApp() {
 
   useEffect(() => {
     if (doc) {
-      document.title = `${doc.name} — veil-ui Documentation`;
+      document.title = `${doc.name} — veil.ui Documentation`;
     }
   }, [doc]);
 
@@ -175,7 +175,7 @@ function DocsApp() {
 
             <div className="flex items-center gap-2">
               <a
-                href="https://github.com/your-org/veil-ui"
+                href="https://github.com/LittleBoy9/veil.ui"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
@@ -203,7 +203,7 @@ function DocsApp() {
         <div className="sticky top-0 z-30 flex items-center justify-end px-6 py-3 border-b border-veil-border-subtle bg-veil-ink/80 backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <a
-              href="https://github.com/your-org/veil-ui"
+              href="https://github.com/LittleBoy9/veil.ui"
               target="_blank"
               rel="noopener noreferrer"
               className="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-veil-border bg-veil-surface text-veil-text-muted hover:text-veil-text-primary hover:bg-veil-surface-elevated transition-colors"

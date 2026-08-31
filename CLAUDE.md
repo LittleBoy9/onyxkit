@@ -1,4 +1,4 @@
-# CLAUDE.md — veil-ui
+# CLAUDE.md — veil.ui
 
 Guidance for Claude Code working in this repository.
 
@@ -10,8 +10,10 @@ Guidance for Claude Code working in this repository.
 
 ## What this project is
 
-**veil-ui** — a lightweight React 18 + TypeScript component library built on
-Tailwind CSS, published to npm as `veil-ui` (currently `0.1.0`, unpublished).
+**veil.ui** — a lightweight React 18 + TypeScript component library built on
+Tailwind CSS, published to npm as `veil-uikit` (currently `0.1.0`).
+> The bare name `veil-ui` is unavailable: npm strips punctuation when checking
+> for near-duplicates, and it collides exactly with the existing `veilui`.
 
 **72 components**, all exported from a single barrel ([src/index.ts](src/index.ts)),
 bundled by Rollup into ESM + CJS + `.d.ts` with `preserveModules: true` (one
@@ -344,7 +346,7 @@ The example code string in `registry.ts` and the JSX in `exampleDemos.tsx` are
 two copies of the same snippet and **can drift** — when you change one, change
 the other. Most existing pairs were generated together from a single source by
 [scripts/docs/gen-examples.py](scripts/docs/gen-examples.py);
-[scripts/docs/fix-imports.py](scripts/docs/fix-imports.py) repairs the `veil-ui`
+[scripts/docs/fix-imports.py](scripts/docs/fix-imports.py) repairs the `veil-uikit`
 import list in `exampleDemos.tsx` after adding demos.
 
 Prop tables are derived from the real TypeScript interfaces via
@@ -432,13 +434,13 @@ when directly in the way.
 
 ### Recently fixed — don't reintroduce
 
-- **`require('veil-ui')` threw for every CommonJS consumer.** The root
+- **`require('veil-uikit')` threw for every CommonJS consumer.** The root
   `package.json` is `"type": "module"`, so Node read `dist/cjs/*.js` as ESM
   (`exports is not defined in ES module scope`). The build now writes
   `dist/cjs/package.json` (`type: commonjs`) and `dist/esm/package.json`
   (`type: module`) as its last step. Both entry points are load-tested.
 - **`clsx` / `tailwind-merge` were `devDependencies`** while `dist/` imports
-  them at runtime, so `npm install veil-ui` produced a package that crashed on
+  them at runtime, so `npm install veil-uikit` produced a package that crashed on
   import unless the consumer knew to install them by hand. They are
   `dependencies` now.
 - **`ThemeProvider` did not re-emit derived tokens** — see the theming section.

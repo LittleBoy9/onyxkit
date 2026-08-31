@@ -1,4 +1,4 @@
-@import 'veil-ui/styles';
+@import 'veil-uikit/styles';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

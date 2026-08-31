@@ -33,10 +33,10 @@ import {
   CardMedia,
   FloatingButton,
   VideoPlayer,
-} from 'veil-ui';
-import type { DateRange } from 'veil-ui';
+} from 'veil-uikit';
+import type { DateRange } from 'veil-uikit';
 import { VideoSourceStudio } from '../components/VideoSourceStudio';
-import type { DataTableColumn, FileUploadFile } from 'veil-ui';
+import type { DataTableColumn, FileUploadFile } from 'veil-uikit';
 
 // ─── Button ───
 
@@ -824,7 +824,7 @@ export function TypographyScaleDemo() {
 
 export function CopyButtonBasicDemo() {
   return (
-      <CopyButton text="npm install veil-ui" />
+      <CopyButton text="npm install veil-uikit" />
   );
 }
 

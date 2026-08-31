@@ -19,7 +19,7 @@ import {
   TabsTrigger,
   TabsContent,
   Spinner,
-} from 'veil-ui';
+} from 'veil-uikit';
 import { registry } from '../data/registry';
 import { ThemeStudio } from './ThemeStudio';
 import { useReveal } from '../hooks/useReveal';
@@ -274,7 +274,7 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
             <Button
               size="lg"
               variant="outline"
-              onClick={() => window.open('https://github.com/your-org/veil-ui', '_blank', 'noopener')}
+              onClick={() => window.open('https://github.com/LittleBoy9/veil.ui', '_blank', 'noopener')}
             >
               <svg viewBox="0 0 15 15" className="mr-2 h-4 w-4" fill="currentColor">
                 <path d="M7.5.25a7.25 7.25 0 0 0-2.29 14.13c.36.07.5-.16.5-.35v-1.24c-2.02.44-2.45-.97-2.45-.97-.33-.84-.81-1.06-.81-1.06-.66-.45.05-.44.05-.44.73.05 1.11.75 1.11.75.65 1.11 1.7.79 2.12.6.06-.47.25-.79.46-.97-1.61-.18-3.3-.8-3.3-3.58 0-.79.28-1.44.75-1.94-.08-.18-.33-.91.07-1.89 0 0 .6-.2 1.99.74a6.9 6.9 0 0 1 3.62 0c1.38-.94 1.99-.74 1.99-.74.4.98.15 1.71.07 1.89.47.5.75 1.15.75 1.94 0 2.79-1.7 3.4-3.31 3.58.26.22.49.66.49 1.34v1.98c0 .19.13.42.5.35A7.25 7.25 0 0 0 7.5.25Z" />
@@ -505,7 +505,7 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
           </p>
           <div className="mt-8 flex flex-col items-center gap-4">
             <code className="rounded-veil border border-veil-border bg-veil-surface px-4 py-2.5 font-mono text-[13px] text-veil-text-secondary">
-              npm install veil-ui
+              npm install veil-uikit
             </code>
             <Button size="lg" onClick={onExplore}>Explore all components</Button>
           </div>
