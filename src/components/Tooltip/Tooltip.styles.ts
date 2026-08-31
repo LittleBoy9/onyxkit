@@ -3,7 +3,11 @@ import { cn } from '../../utils/cn';
 export type TooltipSide = 'top' | 'bottom' | 'left' | 'right';
 
 const base =
-  'absolute z-50 px-2.5 py-1 rounded-veil text-xs font-medium bg-veil-surface-elevated text-veil-text-primary border border-veil-border-strong shadow-lg shadow-veil-overlay-heavy whitespace-nowrap pointer-events-none transition-opacity duration-150';
+  // No positioning here: the component is portalled to <body> and positioned
+  // in viewport coordinates, so it composes `fixed` at the call site. This used
+  // to say `absolute`, which only worked because tailwind-merge let the later
+  // `fixed` win — an easy thing to break by reordering.
+  'z-50 px-2.5 py-1 rounded-veil text-xs font-medium bg-veil-surface-elevated text-veil-text-primary border border-veil-border-strong shadow-lg shadow-veil-overlay-heavy whitespace-nowrap pointer-events-none transition-opacity duration-150';
 
 const sides: Record<TooltipSide, string> = {
   top: 'bottom-full left-1/2 -translate-x-1/2 mb-2',
