@@ -22,7 +22,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "scripts": {
@@ -68,18 +69,27 @@
     "react",
     "ui",
     "components",
+    "component-library",
     "tailwindcss",
     "typescript",
-    "lightweight"
+    "design-system",
+    "accessible",
+    "headless",
+    "dark-mode"
   ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourname/veil-ui.git"
+    "url": "git+https://github.com/LittleBoy9/veil.ui.git"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "tailwind-merge": "^2.3.0"
+  },
+  "author": "Sounak Das (https://github.com/LittleBoy9)",
+  "homepage": "https://littleboy9.github.io/veil.ui/",
+  "bugs": {
+    "url": "https://github.com/LittleBoy9/veil.ui/issues"
   }
 }
