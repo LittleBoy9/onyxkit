@@ -88,8 +88,14 @@ export const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
                     classNames?.dot
                   )}
                 >
+                  {/* inline-flex, not `contents`: a display:contents wrapper has no
+                      box, so classNames.icon silently ignored any sizing or padding
+                      a consumer set on it. The dot still sizes the svg. */}
                   {item.icon && (
-                    <span data-slot="icon" className={cn('contents', classNames?.icon)}>
+                    <span
+                      data-slot="icon"
+                      className={cn('inline-flex items-center justify-center', classNames?.icon)}
+                    >
                       {item.icon}
                     </span>
                   )}
