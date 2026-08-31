@@ -72,7 +72,9 @@ function CommandDialog({
       for (const item of getItems()) item.removeAttribute('data-selected');
       if (el) {
         el.setAttribute('data-selected', 'true');
-        el.scrollIntoView({ block: 'nearest' });
+        // Optional call: scrollIntoView is absent in jsdom and other
+        // non-browser DOMs, and an unguarded call throws through the render.
+        el.scrollIntoView?.({ block: 'nearest' });
       }
     },
     [getItems]
