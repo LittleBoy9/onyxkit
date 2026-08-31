@@ -112,9 +112,11 @@ describe('VideoPlayer', () => {
   });
 
   it('reflects the duration once metadata arrives', () => {
-    render(<VideoPlayer src="/clip.mp4" />);
+    const { container } = render(<VideoPlayer src="/clip.mp4" />);
     emit('loadedmetadata');
-    expect(screen.getByText(/0:00 \/ 2:00/)).toBeInTheDocument();
+    // The duration half sits in its own span so it can drop out on a narrow
+    // player, so assert on the combined text rather than one node.
+    expect(container.querySelector('[data-slot="time"]')?.textContent).toBe('0:00 / 2:00');
   });
 
   it('seeks from the range input', () => {
@@ -141,6 +143,44 @@ describe('VideoPlayer', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Back 5 seconds' }));
     expect(video().currentTime).toBe(20);
+  });
+
+  it('writes the jump length into the skip icons', () => {
+    render(<VideoPlayer src="/clip.mp4" skipSeconds={30} />);
+    expect(screen.getByRole('button', { name: 'Back 30 seconds' })).toHaveTextContent('30');
+    expect(screen.getByRole('button', { name: 'Forward 30 seconds' })).toHaveTextContent('30');
+  });
+
+  it('allows different back and forward amounts', () => {
+    render(<VideoPlayer src="/clip.mp4" skipBackSeconds={10} skipForwardSeconds={5} />);
+    emit('loadedmetadata');
+    video().currentTime = 40;
+
+    fireEvent.click(screen.getByRole('button', { name: 'Forward 5 seconds' }));
+    expect(video().currentTime).toBe(45);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Back 10 seconds' }));
+    expect(video().currentTime).toBe(35);
+  });
+
+  it('flashes the jump on screen and clears it', () => {
+    vi.useFakeTimers();
+    try {
+      render(<VideoPlayer src="/clip.mp4" skipSeconds={10} />);
+      emit('loadedmetadata');
+
+      act(() => {
+        screen.getByRole('button', { name: 'Forward 10 seconds' }).click();
+      });
+      expect(screen.getByText('+10s')).toBeInTheDocument();
+
+      act(() => {
+        vi.advanceTimersByTime(600);
+      });
+      expect(screen.queryByText('+10s')).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('never skips below zero', () => {
@@ -273,6 +313,23 @@ describe('VideoPlayer', () => {
     expect(screen.queryByRole('button', { name: 'Playback speed' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Full screen' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
+  });
+
+  // jsdom cannot evaluate @container, so assert the hooks the CSS keys off.
+  it('marks the controls that drop out on a narrow player', () => {
+    const { container } = render(<VideoPlayer src="/clip.mp4" />);
+    expect(container.querySelector('[data-slot="base"]')).toHaveClass('veil-player');
+    expect(container.querySelectorAll('.veil-player-optional-skip')).toHaveLength(2);
+    expect(container.querySelectorAll('.veil-player-optional-pip')).toHaveLength(1);
+    expect(container.querySelectorAll('.veil-player-optional-duration')).toHaveLength(1);
+  });
+
+  it('keeps a per-slot class override alongside the responsive class', () => {
+    const { container } = render(
+      <VideoPlayer src="/clip.mp4" classNames={{ button: 'custom-btn' }} />
+    );
+    const back = container.querySelector('[aria-label^="Back"]');
+    expect(back).toHaveClass('veil-player-optional-skip', 'custom-btn');
   });
 
   it('renders extra actions in the bar', () => {

@@ -1823,7 +1823,9 @@ const theme = createTheme({
       { name: 'aspectRatio', type: 'string', default: "'16/9'", description: 'Aspect ratio of the frame' },
       { name: 'nativeControls', type: 'boolean', default: 'false', description: "Use the browser's own controls instead of the themed ones" },
       { name: 'playbackRates', type: 'number[]', default: '[0.5, 0.75, 1, 1.25, 1.5, 2]', description: 'Speeds offered in the settings menu' },
-      { name: 'skipSeconds', type: 'number', default: '10', description: 'Seconds skipped by the arrow keys and skip buttons' },
+      { name: 'skipSeconds', type: 'number', default: '10', description: 'Seconds skipped by the arrow keys and skip buttons. The amount is drawn inside the button icons.' },
+      { name: 'skipBackSeconds', type: 'number', description: 'Overrides skipSeconds for the back button only, e.g. back 10 / forward 5' },
+      { name: 'skipForwardSeconds', type: 'number', description: 'Overrides skipSeconds for the forward button only' },
       { name: 'showSkipButtons', type: 'boolean', default: 'true', description: 'Show the skip back/forward buttons' },
       { name: 'showVolume', type: 'boolean', default: 'true', description: 'Show the mute button and volume slider' },
       { name: 'showPip', type: 'boolean', default: 'true', description: 'Show the picture-in-picture button' },
@@ -1846,6 +1848,12 @@ const theme = createTheme({
         title: "Basic",
         description: "Themed controls over a standard video element. Keyboard: space or k to play, arrows to seek and change volume, m to mute, f for fullscreen.",
         code: "<VideoPlayer\n  src=\"/sample.mp4\"\n  poster=\"/sample-poster.jpg\"\n/>",
+      },
+      {
+        id: 'skip',
+        title: "Asymmetric Skip",
+        description: "The jump length is drawn inside each button, and back and forward can differ \u2014 a common pattern is back 10, forward 30 to jump ad breaks.",
+        code: "<VideoPlayer\n  src=\"/sample.mp4\"\n  skipBackSeconds={10}\n  skipForwardSeconds={5}\n/>",
       },
       {
         id: 'minimal',

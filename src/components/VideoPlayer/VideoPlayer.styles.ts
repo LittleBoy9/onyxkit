@@ -1,7 +1,7 @@
 import { cn } from '../../utils/cn';
 
 export const playerBase =
-  'group/player relative isolate overflow-hidden rounded-veil-lg border border-veil-border bg-black text-veil-text-primary focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-veil-ink';
+  'veil-player group/player relative isolate overflow-hidden rounded-veil-lg border border-veil-border bg-black text-veil-text-primary focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-veil-ink';
 
 export const videoBase = 'block h-full w-full bg-black';
 
@@ -12,33 +12,34 @@ export const scrimBase =
   'pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/80 via-black/35 to-transparent transition-opacity duration-veil-base';
 
 export const controlsBase =
-  'absolute inset-x-0 bottom-0 flex flex-col gap-1.5 px-3 pb-2.5 pt-1 transition-all duration-veil-base';
+  'absolute inset-x-0 bottom-0 flex flex-col gap-0.5 px-3 pb-2 pt-1 transition-all duration-veil-base';
 
 export const controlsHiddenBase = 'pointer-events-none translate-y-2 opacity-0';
 
-export const controlRowBase = 'flex items-center gap-1.5';
+export const controlRowBase = 'flex items-center gap-0.5 sm:gap-1';
 
 export const controlButtonBase =
-  'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-veil text-white/85 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/80 disabled:pointer-events-none disabled:opacity-40 [&_svg]:h-[18px] [&_svg]:w-[18px]';
+  'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/80 transition-[background-color,color,transform] duration-150 hover:bg-white/15 hover:text-white active:scale-90 focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/80 disabled:pointer-events-none disabled:opacity-40 [&_svg]:h-[20px] [&_svg]:w-[20px]';
 
 export const bigPlayBase =
   'absolute left-1/2 top-1/2 z-10 inline-flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-veil-accent text-veil-accent-ink shadow-veil-overlay transition-all duration-veil-base hover:scale-105 focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/80 focus-visible:ring-offset-2 focus-visible:ring-offset-black [&_svg]:h-7 [&_svg]:w-7';
 
 /* ─── seek bar ─── */
 
-export const seekBase = 'group/seek relative flex h-4 w-full cursor-pointer items-center';
-export const seekTrackBase = 'relative h-1 w-full overflow-hidden rounded-full bg-white/25';
-export const seekBufferedBase = 'absolute inset-y-0 left-0 bg-white/30';
+export const seekBase = 'group/seek relative flex h-5 w-full cursor-pointer items-center';
+export const seekTrackBase =
+  'relative h-1 w-full overflow-hidden rounded-full bg-white/25 transition-[height] duration-150 group-hover/seek:h-[6px] group-focus-within/seek:h-[6px]';
+export const seekBufferedBase = 'absolute inset-y-0 left-0 bg-white/30 transition-[width] duration-300';
 export const seekProgressBase = 'absolute inset-y-0 left-0 bg-veil-accent';
 
 export const seekThumbBase =
-  'absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-veil-accent opacity-0 shadow transition-opacity group-hover/seek:opacity-100';
+  'absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-veil-accent shadow-veil-overlay ring-2 ring-black/20 transition-transform duration-150 group-hover/seek:scale-100 group-focus-within/seek:scale-100';
 
 /** The real input sits invisible over the track so drag and keyboard both work. */
 export const seekInputBase =
   'absolute inset-0 h-full w-full cursor-pointer appearance-none bg-transparent opacity-0';
 
-export const timeBase = 'shrink-0 px-1 text-[12px] tabular-nums text-white/80';
+export const timeBase = 'shrink-0 select-none px-2 text-[12.5px] font-medium tabular-nums text-white/85';
 
 /* ─── volume ─── */
 

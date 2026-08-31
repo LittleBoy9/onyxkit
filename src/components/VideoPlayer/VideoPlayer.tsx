@@ -55,6 +55,10 @@ export interface VideoPlayerProps
   playbackRates?: number[];
   /** Seconds skipped by the arrow keys and the skip buttons. */
   skipSeconds?: number;
+  /** Overrides `skipSeconds` for the back button only, e.g. back 10 / forward 5. */
+  skipBackSeconds?: number;
+  /** Overrides `skipSeconds` for the forward button only. */
+  skipForwardSeconds?: number;
   showSkipButtons?: boolean;
   showVolume?: boolean;
   showPip?: boolean;
@@ -102,13 +106,7 @@ const I = {
       fill="none"
     />
   ),
-  back: (
-    <path
-      d="M7.5 3.5 4 6l3.5 2.5v-5ZM12 3.5 8.5 6 12 8.5v-5Z"
-      fill="currentColor"
-    />
-  ),
-  forward: <path d="M7.5 3.5 11 6 7.5 8.5v-5ZM3 3.5 6.5 6 3 8.5v-5Z" fill="currentColor" />,
+
   gear: (
     <>
       <circle cx="7.5" cy="7.5" r="2" stroke="currentColor" strokeWidth="1.3" fill="none" />
@@ -154,6 +152,43 @@ const Icon = ({ children }: { children: React.ReactNode }) => (
   </svg>
 );
 
+/**
+ * A circular arrow with the jump length written inside it, so the button says
+ * how far it goes rather than making you guess from a pair of chevrons.
+ * The digits shrink at three characters so `120` still fits the ring.
+ */
+const SkipIcon = ({ seconds, dir }: { seconds: number; dir: 'back' | 'forward' }) => {
+  const label = seconds >= 100 ? String(Math.round(seconds)) : String(seconds);
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d={dir === 'back' ? 'M12 4A8 8 0 1 0 20 12' : 'M12 4A8 8 0 1 1 4 12'}
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <path
+        d={dir === 'back' ? 'M15.2 1.2 12 4l3.2 2.8' : 'M8.8 1.2 12 4 8.8 6.8'}
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <text
+        x="12"
+        y="16.2"
+        textAnchor="middle"
+        fontSize={label.length > 2 ? 8 : 9.5}
+        fontWeight="600"
+        fill="currentColor"
+        stroke="none"
+      >
+        {label}
+      </text>
+    </svg>
+  );
+};
+
 export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
   (
     {
@@ -163,6 +198,8 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
       nativeControls = false,
       playbackRates = [0.5, 0.75, 1, 1.25, 1.5, 2],
       skipSeconds = 10,
+      skipBackSeconds,
+      skipForwardSeconds,
       showSkipButtons = true,
       showVolume = true,
       showPip = true,
@@ -185,6 +222,7 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
     const { state, controls } = useVideoPlayer(videoRef, containerRef);
     const [menuOpen, setMenuOpen] = React.useState(false);
     const [pointerActive, setPointerActive] = React.useState(true);
+    const [skipFlash, setSkipFlash] = React.useState<{ amount: number; at: number } | null>(null);
     const hideTimer = React.useRef<number>();
 
     React.useEffect(() => {
@@ -207,6 +245,12 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
     React.useEffect(() => () => window.clearTimeout(hideTimer.current), []);
 
     React.useEffect(() => {
+      if (!skipFlash) return;
+      const id = window.setTimeout(() => setSkipFlash(null), 550);
+      return () => window.clearTimeout(id);
+    }, [skipFlash]);
+
+    React.useEffect(() => {
       if (!menuOpen) return;
       const close = (e: PointerEvent) => {
         if (!containerRef.current?.contains(e.target as Node)) setMenuOpen(false);
@@ -221,8 +265,8 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
       const handlers: Record<string, () => void> = {
         ' ': controls.toggle,
         k: controls.toggle,
-        ArrowRight: () => controls.skip(skipSeconds),
-        ArrowLeft: () => controls.skip(-skipSeconds),
+        ArrowRight: () => flash(forwardBy),
+        ArrowLeft: () => flash(-backBy),
         ArrowUp: () => controls.setVolume(state.volume + 0.1),
         ArrowDown: () => controls.setVolume(state.volume - 0.1),
         m: controls.toggleMute,
@@ -238,26 +282,38 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
       }
     };
 
+    const backBy = skipBackSeconds ?? skipSeconds;
+    const forwardBy = skipForwardSeconds ?? skipSeconds;
     const progress = state.duration ? state.currentTime / state.duration : 0;
+
+    // Brief "-10s" / "+10s" flash, so a skip is visible on the frame rather
+    // than only in the timestamp.
+    const flash = (amount: number) => {
+      setSkipFlash({ amount, at: Date.now() });
+      controls.skip(amount);
+    };
 
     const button = (
       label: string,
       onClick: () => void,
       children: React.ReactNode,
-      extra?: Record<string, unknown>
-    ) => (
-      <button
-        type="button"
-        data-slot="button"
-        aria-label={label}
-        title={label}
-        onClick={onClick}
-        className={cn(controlButtonBase, classNames?.button)}
-        {...extra}
-      >
-        {children}
-      </button>
-    );
+      extra?: Record<string, unknown> & { className?: string }
+    ) => {
+      const { className: extraClass, ...rest } = extra ?? {};
+      return (
+        <button
+          type="button"
+          data-slot="button"
+          aria-label={label}
+          title={label}
+          onClick={onClick}
+          {...rest}
+          className={cn(controlButtonBase, extraClass, classNames?.button)}
+        >
+          {children}
+        </button>
+      );
+    };
 
     return (
       <div
@@ -290,6 +346,23 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
           className={cn(videoBase, classNames?.video)}
           {...props}
         />
+
+        {skipFlash && (
+          <div
+            key={skipFlash.at}
+            aria-hidden="true"
+            className={cn(
+              'pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/55 px-3 py-1.5 text-sm font-semibold tabular-nums text-white backdrop-blur-sm',
+              // Real utility from modern-animations.css — `animate-veil-fade-in`
+              // is not a Tailwind animation and would emit nothing.
+              'veil-fade-in',
+              skipFlash.amount < 0 ? 'left-[18%]' : 'right-[18%]'
+            )}
+          >
+            {skipFlash.amount < 0 ? '−' : '+'}
+            {Math.abs(skipFlash.amount)}s
+          </div>
+        )}
 
         {state.waiting && !state.error && (
           <div className={spinnerOverlayBase} aria-hidden="true">
@@ -365,12 +438,18 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
 
                 {showSkipButtons && (
                   <>
-                    {button(`Back ${skipSeconds} seconds`, () => controls.skip(-skipSeconds), (
-                      <Icon>{I.back}</Icon>
-                    ))}
-                    {button(`Forward ${skipSeconds} seconds`, () => controls.skip(skipSeconds), (
-                      <Icon>{I.forward}</Icon>
-                    ))}
+                    {button(
+                      `Back ${backBy} seconds`,
+                      () => flash(-backBy),
+                      <SkipIcon seconds={backBy} dir="back" />,
+                      { className: 'veil-player-optional-skip' }
+                    )}
+                    {button(
+                      `Forward ${forwardBy} seconds`,
+                      () => flash(forwardBy),
+                      <SkipIcon seconds={forwardBy} dir="forward" />,
+                      { className: 'veil-player-optional-skip' }
+                    )}
                   </>
                 )}
 
@@ -395,7 +474,11 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
                 )}
 
                 <span data-slot="time" className={cn(timeBase, classNames?.time)}>
-                  {formatTime(state.currentTime)} / {formatTime(state.duration)}
+                  {formatTime(state.currentTime)}
+                  <span className="veil-player-optional-duration">
+                    {' / '}
+                    {formatTime(state.duration)}
+                  </span>
                 </span>
 
                 <span className="flex-1" />
@@ -440,7 +523,9 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
                 )}
 
                 {showPip &&
-                  button('Picture in picture', controls.togglePip, <Icon>{I.pip}</Icon>)}
+                  button('Picture in picture', controls.togglePip, <Icon>{I.pip}</Icon>, {
+                    className: 'veil-player-optional-pip',
+                  })}
 
                 {showFullscreen &&
                   button(

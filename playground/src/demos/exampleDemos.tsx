@@ -2699,6 +2699,20 @@ export function VideoPlayerBasicDemo() {
   );
 }
 
+export function VideoPlayerSkipDemo() {
+  return (
+      <div className="w-full max-w-xl">
+        <VideoPlayer
+          src="./sample.mp4"
+          poster="./sample-poster.jpg"
+          skipBackSeconds={10}
+          skipForwardSeconds={5}
+          autoHideDelay={0}
+        />
+      </div>
+  );
+}
+
 export function VideoPlayerMinimalDemo() {
   return (
       <div className="w-full max-w-xl">
@@ -2858,6 +2872,7 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   'floating-button/speed-dial': <FloatingButtonSpeedDialDemo />,
   'video-player/try-your-own': <VideoSourceStudio />,
   'video-player/basic': <VideoPlayerBasicDemo />,
+  'video-player/skip': <VideoPlayerSkipDemo />,
   'video-player/minimal': <VideoPlayerMinimalDemo />,
   'video-player/native': <VideoPlayerNativeDemo />,
   'date-picker/basic': <DatePickerBasicDemo />,

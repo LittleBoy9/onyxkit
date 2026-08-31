@@ -62,3 +62,35 @@
     .veil-skeleton-shimmer::after { animation: none; }
   }
 }
+
+/**
+ * VideoPlayer control bar responds to the *player's* width, not the viewport —
+ * a 250px player embedded in a wide page has the same problem a phone does, and
+ * a media query cannot see it. Below these widths the row would otherwise
+ * overflow and clip the fullscreen button off the edge.
+ *
+ * Deliberately unlayered, and scoped through `.veil-player` for specificity:
+ * Tailwind emits its utilities unlayered in the consumer's build, and unlayered
+ * rules beat every layered one, so `display: none` inside @layer would lose to
+ * the button's own `inline-flex`.
+ *
+ * Not using the .veil-cq-hide-* utilities because they restore visibility with
+ * `display: revert`, which drops a button back to the user-agent `inline-block`
+ * and breaks the icon centring.
+ */
+.veil-player {
+  container-type: inline-size;
+}
+
+@container (max-width: 28rem) {
+  .veil-player .veil-player-optional-skip {
+    display: none;
+  }
+}
+
+@container (max-width: 22rem) {
+  .veil-player .veil-player-optional-pip,
+  .veil-player .veil-player-optional-duration {
+    display: none;
+  }
+}
