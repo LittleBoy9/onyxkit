@@ -27,13 +27,25 @@ export interface TourProps {
 }
 
 export function Tour({ steps, open, onClose, onComplete }: TourProps) {
+  if (!open || steps.length === 0) return null;
+  // Mounting only while open resets `current` on every open for free.
+  return <TourOverlay steps={steps} onClose={onClose} onComplete={onComplete} />;
+}
+
+function TourOverlay({
+  steps,
+  onClose,
+  onComplete,
+}: {
+  steps: TourStep[];
+  onClose: () => void;
+  onComplete?: () => void;
+}) {
   const [current, setCurrent] = React.useState(0);
   const [rect, setRect] = React.useState<DOMRect | null>(null);
   const [tooltipPos, setTooltipPos] = React.useState({ top: 0, left: 0 });
 
   React.useEffect(() => {
-    if (!open) return;
-
     function updatePosition() {
       const step = steps[current];
       if (!step) return;
@@ -68,11 +80,7 @@ export function Tour({ steps, open, onClose, onComplete }: TourProps) {
       window.removeEventListener('resize', updatePosition);
       window.removeEventListener('scroll', updatePosition, true);
     };
-  }, [open, current, steps]);
-
-  React.useEffect(() => {
-    if (open) setCurrent(0);
-  }, [open]);
+  }, [current, steps]);
 
   const handleNext = () => {
     if (current < steps.length - 1) {
@@ -87,17 +95,16 @@ export function Tour({ steps, open, onClose, onComplete }: TourProps) {
     if (current > 0) setCurrent((c) => c - 1);
   };
 
-  if (!open || steps.length === 0) return null;
-
   const step = steps[current];
 
   return createPortal(
-    <div className="fixed inset-0 z-50">
+    <div data-slot="base" className="fixed inset-0 z-50">
       {/* Dark overlay with spotlight cutout */}
-      <div className={tourOverlayStyles()}>
+      <div data-slot="overlay" className={tourOverlayStyles()}>
         {rect && (
           <div
-            className="absolute border-2 border-veil-accent/50 rounded-veil-lg shadow-[0_0_0_9999px_rgba(0,0,0,0.5)] transition-all duration-300"
+            data-slot="spotlight"
+            className="absolute border-2 border-veil-accent/50 rounded-veil-lg shadow-[0_0_0_9999px_var(--veil-overlay)] transition-all duration-300"
             style={{
               top: rect.top - 4,
               left: rect.left - 4,
@@ -110,14 +117,16 @@ export function Tour({ steps, open, onClose, onComplete }: TourProps) {
 
       {/* Tooltip */}
       <div
+        data-slot="popover"
         className={tourTooltipStyles()}
         style={{ position: 'fixed', top: tooltipPos.top, left: tooltipPos.left }}
       >
-        <div className={tourHeaderStyles()}>
-          <h4 className={tourTitleStyles()}>{step.title}</h4>
+        <div data-slot="header" className={tourHeaderStyles()}>
+          <h4 data-slot="title" className={tourTitleStyles()}>{step.title}</h4>
           <button
             type="button"
             onClick={onClose}
+            data-slot="close"
             className="inline-flex h-6 w-6 items-center justify-center rounded-veil text-veil-text-muted hover:text-veil-text-secondary"
             aria-label="Close tour"
           >
@@ -126,12 +135,12 @@ export function Tour({ steps, open, onClose, onComplete }: TourProps) {
             </svg>
           </button>
         </div>
-        <p className={tourDescriptionStyles()}>{step.description}</p>
-        <div className={tourFooterStyles()}>
-          <span className={tourStepStyles()}>
+        <p data-slot="description" className={tourDescriptionStyles()}>{step.description}</p>
+        <div data-slot="footer" className={tourFooterStyles()}>
+          <span data-slot="step" className={tourStepStyles()}>
             {current + 1} of {steps.length}
           </span>
-          <div className={tourNavStyles()}>
+          <div data-slot="nav" className={tourNavStyles()}>
             {current > 0 && (
               <button type="button" className={tourButtonStyles('secondary')} onClick={handlePrev}>
                 Back

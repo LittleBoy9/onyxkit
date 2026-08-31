@@ -3,7 +3,7 @@ import { cn } from '../../utils/cn';
 export type SelectSize = 'sm' | 'md' | 'lg';
 
 const base =
-  'flex w-full appearance-none rounded-veil border bg-[#141416] px-3 py-2 text-sm text-veil-text-primary focus:outline-none focus:ring-[1.5px] focus:ring-veil-accent/60 focus:border-veil-accent/30 disabled:cursor-not-allowed disabled:opacity-40 transition-all duration-150';
+  'flex w-full appearance-none rounded-veil border bg-veil-surface/50 px-3 py-2 text-sm text-veil-text-primary focus:outline-none focus:ring-[1.5px] focus:ring-veil-accent/60 focus:border-veil-accent/30 disabled:cursor-not-allowed disabled:opacity-40 transition-all duration-150';
 
 const sizes: Record<SelectSize, string> = {
   sm: 'h-8 text-xs',

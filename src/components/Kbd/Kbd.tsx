@@ -8,7 +8,7 @@ export interface KbdProps extends React.HTMLAttributes<HTMLElement> {
 export const Kbd = React.forwardRef<HTMLElement, KbdProps>(
   ({ size = 'md', children, className, ...props }, ref) => {
     return (
-      <kbd ref={ref as React.Ref<HTMLElement>} className={kbdVariants({ size, className })} {...props}>
+      <kbd ref={ref} className={kbdVariants({ size, className })} {...props}>
         {children}
       </kbd>
     );

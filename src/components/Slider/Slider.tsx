@@ -2,6 +2,9 @@
 import * as React from 'react';
 import { sliderTrackVariants, sliderRangeVariants, sliderThumbBase, wrapperBase, type SliderOrientation } from './Slider.styles';
 import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type SliderSlot = 'base' | 'track' | 'range' | 'thumb' | 'input';
 
 export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange'> {
   value?: number;
@@ -11,6 +14,8 @@ export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputEle
   step?: number;
   onValueChange?: (value: number) => void;
   orientation?: SliderOrientation;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<SliderSlot>;
 }
 
 export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
@@ -24,6 +29,7 @@ export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
       onValueChange,
       orientation = 'horizontal',
       className,
+      classNames,
       disabled,
       ...props
     },
@@ -44,14 +50,32 @@ export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
       onValueChange?.(newValue);
     };
 
+    const isVertical = orientation === 'vertical';
+
     return (
-      <div className={cn(wrapperBase, orientation === 'vertical' && 'h-32 flex-col', className)}>
-        <div className={sliderTrackVariants({ orientation })}>
+      <div
+        data-slot="base"
+        className={cn(wrapperBase, isVertical && 'h-32 flex-col', classNames?.base, className)}
+      >
+        <div data-slot="track" className={cn(sliderTrackVariants({ orientation }), classNames?.track)}>
           <div
-            className={sliderRangeVariants({ orientation })}
-            style={orientation === 'horizontal' ? { width: `${percentage}%` } : { height: `${percentage}%` }}
+            data-slot="range"
+            className={cn(sliderRangeVariants({ orientation }), classNames?.range)}
+            style={isVertical ? { height: `${percentage}%` } : { width: `${percentage}%` }}
           />
         </div>
+        <div
+          data-slot="thumb"
+          className={cn(sliderThumbBase, 'pointer-events-none', disabled && 'opacity-40', classNames?.thumb)}
+          style={
+            isVertical
+              ? { position: 'absolute', bottom: `${percentage}%`, transform: 'translateY(50%)' }
+              : { position: 'absolute', left: `${percentage}%`, transform: 'translateX(-50%)' }
+          }
+          aria-hidden="true"
+        />
+        {/* The real control sits invisibly on top of the track so pointer drags,
+            keyboard steps and assistive tech all hit the same element. */}
         <input
           ref={ref}
           type="range"
@@ -61,17 +85,13 @@ export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
           value={value}
           onChange={handleChange}
           disabled={disabled}
-          className="sr-only"
+          data-slot="input"
+          className={cn(
+            'absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed',
+            isVertical && '[writing-mode:vertical-lr] [direction:rtl]',
+            classNames?.input
+          )}
           {...props}
-        />
-        <div
-          className={sliderThumbBase}
-          style={
-            orientation === 'horizontal'
-              ? { position: 'absolute', left: `${percentage}%`, transform: 'translateX(-50%)' }
-              : { position: 'absolute', bottom: `${percentage}%`, transform: 'translateY(50%)' }
-          }
-          aria-hidden="true"
         />
       </div>
     );

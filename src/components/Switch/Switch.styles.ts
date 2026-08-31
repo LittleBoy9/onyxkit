@@ -1,7 +1,13 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
+/**
+ * The track is a <label> bound to the visually hidden input, so clicking it
+ * toggles. Focus and disabled styling therefore have to come from the input via
+ * `peer-*` — `focus-visible:`/`disabled:` on the track itself never fire,
+ * because the track is not the focusable or disableable element.
+ */
 export const switchTrackVariants = cva(
-  'peer inline-flex shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-veil-ink disabled:cursor-not-allowed disabled:opacity-40',
+  'inline-flex shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 peer-focus-visible:ring-[1.5px] peer-focus-visible:ring-veil-accent/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-veil-ink peer-disabled:cursor-not-allowed peer-disabled:opacity-40',
   {
     variants: {
       size: {
@@ -23,7 +29,7 @@ export const switchTrackVariants = cva(
 export type SwitchSize = VariantProps<typeof switchTrackVariants>['size'];
 
 export const switchThumbVariants = cva(
-  'pointer-events-none block rounded-full bg-veil-text-primary shadow-lg ring-0 transition-transform duration-200',
+  'pointer-events-none block rounded-full bg-veil-accent-ink shadow-lg ring-0 transition-transform duration-200',
   {
     variants: {
       size: {

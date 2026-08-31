@@ -3,9 +3,10 @@ import * as React from 'react';
 import { useState, useRef, useEffect, useCallback, cloneElement, isValidElement } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../../utils/cn';
+import { useAnchoredPosition } from '../../utils/useAnchoredPosition';
 
 const popoverBase =
-  'z-50 min-w-[8rem] rounded-veil border border-veil-border bg-veil-surface-elevated p-1 shadow-xl shadow-black/30 text-veil-text-primary outline-none';
+  'z-50 min-w-[8rem] rounded-veil border border-veil-border bg-veil-surface-elevated p-1 shadow-xl shadow-veil-overlay-strong text-veil-text-primary outline-none';
 
 /* ------------------------------------------------------------------ */
 // Context
@@ -13,8 +14,8 @@ const popoverBase =
 interface PopoverContextValue {
   open: boolean;
   setOpen: (v: boolean) => void;
-  triggerRef: React.RefObject<HTMLElement | null>;
-  contentRef: React.RefObject<HTMLDivElement | null>;
+  triggerRef: React.MutableRefObject<HTMLElement | null>;
+  contentRef: React.MutableRefObject<HTMLDivElement | null>;
 }
 
 const PopoverContext = React.createContext<PopoverContextValue | null>(null);
@@ -77,20 +78,22 @@ export function PopoverTrigger({ children, asChild = true }: PopoverTriggerProps
   );
 
   if (asChild && isValidElement(children)) {
+    // invokes it on attach/detach, never during render.
+    // eslint-disable-next-line react-hooks/refs -- ref *callback*; React
     return cloneElement(children, {
       ref: (node: HTMLElement | null) => {
-        (triggerRef as React.MutableRefObject<HTMLElement | null>).current = node;
+        triggerRef.current = node;
       },
       onClick: handleClick,
       'aria-expanded': open,
       'aria-haspopup': true,
-    } as any);
+    } as React.HTMLAttributes<HTMLElement> & React.RefAttributes<HTMLElement>);
   }
 
   return (
     <span
       ref={(node) => {
-        (triggerRef as React.MutableRefObject<HTMLElement | null>).current = node;
+        triggerRef.current = node;
       }}
       onClick={handleClick}
       aria-expanded={open}
@@ -117,6 +120,11 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
 
     useEffect(() => {
       if (open) {
+        // transition: the element must mount first, then flip to its visible state
+        // on the next frame so the CSS transition has a starting value to animate
+        // from. There is no render-time equivalent without @starting-style, whose
+        // browser floor is higher than the rest of the library targets.
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- enter/exit
         setMounted(true);
         const raf = requestAnimationFrame(() => {
           requestAnimationFrame(() => setVisible(true));
@@ -155,36 +163,43 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
       return () => document.removeEventListener('keydown', handleKeyDown);
     }, [open, setOpen]);
 
-    const placementStyles: Record<string, React.CSSProperties> = {
-      top: { bottom: '100%', left: '50%', transform: 'translateX(-50%)', marginBottom: '8px' },
-      bottom: { top: '100%', left: '50%', transform: 'translateX(-50%)', marginTop: '8px' },
-      left: { right: '100%', top: '50%', transform: 'translateY(-50%)', marginRight: '8px' },
-      right: { left: '100%', top: '50%', transform: 'translateY(-50%)', marginLeft: '8px' },
-    };
+    // Viewport coordinates — the content is portalled, so the trigger is not
+    // its offset parent and percentage offsets would resolve against <body>.
+    const position = useAnchoredPosition(triggerRef, contentRef, mounted, {
+      side,
+      align,
+      offset: 8,
+    });
 
-    if (!mounted || !triggerRef.current) return null;
+    if (!mounted) return null;
 
     return createPortal(
       <div
         ref={(node) => {
-          (contentRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
+          contentRef.current = node;
           if (typeof ref === 'function') ref(node);
-          else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+          else if (ref) ref.current = node;
         }}
         role="dialog"
+        data-slot="content"
+        data-side={position?.side ?? side}
         className={cn(
           popoverBase,
-          'absolute transition-all duration-veil-fast',
-          visible ? 'opacity-100 scale-100' : 'opacity-0 scale-95',
+          'fixed transition-opacity duration-veil-fast',
+          visible && position ? 'opacity-100' : 'opacity-0',
           className
         )}
-        style={placementStyles[side]}
+        style={{
+          top: position?.top ?? 0,
+          left: position?.left ?? 0,
+          visibility: position ? 'visible' : 'hidden',
+        }}
         onClick={(e) => e.stopPropagation()}
         {...props}
       >
         {children}
       </div>,
-      triggerRef.current.closest('body') || document.body
+      document.body
     );
   }
 );

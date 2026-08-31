@@ -1,6 +1,11 @@
 "use client";
 import * as React from 'react';
 import { toggleGroupStyles, toggleGroupItemStyles } from './ToggleGroup.styles';
+import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type ToggleGroupSlot = 'base';
+export type ToggleGroupItemSlot = 'base';
 
 export type ToggleGroupType = 'single' | 'multiple';
 export type ToggleGroupSize = 'sm' | 'md' | 'lg';
@@ -14,6 +19,8 @@ export interface ToggleGroupProps {
   disabled?: boolean;
   className?: string;
   children: React.ReactNode;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<ToggleGroupSlot>;
 }
 
 interface ToggleGroupContextValue {
@@ -42,6 +49,7 @@ export function ToggleGroup({
   size = 'md',
   disabled = false,
   className,
+  classNames,
   children,
 }: ToggleGroupProps) {
   const isControlled = controlledValue !== undefined;
@@ -52,13 +60,17 @@ export function ToggleGroup({
     : [];
   const [internalValue, setInternalValue] = React.useState<string[]>(initialValue);
 
-  const value = isControlled
-    ? Array.isArray(controlledValue)
-      ? controlledValue
-      : controlledValue
-      ? [controlledValue]
-      : []
-    : internalValue;
+  const value = React.useMemo(
+    () =>
+      isControlled
+        ? Array.isArray(controlledValue)
+          ? controlledValue
+          : controlledValue
+          ? [controlledValue]
+          : []
+        : internalValue,
+    [isControlled, controlledValue, internalValue]
+  );
 
   const handleItemPress = React.useCallback(
     (itemValue: string) => {
@@ -88,7 +100,8 @@ export function ToggleGroup({
     >
       <div
         role="group"
-        className={toggleGroupStyles(className)}
+        data-slot="base"
+        className={toggleGroupStyles(cn(classNames?.base, className))}
         data-disabled={disabled || undefined}
       >
         {children}
@@ -100,10 +113,12 @@ export function ToggleGroup({
 export interface ToggleGroupItemProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   value: string;
   ariaLabel?: string;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<ToggleGroupItemSlot>;
 }
 
 export const ToggleGroupItem = React.forwardRef<HTMLButtonElement, ToggleGroupItemProps>(
-  ({ value, ariaLabel, className, onClick, ...props }, ref) => {
+  ({ value, ariaLabel, className, classNames, onClick, ...props }, ref) => {
     const { value: groupValue, onItemPress, size, disabled } = useToggleGroup();
     const pressed = groupValue.includes(value);
 
@@ -116,7 +131,8 @@ export const ToggleGroupItem = React.forwardRef<HTMLButtonElement, ToggleGroupIt
         aria-label={ariaLabel}
         data-state={pressed ? 'on' : 'off'}
         disabled={disabled}
-        className={toggleGroupItemStyles({ size, className })}
+        data-slot="base"
+        className={toggleGroupItemStyles({ size, className: cn(classNames?.base, className) })}
         onClick={(e) => {
           onItemPress(value);
           onClick?.(e);

@@ -2,6 +2,9 @@
 import * as React from 'react';
 import { otpInputStyles, wrapperBase, separatorBase, type OTPInputSize } from './OTPInput.styles';
 import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type OTPInputSlot = 'base' | 'input' | 'separator';
 
 export interface OTPInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'value' | 'onChange'> {
   length?: number;
@@ -11,18 +14,19 @@ export interface OTPInputProps extends Omit<React.InputHTMLAttributes<HTMLInputE
   onComplete?: (value: string) => void;
   error?: boolean;
   separator?: React.ReactNode;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<OTPInputSlot>;
 }
 
 export const OTPInput = React.forwardRef<HTMLDivElement, OTPInputProps>(
-  ({ length = 6, size = 'md', value = '', onChange, onComplete, error, separator, className, ...props }, ref) => {
+  ({ length = 6, size = 'md', value = '', onChange, onComplete, error, separator, className, classNames, ...props }, ref) => {
     const [internalValue, setInternalValue] = React.useState(value.split(''));
     const inputRefs = React.useRef<(HTMLInputElement | null)[]>([]);
 
+    // Sync only when the *prop* changes. Reading internalValue here (and so
+    // depending on it) would clobber digits the user just typed.
     React.useEffect(() => {
-      const newValue = value.split('');
-      if (JSON.stringify(newValue) !== JSON.stringify(internalValue)) {
-        setInternalValue(newValue);
-      }
+      setInternalValue(value.split(''));
     }, [value]);
 
     const handleChange = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
@@ -83,11 +87,11 @@ export const OTPInput = React.forwardRef<HTMLDivElement, OTPInputProps>(
     };
 
     return (
-      <div ref={ref} className={cn(wrapperBase, className)}>
+      <div ref={ref} data-slot="base" className={cn(wrapperBase, classNames?.base, className)}>
         {Array.from({ length }, (_, i) => (
           <React.Fragment key={i}>
             {separator && i > 0 && (
-              <span className={separatorBase}>{separator}</span>
+              <span data-slot="separator" className={cn(separatorBase, classNames?.separator)}>{separator}</span>
             )}
             <input
               ref={(el) => { inputRefs.current[i] = el; }}
@@ -98,7 +102,8 @@ export const OTPInput = React.forwardRef<HTMLDivElement, OTPInputProps>(
               onChange={(e) => handleChange(i, e)}
               onKeyDown={(e) => handleKeyDown(i, e)}
               onPaste={handlePaste}
-              className={otpInputStyles({ size, error })}
+              data-slot="input"
+              className={cn(otpInputStyles({ size, error }), classNames?.input)}
               aria-label={`Digit ${i + 1}`}
               {...props}
             />

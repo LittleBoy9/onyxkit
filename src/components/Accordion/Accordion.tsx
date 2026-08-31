@@ -9,6 +9,12 @@ import {
   type AccordionVariant,
 } from './Accordion.styles';
 import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type AccordionSlot = 'base';
+export type AccordionItemSlot = 'base';
+export type AccordionTriggerSlot = 'base' | 'icon';
+export type AccordionContentSlot = 'base' | 'inner';
 
 export interface AccordionProps {
   type?: 'single' | 'multiple';
@@ -18,6 +24,8 @@ export interface AccordionProps {
   onValueChange?: (value: string | string[]) => void;
   variant?: AccordionVariant;
   children: React.ReactNode;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<AccordionSlot>;
 }
 
 interface AccordionContextValue {
@@ -54,6 +62,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps & React
       children,
       variant = 'default',
       className,
+      classNames,
       ...props
     },
     ref
@@ -95,7 +104,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps & React
       <AccordionContext.Provider
         value={{ type, collapsible, value, onItemOpen: handleItemOpen, onItemClose: handleItemClose }}
       >
-        <div ref={ref} className={accordionRootVariants({ variant, className })} {...props}>
+        <div ref={ref} data-slot="base" className={accordionRootVariants({ variant, className: cn(classNames?.base, className) })} {...props}>
           {children}
         </div>
       </AccordionContext.Provider>
@@ -107,15 +116,17 @@ Accordion.displayName = 'Accordion';
 export interface AccordionItemProps extends React.HTMLAttributes<HTMLDivElement> {
   value: string;
   disabled?: boolean;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<AccordionItemSlot>;
 }
 
 export const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
-  ({ value, disabled, children, className, ...props }, ref) => {
+  ({ value, disabled, children, className, classNames, ...props }, ref) => {
     return (
-      <div ref={ref} className={accordionItemStyles(className)} data-value={value} {...props}>
+      <div ref={ref} data-slot="base" className={accordionItemStyles(cn(classNames?.base, className))} data-value={value} {...props}>
         {React.Children.map(children, (child) => {
           if (React.isValidElement(child)) {
-            return React.cloneElement(child as React.ReactElement<any>, { value, disabled });
+            return React.cloneElement(child as React.ReactElement<{ value?: string; disabled?: boolean }>, { value, disabled });
           }
           return child;
         })}
@@ -128,10 +139,12 @@ AccordionItem.displayName = 'AccordionItem';
 interface AccordionTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   value?: string;
   disabled?: boolean;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<AccordionTriggerSlot>;
 }
 
 export const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerProps>(
-  ({ value, disabled, children, className, onClick, ...props }, ref) => {
+  ({ value, disabled, children, className, classNames, onClick, ...props }, ref) => {
     const { value: openValues, onItemOpen, onItemClose } = useAccordion();
     const isOpen = value !== undefined && openValues.includes(value);
 
@@ -140,13 +153,15 @@ export const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTri
         ref={ref}
         type="button"
         disabled={disabled}
-        className={accordionTriggerStyles(className)}
+        data-slot="base"
+        data-state={isOpen ? 'open' : 'closed'}
+        className={accordionTriggerStyles(cn(classNames?.base, className))}
         onClick={(e) => {
-          if (disabled) return;
+          if (disabled || value === undefined) return;
           if (isOpen) {
-            onItemClose(value!);
+            onItemClose(value);
           } else {
-            onItemOpen(value!);
+            onItemOpen(value);
           }
           onClick?.(e);
         }}
@@ -159,7 +174,8 @@ export const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTri
           height="15"
           viewBox="0 0 15 15"
           fill="none"
-          className={cn('h-4 w-4 text-veil-text-muted transition-transform duration-200', isOpen && 'rotate-180')}
+          data-slot="icon"
+          className={cn('h-4 w-4 text-veil-text-muted transition-transform duration-200', isOpen && 'rotate-180', classNames?.icon)}
         >
           <path d="M3.13523 6.15803C3.3241 5.95657 3.64052 5.94637 3.84197 6.13523L7.5 9.56464L11.158 6.13523C11.3595 5.94637 11.6759 5.95657 11.8648 6.15803C12.0536 6.35949 12.0434 6.67591 11.842 6.86477L7.84197 10.6148C7.64964 10.7951 7.35036 10.7951 7.15803 10.6148L3.15803 6.86477C2.95657 6.67591 2.94637 6.35949 3.13523 6.15803Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
         </svg>
@@ -171,18 +187,20 @@ AccordionTrigger.displayName = 'AccordionTrigger';
 
 interface AccordionContentProps extends React.HTMLAttributes<HTMLDivElement> {
   value?: string;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<AccordionContentSlot>;
 }
 
 export const AccordionContent = React.forwardRef<HTMLDivElement, AccordionContentProps>(
-  ({ value, children, className, ...props }, ref) => {
+  ({ value, children, className, classNames, ...props }, ref) => {
     const { value: openValues } = useAccordion();
     const isOpen = value !== undefined && openValues.includes(value);
 
     if (!isOpen) return null;
 
     return (
-      <div ref={ref} data-state={isOpen ? 'open' : 'closed'} className={accordionContentStyles(className)} {...props}>
-        <div className={accordionInnerStyles()}>{children}</div>
+      <div ref={ref} data-slot="base" data-state={isOpen ? 'open' : 'closed'} className={accordionContentStyles(cn(classNames?.base, className))} {...props}>
+        <div data-slot="inner" className={cn(accordionInnerStyles(), classNames?.inner)}>{children}</div>
       </div>
     );
   }

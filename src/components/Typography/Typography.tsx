@@ -28,6 +28,10 @@ export interface TextProps extends React.HTMLAttributes<HTMLElement> {
 
 export const Text = React.forwardRef<HTMLElement, TextProps>(
   ({ as: Tag = 'p', size = 'md', className, ...props }, ref) => {
+    // `Tag` is a union of intrinsic elements, so TS demands an *intersection*
+    // of their ref types here — not expressible. `any` is the standard escape
+    // hatch for a polymorphic ref; the public prop type stays precise.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return <Tag ref={ref as React.Ref<any>} className={textStyles({ size, className })} {...props} />;
   }
 );

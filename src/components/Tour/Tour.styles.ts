@@ -1,7 +1,7 @@
 import { cn } from '../../utils/cn';
 
 export const overlayBase =
-  'fixed inset-0 z-50 bg-black/50 backdrop-blur-sm transition-opacity';
+  'fixed inset-0 z-50 bg-veil-overlay backdrop-blur-sm transition-opacity';
 
 export const spotlightBase =
   'absolute z-50 rounded-veil-lg border-2 border-veil-accent/50 shadow-[0_0_0_9999px_rgba(0,0,0,0.5)] transition-all duration-300';
@@ -24,7 +24,7 @@ export const navBase = 'flex items-center gap-2';
 export const buttonBase =
   'inline-flex items-center justify-center rounded-veil px-3 py-1.5 text-xs font-medium transition-colors';
 
-export const buttonPrimary = 'bg-veil-accent text-veil-accent-ink hover:bg-veil-accent/90';
+export const buttonPrimary = 'bg-veil-accent text-veil-accent-ink hover:bg-veil-accent-hover';
 
 export const buttonSecondary = 'border border-veil-border text-veil-text-secondary hover:bg-veil-text-primary/[0.05]';
 

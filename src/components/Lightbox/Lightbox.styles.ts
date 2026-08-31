@@ -1,7 +1,7 @@
 import { cn } from '../../utils/cn';
 
 export const overlayBase =
-  'fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center';
+  'fixed inset-0 z-50 bg-veil-overlay-heavy backdrop-blur-md flex items-center justify-center';
 
 export const imageBase = 'max-h-[85vh] max-w-[90vw] rounded-veil-lg object-contain shadow-2xl';
 

@@ -2,6 +2,12 @@
 import * as React from 'react';
 import { tabsListVariants, tabsTriggerVariants, contentBase, type TabsOrientation } from './Tabs.styles';
 import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type TabsSlot = 'base';
+export type TabsListSlot = 'base';
+export type TabsTriggerSlot = 'base';
+export type TabsContentSlot = 'base';
 
 export interface TabsProps {
   value?: string;
@@ -9,11 +15,14 @@ export interface TabsProps {
   onValueChange?: (value: string) => void;
   orientation?: TabsOrientation;
   children: React.ReactNode;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<TabsSlot>;
 }
 
 interface TabsContextValue {
   value: string;
   onValueChange: (value: string) => void;
+  orientation: TabsOrientation;
 }
 
 const TabsContext = React.createContext<TabsContextValue | null>(null);
@@ -27,7 +36,7 @@ function useTabs() {
 }
 
 export const Tabs = React.forwardRef<HTMLDivElement, TabsProps & React.HTMLAttributes<HTMLDivElement>>(
-  ({ value: controlledValue, defaultValue, onValueChange, orientation = 'horizontal', children, className, ...props }, ref) => {
+  ({ value: controlledValue, defaultValue, onValueChange, orientation = 'horizontal', children, className, classNames, ...props }, ref) => {
     const isControlled = controlledValue !== undefined;
     const [internalValue, setInternalValue] = React.useState(defaultValue || '');
 
@@ -41,8 +50,14 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps & React.HTMLAttri
     };
 
     return (
-      <TabsContext.Provider value={{ value, onValueChange: handleValueChange }}>
-        <div ref={ref} className={cn('w-full', className)} {...props}>
+      <TabsContext.Provider value={{ value, onValueChange: handleValueChange, orientation }}>
+        <div
+          ref={ref}
+          data-slot="base"
+          data-orientation={orientation}
+          className={cn('w-full', orientation === 'vertical' && 'flex gap-4', classNames?.base, className)}
+          {...props}
+        >
           {children}
         </div>
       </TabsContext.Provider>
@@ -52,22 +67,38 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps & React.HTMLAttri
 Tabs.displayName = 'Tabs';
 
 export interface TabsListProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Defaults to the orientation set on the parent `<Tabs>`. */
   orientation?: TabsOrientation;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<TabsListSlot>;
 }
 
 export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
-  ({ orientation = 'horizontal', className, ...props }, ref) => {
-    return <div ref={ref} role="tablist" className={tabsListVariants({ orientation, className })} {...props} />;
+  ({ orientation, className, classNames, ...props }, ref) => {
+    const { orientation: inherited } = useTabs();
+    const resolved = orientation ?? inherited;
+    return (
+      <div
+        ref={ref}
+        role="tablist"
+        data-slot="base"
+        data-orientation={resolved}
+        className={tabsListVariants({ orientation: resolved, className: cn(classNames?.base, className) })}
+        {...props}
+      />
+    );
   }
 );
 TabsList.displayName = 'TabsList';
 
 export interface TabsTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   value: string;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<TabsTriggerSlot>;
 }
 
 export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
-  ({ value, children, className, onClick, ...props }, ref) => {
+  ({ value, children, className, classNames, onClick, ...props }, ref) => {
     const { value: selectedValue, onValueChange } = useTabs();
     const isActive = selectedValue === value;
 
@@ -77,7 +108,9 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
         role="tab"
         type="button"
         aria-selected={isActive}
-        className={tabsTriggerVariants({ active: isActive, className })}
+        data-slot="base"
+        data-state={isActive ? 'active' : 'inactive'}
+        className={tabsTriggerVariants({ active: isActive, className: cn(classNames?.base, className) })}
         onClick={(e) => {
           onValueChange(value);
           onClick?.(e);
@@ -93,17 +126,19 @@ TabsTrigger.displayName = 'TabsTrigger';
 
 export interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement> {
   value: string;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<TabsContentSlot>;
 }
 
 export const TabsContent = React.forwardRef<HTMLDivElement, TabsContentProps>(
-  ({ value, children, className, ...props }, ref) => {
+  ({ value, children, className, classNames, ...props }, ref) => {
     const { value: selectedValue } = useTabs();
     const isActive = selectedValue === value;
 
     if (!isActive) return null;
 
     return (
-      <div ref={ref} role="tabpanel" className={cn(contentBase, className)} {...props}>
+      <div ref={ref} role="tabpanel" data-slot="base" className={cn(contentBase, classNames?.base, className)} {...props}>
         {children}
       </div>
     );

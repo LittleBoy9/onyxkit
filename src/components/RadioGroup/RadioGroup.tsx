@@ -1,6 +1,11 @@
 "use client";
 import * as React from 'react';
 import { radioGroupVariants, radioItemBase, labelBase, wrapperBase, type RadioGroupOrientation } from './RadioGroup.styles';
+import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
+
+export type RadioGroupSlot = 'base';
+export type RadioItemSlot = 'base' | 'control' | 'input' | 'label';
 
 export interface RadioGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   name: string;
@@ -8,10 +13,12 @@ export interface RadioGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   orientation?: RadioGroupOrientation;
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<RadioGroupSlot>;
 }
 
 export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
-  ({ name, value, defaultValue, onValueChange, orientation = 'vertical', className, children, ...props }, ref) => {
+  ({ name, value, defaultValue, onValueChange, orientation = 'vertical', className, classNames, children, ...props }, ref) => {
     const isControlled = value !== undefined;
     const [internalValue, setInternalValue] = React.useState(defaultValue || '');
 
@@ -26,7 +33,7 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
 
     return (
       <RadioGroupContext.Provider value={{ name, selectedValue, onChange: handleChange }}>
-        <div ref={ref} role="radiogroup" className={radioGroupVariants({ orientation, className })} {...props}>
+        <div ref={ref} role="radiogroup" data-slot="base" className={radioGroupVariants({ orientation, className: cn(classNames?.base, className) })} {...props}>
           {children}
         </div>
       </RadioGroupContext.Provider>
@@ -53,19 +60,24 @@ function useRadioGroup() {
 }
 
 export interface RadioItemProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'name'> {
-  label?: string;
+  label?: React.ReactNode;
   value: string;
+  /** Per-slot class overrides. `input` also merges with `className`. */
+  classNames?: SlotClassNames<RadioItemSlot>;
 }
 
 export const RadioItem = React.forwardRef<HTMLInputElement, RadioItemProps>(
-  ({ label, value, className, id, ...props }, ref) => {
+  ({ label, value, className, classNames, id, ...props }, ref) => {
     const { name, selectedValue, onChange } = useRadioGroup();
-    const itemId = id || React.useId();
+    // useId must run unconditionally — `id || useId()` would skip the
+    // hook whenever a consumer supplies an id, changing hook order.
+    const generatedId = React.useId();
+    const itemId = id ?? generatedId;
     const isChecked = selectedValue === value;
 
     return (
-      <div className={wrapperBase}>
-        <div className="relative flex items-center justify-center">
+      <div data-slot="base" className={cn(wrapperBase, classNames?.base)}>
+        <div data-slot="control" className={cn('relative flex items-center justify-center', classNames?.control)}>
           <input
             id={itemId}
             ref={ref}
@@ -74,12 +86,13 @@ export const RadioItem = React.forwardRef<HTMLInputElement, RadioItemProps>(
             value={value}
             checked={isChecked}
             onChange={onChange}
-            className={[radioItemBase, className].filter(Boolean).join(' ')}
+            data-slot="input"
+            className={cn(radioItemBase, classNames?.input, className)}
             {...props}
           />
         </div>
         {label && (
-          <label htmlFor={itemId} className={labelBase}>
+          <label htmlFor={itemId} data-slot="label" className={cn(labelBase, classNames?.label)}>
             {label}
           </label>
         )}

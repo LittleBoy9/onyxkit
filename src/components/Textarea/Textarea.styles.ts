@@ -6,7 +6,7 @@ export interface TextareaStyleProps {
 }
 
 const base =
-  'flex w-full min-h-[80px] rounded-veil border bg-[#141416] px-3 py-2 text-sm text-veil-text-primary placeholder:text-veil-text-placeholder focus:outline-none focus:ring-[1.5px] focus:ring-veil-accent/60 focus:border-veil-accent/30 disabled:cursor-not-allowed disabled:opacity-40 transition-all duration-150 resize-y';
+  'flex w-full min-h-[80px] rounded-veil border bg-veil-surface/50 px-3 py-2 text-sm text-veil-text-primary placeholder:text-veil-text-placeholder focus:outline-none focus:ring-[1.5px] focus:ring-veil-accent/60 focus:border-veil-accent/30 disabled:cursor-not-allowed disabled:opacity-40 transition-all duration-150 resize-y';
 
 const normalBorder = 'border-veil-border-strong';
 const errorBorder = 'border-veil-danger/40 focus:ring-veil-danger/50 focus:border-veil-danger/30';

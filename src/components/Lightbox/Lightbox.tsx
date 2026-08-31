@@ -1,5 +1,7 @@
 "use client";
 import * as React from 'react';
+import type { SlotClassNames } from '../../utils/slots';
+import { cn } from '../../utils/cn';
 import { createPortal } from 'react-dom';
 import {
   lightboxOverlayStyles,
@@ -8,7 +10,11 @@ import {
   lightboxNavStyles,
 } from './Lightbox.styles';
 
+export type LightboxSlot = 'base' | 'close' | 'prev' | 'next' | 'image' | 'counter';
+
 export interface LightboxProps {
+  /** Per-slot class overrides. */
+  classNames?: SlotClassNames<LightboxSlot>;
   open: boolean;
   onClose: () => void;
   images: string[];
@@ -16,21 +22,21 @@ export interface LightboxProps {
   onIndexChange?: (index: number) => void;
 }
 
-export function Lightbox({ open, onClose, images, currentIndex = 0, onIndexChange }: LightboxProps) {
+export function Lightbox({ open, onClose, images, currentIndex = 0, onIndexChange, classNames }: LightboxProps) {
   const [internalIndex, setInternalIndex] = React.useState(currentIndex);
   const index = onIndexChange !== undefined ? currentIndex : internalIndex;
 
-  const goPrev = () => {
+  const goPrev = React.useCallback(() => {
     const next = index > 0 ? index - 1 : images.length - 1;
     if (!onIndexChange) setInternalIndex(next);
     onIndexChange?.(next);
-  };
+  }, [index, images.length, onIndexChange]);
 
-  const goNext = () => {
+  const goNext = React.useCallback(() => {
     const next = index < images.length - 1 ? index + 1 : 0;
     if (!onIndexChange) setInternalIndex(next);
     onIndexChange?.(next);
-  };
+  }, [index, images.length, onIndexChange]);
 
   React.useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -46,15 +52,16 @@ export function Lightbox({ open, onClose, images, currentIndex = 0, onIndexChang
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [open, index, images.length, onClose]);
+  }, [open, onClose, goPrev, goNext]);
 
   if (!open || images.length === 0) return null;
 
   return createPortal(
-    <div className={lightboxOverlayStyles()} onClick={onClose}>
+    <div data-slot="base" className={cn(lightboxOverlayStyles(), classNames?.base)} onClick={onClose}>
       <button
         type="button"
-        className={lightboxCloseStyles()}
+        data-slot="close"
+        className={cn(lightboxCloseStyles(), classNames?.close)}
         onClick={onClose}
         aria-label="Close"
       >
@@ -67,7 +74,8 @@ export function Lightbox({ open, onClose, images, currentIndex = 0, onIndexChang
         <>
           <button
             type="button"
-            className={`${lightboxNavStyles()} left-4`}
+            data-slot="prev"
+            className={cn(lightboxNavStyles(), 'left-4', classNames?.prev)}
             onClick={(e) => { e.stopPropagation(); goPrev(); }}
             aria-label="Previous"
           >
@@ -77,7 +85,8 @@ export function Lightbox({ open, onClose, images, currentIndex = 0, onIndexChang
           </button>
           <button
             type="button"
-            className={`${lightboxNavStyles()} right-4`}
+            data-slot="next"
+            className={cn(lightboxNavStyles(), 'right-4', classNames?.next)}
             onClick={(e) => { e.stopPropagation(); goNext(); }}
             aria-label="Next"
           >
@@ -91,12 +100,13 @@ export function Lightbox({ open, onClose, images, currentIndex = 0, onIndexChang
       <img
         src={images[index]}
         alt=""
-        className={lightboxImageStyles()}
+        data-slot="image"
+        className={cn(lightboxImageStyles(), classNames?.image)}
         onClick={(e) => e.stopPropagation()}
       />
 
       {images.length > 1 && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-veil-text-primary/70">
+        <div data-slot="counter" className={cn('absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-veil-text-primary/70', classNames?.counter)}>
           {index + 1} / {images.length}
         </div>
       )}

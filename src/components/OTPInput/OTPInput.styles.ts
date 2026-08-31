@@ -3,7 +3,7 @@ import { cn } from '../../utils/cn';
 export type OTPInputSize = 'sm' | 'md' | 'lg';
 
 const base =
-  'flex h-full w-full appearance-none rounded-veil border bg-[#141416] text-center text-veil-text-primary placeholder:text-veil-text-placeholder focus:outline-none focus:ring-[1.5px] focus:ring-veil-accent/60 focus:border-veil-accent/30 disabled:cursor-not-allowed disabled:opacity-40 transition-all duration-150';
+  'flex h-full w-full appearance-none rounded-veil border bg-veil-surface/50 text-center text-veil-text-primary placeholder:text-veil-text-placeholder focus:outline-none focus:ring-[1.5px] focus:ring-veil-accent/60 focus:border-veil-accent/30 disabled:cursor-not-allowed disabled:opacity-40 transition-all duration-150';
 
 const sizes: Record<OTPInputSize, string> = {
   sm: 'h-8 w-8 text-sm',

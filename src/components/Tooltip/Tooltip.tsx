@@ -3,9 +3,13 @@ import * as React from 'react';
 import { useState, useRef, useEffect, cloneElement } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../../utils/cn';
+import { useAnchoredPosition } from '../../utils/useAnchoredPosition';
+import type { SlotClassNames } from '../../utils/slots';
 
 const tooltipBase =
-  'z-50 rounded-veil border border-veil-border bg-veil-surface-elevated px-3 py-1.5 text-xs text-veil-text-secondary shadow-lg shadow-black/30';
+  'z-50 rounded-veil border border-veil-border bg-veil-surface-elevated px-3 py-1.5 text-xs text-veil-text-secondary shadow-lg shadow-veil-overlay-strong';
+
+export type TooltipSlot = 'base' | 'content';
 
 export interface TooltipProps {
   children: React.ReactElement;
@@ -14,6 +18,10 @@ export interface TooltipProps {
   side?: 'top' | 'bottom' | 'left' | 'right';
   className?: string;
   delay?: number;
+  /** Gap between trigger and tooltip, in px. */
+  offset?: number;
+  /** Per-slot class overrides. `content` also merges with `className`. */
+  classNames?: SlotClassNames<TooltipSlot>;
 }
 
 export function Tooltip({
@@ -22,7 +30,9 @@ export function Tooltip({
   placement = 'top',
   side,
   className,
+  classNames,
   delay = 200,
+  offset = 6,
 }: TooltipProps) {
   const placementProp = side ?? placement;
   const [open, setOpen] = useState(false);
@@ -34,6 +44,11 @@ export function Tooltip({
 
   useEffect(() => {
     if (open) {
+      // transition: the element must mount first, then flip to its visible state
+      // on the next frame so the CSS transition has a starting value to animate
+      // from. There is no render-time equivalent without @starting-style, whose
+      // browser floor is higher than the rest of the library targets.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- enter/exit
       setMounted(true);
       const raf = requestAnimationFrame(() => {
         requestAnimationFrame(() => setVisible(true));
@@ -46,6 +61,17 @@ export function Tooltip({
     }
   }, [open]);
 
+  useEffect(() => () => {
+    if (delayTimer.current) clearTimeout(delayTimer.current);
+  }, []);
+
+  // Viewport coordinates — the tooltip lives in a portal, so it cannot rely on
+  // the trigger being its offset parent.
+  const position = useAnchoredPosition(triggerRef, tooltipRef, mounted, {
+    side: placementProp,
+    offset,
+  });
+
   const show = () => {
     delayTimer.current = setTimeout(() => setOpen(true), delay);
   };
@@ -54,15 +80,8 @@ export function Tooltip({
     setOpen(false);
   };
 
-  const placementStyles: Record<string, React.CSSProperties> = {
-    top: { bottom: '100%', left: '50%', transform: 'translateX(-50%)', marginBottom: '6px' },
-    bottom: { top: '100%', left: '50%', transform: 'translateX(-50%)', marginTop: '6px' },
-    left: { right: '100%', top: '50%', transform: 'translateY(-50%)', marginRight: '6px' },
-    right: { left: '100%', top: '50%', transform: 'translateY(-50%)', marginLeft: '6px' },
-  };
-
-  const resolvedPlacement = placementProp;
-
+  // React invokes it on attach/detach, never during render.
+  // eslint-disable-next-line react-hooks/refs -- this is a ref *callback*;
   const trigger = cloneElement(children, {
     ref: (node: HTMLElement | null) => {
       triggerRef.current = node;
@@ -71,27 +90,35 @@ export function Tooltip({
     onMouseLeave: hide,
     onFocus: show,
     onBlur: hide,
-  });
+  } as React.Attributes);
 
   return (
-    <span className="relative inline-block">
+    <span data-slot="base" className={cn('relative inline-block', classNames?.base)}>
       {trigger}
       {mounted &&
         createPortal(
           <div
             ref={tooltipRef}
             role="tooltip"
+            data-slot="content"
+            data-side={position?.side ?? placementProp}
             className={cn(
               tooltipBase,
-              'absolute transition-all duration-veil-fast',
-              visible ? 'opacity-100 scale-100' : 'opacity-0 scale-95',
+              'fixed transition-opacity duration-veil-fast',
+              visible && position ? 'opacity-100' : 'opacity-0',
+              classNames?.content,
               className
             )}
-            style={placementStyles[resolvedPlacement]}
+            style={{
+              top: position?.top ?? 0,
+              left: position?.left ?? 0,
+              // Keep it out of the way until measured, so it never flashes at 0,0.
+              visibility: position ? 'visible' : 'hidden',
+            }}
           >
             {content}
           </div>,
-          triggerRef.current?.closest('body') || document.body
+          document.body
         )}
     </span>
   );

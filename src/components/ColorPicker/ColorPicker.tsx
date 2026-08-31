@@ -1,5 +1,7 @@
 "use client";
 import * as React from 'react';
+import { cn } from '../../utils/cn';
+import type { SlotClassNames } from '../../utils/slots';
 import {
   colorPickerStyles,
   colorPickerPreviewStyles,
@@ -11,11 +13,15 @@ const PRESET_COLORS = [
   '#ef4444', '#f97316', '#f59e0b', '#84cc16', '#22c55e',
   '#14b8a6', '#06b6d4', '#0ea5e9', '#3b82f6', '#6366f1',
   '#8b5cf6', '#a855f7', '#d946ef', '#ec4899', '#f43f5e',
-  '#d4a373', '#78716c', '#52525b', '#3f3f46', '#27272a',
+  '#a1a1aa', '#78716c', '#52525b', '#3f3f46', '#27272a',
   '#18181b', '#0f0f11', '#ffffff', '#000000',
 ];
 
+export type ColorPickerSlot = 'base' | 'header' | 'preview' | 'input' | 'swatches' | 'swatch';
+
 export interface ColorPickerProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Per-slot class overrides. `base` also merges with `className`. */
+  classNames?: SlotClassNames<ColorPickerSlot>;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -29,9 +35,10 @@ export const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
   (
     {
       value: controlledValue,
-      defaultValue = '#d4a373',
+      defaultValue = '#6366f1',
       onValueChange,
       className,
+      classNames,
       ...props
     },
     ref
@@ -67,10 +74,11 @@ export const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
     };
 
     return (
-      <div ref={ref} className={colorPickerStyles(className)} {...props}>
-        <div className="flex items-center gap-2 mb-3">
+      <div ref={ref} data-slot="base" className={colorPickerStyles(cn(classNames?.base, className))} {...props}>
+        <div data-slot="header" className={cn('flex items-center gap-2 mb-3', classNames?.header)}>
           <div
-            className={colorPickerPreviewStyles()}
+            data-slot="preview"
+            className={cn(colorPickerPreviewStyles(), classNames?.preview)}
             style={{ backgroundColor: value }}
           />
           <input
@@ -79,15 +87,17 @@ export const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
             onChange={handleInputChange}
             onBlur={handleInputBlur}
             maxLength={7}
-            className={colorPickerHexInputStyles()}
+            data-slot="input"
+            className={cn(colorPickerHexInputStyles(), classNames?.input)}
           />
         </div>
-        <div className="grid grid-cols-6 gap-1.5">
+        <div data-slot="swatches" className={cn('grid grid-cols-6 gap-1.5', classNames?.swatches)}>
           {PRESET_COLORS.map((color) => (
             <button
               key={color}
               type="button"
-              className={colorPickerSwatchStyles({ active: value.toLowerCase() === color.toLowerCase() })}
+              data-slot="swatch"
+              className={cn(colorPickerSwatchStyles({ active: value.toLowerCase() === color.toLowerCase() }), classNames?.swatch)}
               style={{ backgroundColor: color }}
               onClick={() => update(color)}
               aria-label={`Select color ${color}`}
