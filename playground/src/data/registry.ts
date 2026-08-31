@@ -2,6 +2,8 @@ export interface PropDef {
   name: string;
   type: string;
   default?: string;
+  /** True when the prop has no `?` in the component's TypeScript interface. */
+  required?: boolean;
   description: string;
 }
 
@@ -44,8 +46,12 @@ export const registry: ComponentDoc[] = [
     props: [
       { name: 'variant', type: "'default' | 'outline' | 'ghost' | 'destructive'", default: "'default'", description: 'Visual style variant' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: "'md'", description: 'Corner rounding. Each option maps to a --veil-radius-* token, so it follows the theme rather than hardcoding pixels.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable interactions' },
       { name: 'className', type: 'string', description: 'Additional Tailwind classes' },
+      { name: 'startContent', type: "React.ReactNode", description: 'Content rendered before the label (icon, spinner, …).' },
+      { name: 'endContent', type: "React.ReactNode", description: 'Content rendered after the label.' },
+      { name: 'classNames', type: "SlotClassNames<ButtonSlot>", description: 'Per-slot class overrides. Slots: `base`, `startContent`, `endContent`.' },
     ],
     examples: [
       {
@@ -115,6 +121,9 @@ export const registry: ComponentDoc[] = [
     props: [
       { name: 'variant', type: "'default' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Color variant' },
       { name: 'className', type: 'string', description: 'Additional Tailwind classes' },
+      { name: 'startContent', type: "React.ReactNode", description: 'Content rendered before the label (icon, dot, …).' },
+      { name: 'endContent', type: "React.ReactNode", description: 'Content rendered after the label.' },
+      { name: 'classNames', type: "SlotClassNames<BadgeSlot>", description: 'Per-slot class overrides. Slots: `base`, `startContent`, `endContent`.' },
     ],
     examples: [
       {
@@ -156,6 +165,7 @@ export const registry: ComponentDoc[] = [
       { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: 'Avatar size' },
       { name: 'shape', type: "'circle' | 'square'", default: "'circle'", description: 'Avatar shape' },
       { name: 'status', type: "'online' | 'offline' | 'away' | 'busy'", description: 'Status indicator' },
+      { name: 'classNames', type: "SlotClassNames<AvatarSlot>", description: 'Per-slot class overrides. Slots: `base`, `img`, `fallback`, `status`.' },
     ],
     examples: [
       {
@@ -209,6 +219,7 @@ export const registry: ComponentDoc[] = [
     props: [
       { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Divider orientation' },
       { name: 'label', type: 'string', description: 'Optional centered text' },
+      { name: 'classNames', type: "SlotClassNames<SeparatorSlot>", description: 'Per-slot class overrides. Slots: `base`, `line`, `label`.' },
     ],
     examples: [
       {
@@ -246,44 +257,45 @@ export const registry: ComponentDoc[] = [
   {
     id: 'skeleton',
     name: 'Skeleton',
-    description: 'Loading placeholder with pulse animation. Use to reduce perceived loading time and prevent layout shift.',
+    description: 'Loading placeholder that reserves layout space while content arrives. Ships with sensible default dimensions, so a bare <Skeleton /> is visible without any sizing classes.',
     category: 'foundation',
     import: "import { Skeleton } from 'veil-ui';",
     props: [
-      { name: 'shape', type: "'rectangle' | 'circle'", default: "'rectangle'", description: 'Skeleton shape' },
-      { name: 'className', type: 'string', description: 'Set width/height via classes' },
+      { name: 'shape', type: "'text' | 'rectangle' | 'rounded' | 'circle'", default: "'rectangle'", description: 'Preset shape and default size. `circle` is square so it renders as an actual circle.' },
+      { name: 'animation', type: "'pulse' | 'shimmer' | 'none'", default: "'pulse'", description: 'Loading animation. `shimmer` sweeps a highlight across the block; both stop under prefers-reduced-motion.' },
+      { name: 'lines', type: 'number', description: 'Render a stack of text lines instead of one block. The last line is shortened so it reads as a paragraph.' },
+      { name: 'width', type: 'number | string', description: 'Convenience sizing. A number is treated as px.' },
+      { name: 'height', type: 'number | string', description: 'Convenience sizing. A number is treated as px.' },
+      { name: 'classNames', type: 'SlotClassNames<SkeletonSlot>', description: 'Per-slot class overrides. Slots: `base`, `line`.' },
     ],
     examples: [
       {
-        id: 'card-loading',
-        title: 'Card Loading',
-        description: 'A common card skeleton pattern with avatar, title, and content placeholders.',
-        code: `import { Skeleton } from 'veil-ui';
-
-<div className="space-y-3 max-w-sm">
-  <div className="flex items-center gap-3">
-    <Skeleton shape="circle" className="h-10 w-10" />
-    <div className="space-y-2 flex-1">
-      <Skeleton className="h-4 w-1/3" />
-      <Skeleton className="h-3 w-1/2" />
-    </div>
-  </div>
-  <Skeleton className="h-24 w-full" />
-</div>`,
+        id: 'shapes',
+        title: "Shapes",
+        description: "Each shape carries a sensible default size, so a bare Skeleton is visible without any sizing classes.",
+        code: "<div className=\"w-full max-w-sm space-y-4\">\n  <Skeleton shape=\"text\" />\n  <Skeleton shape=\"rectangle\" />\n  <Skeleton shape=\"rounded\" />\n  <Skeleton shape=\"circle\" />\n</div>",
       },
       {
-        id: 'text-loading',
-        title: 'Text Loading',
-        description: 'Paragraph skeletons for content-heavy pages.',
-        code: `<div className="space-y-2 max-w-sm">
-  <Skeleton className="h-4 w-full" />
-  <Skeleton className="h-4 w-[90%]" />
-  <Skeleton className="h-4 w-[80%]" />
-  <Skeleton className="h-4 w-[60%]" />
-</div>`,
+        id: 'lines',
+        title: "Paragraph",
+        description: "Pass lines to stack text placeholders. The last line is shortened so the block reads as a paragraph.",
+        code: "<div className=\"w-full max-w-sm\">\n  <Skeleton lines={4} />\n</div>",
+      },
+      {
+        id: 'animation',
+        title: "Animation",
+        description: "pulse fades the whole block; shimmer sweeps a highlight across it. Both stop under prefers-reduced-motion.",
+        code: "<div className=\"w-full max-w-sm space-y-5\">\n  {(['pulse', 'shimmer', 'none'] as const).map((animation) => (\n    <div key={animation} className=\"space-y-2\">\n      <p className=\"text-xs text-veil-text-muted\">animation=&quot;{animation}&quot;</p>\n      <Skeleton animation={animation} height={48} />\n    </div>\n  ))}\n</div>",
+      },
+      {
+        id: 'card',
+        title: "Card Placeholder",
+        description: "Compose the shapes to mirror the layout you are waiting on, so nothing shifts when the content lands.",
+        code: "<div className=\"w-full max-w-sm space-y-3\">\n  <div className=\"flex items-center gap-3\">\n    <Skeleton shape=\"circle\" />\n    <div className=\"flex-1 space-y-2\">\n      <Skeleton shape=\"text\" width=\"40%\" />\n      <Skeleton shape=\"text\" width=\"60%\" height={12} />\n    </div>\n  </div>\n  <Skeleton shape=\"rounded\" height={96} />\n  <Skeleton lines={2} />\n</div>",
       },
     ],
   },
+
   {
     id: 'tooltip',
     name: 'Tooltip',
@@ -291,10 +303,14 @@ export const registry: ComponentDoc[] = [
     category: 'foundation',
     import: "import { Tooltip } from 'veil-ui';",
     props: [
-      { name: 'content', type: 'ReactNode', description: 'Tooltip content' },
+      { name: 'content', type: 'ReactNode', description: 'Tooltip content', required: true },
       { name: 'side', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'", description: 'Tooltip position' },
       { name: 'delay', type: 'number', default: '200', description: 'Show delay in ms' },
-      { name: 'children', type: 'ReactElement', description: 'Trigger element' },
+      { name: 'children', type: 'ReactElement', description: 'Trigger element', required: true },
+      { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right'", default: "top", description: 'Preferred side to render on; flips automatically if it would overflow the viewport.' },
+      { name: 'className', type: "string", description: 'Additional Tailwind classes for the root element.' },
+      { name: 'offset', type: "number", default: "6", description: 'Gap between trigger and tooltip, in px.' },
+      { name: 'classNames', type: "SlotClassNames<TooltipSlot>", description: 'Per-slot class overrides. Slots: `base`, `content`.' },
     ],
     examples: [
       {
@@ -344,6 +360,10 @@ export const registry: ComponentDoc[] = [
       { name: 'label', type: 'string', description: 'Input label' },
       { name: 'error', type: 'string', description: 'Error message text' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable input' },
+      { name: 'inputSize', type: "'sm' | 'md' | 'lg'", description: 'Field height preset.' },
+      { name: 'startContent', type: "React.ReactNode", description: 'Content rendered inside the field, before the input (icon, prefix, …).' },
+      { name: 'endContent', type: "React.ReactNode", description: 'Content rendered inside the field, after the input (icon, action, …).' },
+      { name: 'classNames', type: "SlotClassNames<InputSlot>", description: 'Per-slot class overrides. Slots: `base`, `input`, `startContent`, `endContent`.' },
     ],
     examples: [
       {
@@ -393,6 +413,7 @@ export const registry: ComponentDoc[] = [
       { name: 'label', type: 'string', description: 'Textarea label' },
       { name: 'error', type: 'string', description: 'Error message text' },
       { name: 'rows', type: 'number', default: '3', description: 'Visible row count' },
+      { name: 'classNames', type: "SlotClassNames<TextareaSlot>", description: 'Per-slot class overrides. Slots: `base`, `label`, `textarea`, `error`.' },
     ],
     examples: [
       {
@@ -429,6 +450,22 @@ export const registry: ComponentDoc[] = [
     props: [
       { name: 'required', type: 'boolean', default: 'false', description: 'Show required asterisk' },
       { name: 'htmlFor', type: 'string', description: 'Target input id' },
+      { name: 'size', type: "LabelSize", description: 'Size preset.' },
+      { name: 'classNames', type: "SlotClassNames<LabelSlot>", description: 'Per-slot class overrides. Slots: `base`, `required`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Pair a label with any control using htmlFor.",
+        code: "<div className=\"w-full max-w-sm space-y-2\">\n  <Label htmlFor=\"email\">Email address</Label>\n  <Input id=\"email\" type=\"email\" placeholder=\"you@example.com\" />\n</div>",
+      },
+      {
+        id: 'required',
+        title: "Required",
+        description: "Set required to append an accent asterisk, hidden from screen readers.",
+        code: "<div className=\"w-full max-w-sm space-y-2\">\n  <Label htmlFor=\"fullname\" required>Full name</Label>\n  <Input id=\"fullname\" placeholder=\"Ada Lovelace\" />\n</div>",
+      },
     ],
   },
   {
@@ -442,6 +479,7 @@ export const registry: ComponentDoc[] = [
       { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Indeterminate state' },
       { name: 'checked', type: 'boolean', description: 'Controlled checked state' },
       { name: 'onChange', type: 'ChangeEventHandler', description: 'Change handler' },
+      { name: 'classNames', type: "SlotClassNames<CheckboxSlot>", description: 'Per-slot class overrides. Slots: `base`, `control`, `input`, `icon`, `label`.' },
     ],
     examples: [
       {
@@ -478,10 +516,32 @@ export const registry: ComponentDoc[] = [
     category: 'forms',
     import: "import { RadioGroup, RadioItem } from 'veil-ui';",
     props: [
-      { name: 'name', type: 'string', description: 'Radio group name' },
+      { name: 'name', type: 'string', description: 'Radio group name', required: true },
       { name: 'value', type: 'string', description: 'Selected value' },
       { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'vertical'", description: 'Layout direction' },
       { name: 'onValueChange', type: '(value: string) => void', description: 'Selection change handler' },
+      { name: 'defaultValue', type: "string", description: 'Initial value when uncontrolled.' },
+      { name: 'classNames', type: "SlotClassNames<RadioGroupSlot>", description: 'Per-slot class overrides. Slots: `base`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A named group of mutually exclusive options.",
+        code: "<RadioGroup name=\"plan\" defaultValue=\"pro\">\n  <RadioItem value=\"free\" label=\"Free\" />\n  <RadioItem value=\"pro\" label=\"Pro\" />\n  <RadioItem value=\"team\" label=\"Team\" />\n</RadioGroup>",
+      },
+      {
+        id: 'horizontal',
+        title: "Horizontal",
+        description: "Set orientation=\"horizontal\" for compact inline choices.",
+        code: "<RadioGroup name=\"size\" defaultValue=\"md\" orientation=\"horizontal\">\n  <RadioItem value=\"sm\" label=\"Small\" />\n  <RadioItem value=\"md\" label=\"Medium\" />\n  <RadioItem value=\"lg\" label=\"Large\" />\n</RadioGroup>",
+      },
+      {
+        id: 'controlled',
+        title: "Controlled",
+        description: "Track the selection with value + onValueChange.",
+        code: "const [plan, setPlan] = useState('pro');\n\n<div className=\"space-y-3\">\n  <RadioGroup name=\"plan-controlled\" value={plan} onValueChange={setPlan}>\n    <RadioItem value=\"free\" label=\"Free\" />\n    <RadioItem value=\"pro\" label=\"Pro\" />\n  </RadioGroup>\n  <p className=\"text-sm text-veil-text-muted\">Selected: {plan}</p>\n</div>",
+      },
     ],
     subComponents: ['RadioItem'],
   },
@@ -497,6 +557,7 @@ export const registry: ComponentDoc[] = [
       { name: 'defaultChecked', type: 'boolean', description: 'Default state' },
       { name: 'onCheckedChange', type: '(checked: boolean) => void', description: 'Change handler' },
       { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Switch size' },
+      { name: 'classNames', type: "SlotClassNames<SwitchSlot>", description: 'Per-slot class overrides. Slots: `base`, `control`, `input`, `track`, `thumb`, `label`.' },
     ],
     examples: [
       {
@@ -544,6 +605,23 @@ export const registry: ComponentDoc[] = [
       { name: 'max', type: 'number', default: '100', description: 'Maximum value' },
       { name: 'step', type: 'number', default: '1', description: 'Step increment' },
       { name: 'onValueChange', type: '(value: number) => void', description: 'Change handler' },
+      { name: 'defaultValue', type: "number", default: "0", description: 'Initial value when uncontrolled.' },
+      { name: 'orientation', type: "SliderOrientation", default: "horizontal", description: 'Layout direction.' },
+      { name: 'classNames', type: "SlotClassNames<SliderSlot>", description: 'Per-slot class overrides. Slots: `base`, `track`, `range`, `thumb`, `input`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Drag the track or use the arrow keys to change the value.",
+        code: "const [value, setValue] = useState(40);\n\n<div className=\"w-full max-w-sm space-y-3\">\n  <Slider value={value} onValueChange={setValue} />\n  <p className=\"text-sm text-veil-text-muted\">Value: {value}</p>\n</div>",
+      },
+      {
+        id: 'range',
+        title: "Min, Max & Step",
+        description: "Constrain the range and snap to increments with step.",
+        code: "const [temp, setTemp] = useState(20);\n\n<div className=\"w-full max-w-sm space-y-3\">\n  <Slider value={temp} onValueChange={setTemp} min={16} max={30} step={0.5} />\n  <p className=\"text-sm text-veil-text-muted\">{temp}\u00b0C</p>\n</div>",
+      },
     ],
   },
   {
@@ -559,6 +637,8 @@ export const registry: ComponentDoc[] = [
       { name: 'onChange', type: '(value: string) => void', description: 'Change handler' },
       { name: 'onComplete', type: '(value: string) => void', description: 'Called when all digits filled' },
       { name: 'separator', type: 'ReactNode', description: 'Digit separator' },
+      { name: 'error', type: "boolean", description: 'Error state — applies danger styling and sets aria-invalid.' },
+      { name: 'classNames', type: "SlotClassNames<OTPInputSlot>", description: 'Per-slot class overrides. Slots: `base`, `input`, `separator`.' },
     ],
     examples: [
       {
@@ -597,6 +677,8 @@ const [val, setVal] = useState('');
     import: "import { Alert, AlertTitle, AlertDescription } from 'veil-ui';",
     props: [
       { name: 'variant', type: "'info' | 'success' | 'warning' | 'error'", default: "'info'", description: 'Alert color theme' },
+      { name: 'icon', type: "React.ReactNode", description: 'Leading icon rendered beside the content.' },
+      { name: 'classNames', type: "SlotClassNames<AlertSlot>", description: 'Per-slot class overrides. Slots: `base`, `icon`, `content`.' },
     ],
     subComponents: ['AlertTitle', 'AlertDescription'],
     examples: [
@@ -646,6 +728,7 @@ const [val, setVal] = useState('');
       { name: 'max', type: 'number', default: '100', description: 'Maximum value' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Bar thickness' },
       { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Indeterminate animation' },
+      { name: 'classNames', type: "SlotClassNames<ProgressSlot>", description: 'Per-slot class overrides. Slots: `base`, `indicator`.' },
     ],
     examples: [
       {
@@ -691,6 +774,24 @@ const [val, setVal] = useState('');
       { name: 'title', type: 'string', description: 'Toast heading' },
       { name: 'description', type: 'string', description: 'Toast body text' },
       { name: 'duration', type: 'number', default: '5000', description: 'Auto-dismiss delay in ms' },
+      { name: 'classNames', type: "SlotClassNames<ToastSlot>", description: 'Per-slot class overrides. Slots: `base`, `row`, `content`, `title`, `description`, `actions`, `action`, `close`.' },
+      { name: 'id', type: "string", required: true, description: 'Element id. Auto-generated when omitted, and linked to the label.' },
+      { name: 'action', type: "React.ReactNode", description: 'Action element rendered alongside the content.' },
+      { name: 'onDismiss', type: "(id: string) => void", description: 'Called when the user dismisses it.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Call addToast from useToast anywhere inside a ToastProvider. Wrap your app once at the root.",
+        code: "const { addToast } = useToast();\n\n<div className=\"flex flex-wrap gap-2\">\n  <Button\n    size=\"sm\"\n    onClick={() => addToast({ title: 'Saved', description: 'Your changes are live.' })}\n  >\n    Show toast\n  </Button>\n  <Button\n    size=\"sm\"\n    variant=\"outline\"\n    onClick={() =>\n      addToast({\n        variant: 'error',\n        title: 'Delete failed',\n        description: 'The project could not be removed.',\n      })\n    }\n  >\n    Error toast\n  </Button>\n</div>",
+      },
+      {
+        id: 'with-action',
+        title: "With Action",
+        description: "Pass an action element to offer an undo or follow-up.",
+        code: "const { addToast } = useToast();\n\n<Button\n  size=\"sm\"\n  variant=\"outline\"\n  onClick={() =>\n    addToast({\n      title: 'Message archived',\n      action: <Button size=\"sm\" variant=\"ghost\">Undo</Button>,\n      duration: 6000,\n    })\n  }\n>\n  Archive with undo\n</Button>",
+      },
     ],
     subComponents: ['ToastProvider', 'useToast'],
   },
@@ -736,10 +837,12 @@ const [val, setVal] = useState('');
     category: 'navigation',
     import: "import { Pagination } from 'veil-ui';",
     props: [
-      { name: 'currentPage', type: 'number', description: 'Active page number' },
-      { name: 'totalPages', type: 'number', description: 'Total page count' },
-      { name: 'onPageChange', type: '(page: number) => void', description: 'Page change handler' },
+      { name: 'currentPage', type: 'number', description: 'Active page number', required: true },
+      { name: 'totalPages', type: 'number', description: 'Total page count', required: true },
+      { name: 'onPageChange', type: '(page: number) => void', description: 'Page change handler', required: true },
       { name: 'siblingCount', type: 'number', default: '1', description: 'Sibling pages shown' },
+      { name: 'showPreviousNext', type: "boolean", description: 'Render the previous/next arrow buttons.' },
+      { name: 'classNames', type: "SlotClassNames<PaginationSlot>", description: 'Per-slot class overrides. Slots: `base`, `item`, `prev`, `next`, `ellipsis`.' },
     ],
     examples: [
       {
@@ -784,6 +887,8 @@ const [page, setPage] = useState(5);
       { name: 'defaultValue', type: 'string', description: 'Default active tab' },
       { name: 'onValueChange', type: '(value: string) => void', description: 'Tab change handler' },
       { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Tab layout' },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+      { name: 'classNames', type: "SlotClassNames<TabsSlot>", description: 'Per-slot class overrides. Slots: `base`.' },
     ],
     subComponents: ['TabsList', 'TabsTrigger', 'TabsContent'],
     examples: [
@@ -843,9 +948,24 @@ const [val, setVal] = useState('account');
     category: 'navigation',
     import: "import { Stepper } from 'veil-ui';",
     props: [
-      { name: 'steps', type: 'Step[]', description: 'Array of step objects' },
-      { name: 'currentStep', type: 'number', description: 'Active step index (0-based)' },
+      { name: 'steps', type: 'Step[]', description: 'Array of step objects', required: true },
+      { name: 'currentStep', type: 'number', description: 'Active step index (0-based)', required: true },
       { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Layout direction' },
+      { name: 'classNames', type: "SlotClassNames<StepperSlot>", description: 'Per-slot class overrides. Slots: `base`, `step`, `indicator`, `content`, `title`, `description`, `connector`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Show progress through a multi-step flow.",
+        code: "<div className=\"w-full\">\n  <Stepper\n    currentStep={1}\n    steps={[\n      { title: 'Account', description: 'Create your login' },\n      { title: 'Profile', description: 'Tell us about you' },\n      { title: 'Billing', description: 'Add a payment method' },\n    ]}\n  />\n</div>",
+      },
+      {
+        id: 'vertical',
+        title: "Vertical",
+        description: "Use orientation=\"vertical\" in narrow columns or sidebars.",
+        code: "<div className=\"w-full max-w-xs\">\n  <Stepper\n    orientation=\"vertical\"\n    currentStep={2}\n    steps={[\n      { title: 'Order placed' },\n      { title: 'Packed' },\n      { title: 'Shipped' },\n      { title: 'Delivered' },\n    ]}\n  />\n</div>",
+      },
     ],
   },
 
@@ -857,9 +977,10 @@ const [val, setVal] = useState('account');
     category: 'overlay',
     import: "import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from 'veil-ui';",
     props: [
-      { name: 'open', type: 'boolean', description: 'Controlled open state' },
-      { name: 'onClose', type: '() => void', description: 'Close handler' },
-      { name: 'children', type: 'ReactNode', description: 'Dialog content' },
+      { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
+      { name: 'onClose', type: '() => void', description: 'Close handler', required: true },
+      { name: 'children', type: 'ReactNode', description: 'Dialog content', required: true },
+      { name: 'classNames', type: "SlotClassNames<DialogSlot>", description: 'Per-slot class overrides. Slots: `base`, `overlay`, `content`.' },
     ],
     subComponents: ['DialogHeader', 'DialogTitle', 'DialogDescription', 'DialogFooter'],
     examples: [
@@ -933,8 +1054,18 @@ const [open, setOpen] = useState(false);
     category: 'overlay',
     import: "import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose } from 'veil-ui';",
     props: [
-      { name: 'open', type: 'boolean', description: 'Controlled open state' },
-      { name: 'onClose', type: '() => void', description: 'Close handler' },
+      { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
+      { name: 'onClose', type: '() => void', description: 'Close handler', required: true },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+      { name: 'classNames', type: "SlotClassNames<SheetSlot>", description: 'Per-slot class overrides. Slots: `base`, `overlay`.' },
+    ],
+    examples: [
+      {
+        id: 'sides',
+        title: "Sides",
+        description: "A panel that slides in from any edge.",
+        code: "const [side, setSide] = useState<'left' | 'right' | 'top' | 'bottom' | null>(null);\n\n<div className=\"flex flex-wrap gap-2\">\n  {(['left', 'right', 'top', 'bottom'] as const).map((s) => (\n    <Button key={s} size=\"sm\" variant=\"outline\" onClick={() => setSide(s)}>\n      {s}\n    </Button>\n  ))}\n  <Sheet open={side !== null} onClose={() => setSide(null)}>\n    <SheetContent side={side ?? 'right'}>\n      <SheetHeader>\n        <SheetTitle>Edit profile</SheetTitle>\n        <SheetDescription>\n          Make changes to your profile here.\n        </SheetDescription>\n      </SheetHeader>\n      <SheetClose>Close</SheetClose>\n    </SheetContent>\n  </Sheet>\n</div>",
+      },
     ],
     subComponents: ['SheetContent', 'SheetHeader', 'SheetTitle', 'SheetDescription', 'SheetFooter', 'SheetClose'],
   },
@@ -948,6 +1079,15 @@ const [open, setOpen] = useState(false);
       { name: 'open', type: 'boolean', description: 'Controlled open state' },
       { name: 'defaultOpen', type: 'boolean', default: 'false', description: 'Default open state' },
       { name: 'onOpenChange', type: '(open: boolean) => void', description: 'Open state change' },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A menu anchored to its trigger, with optional keyboard shortcut hints.",
+        code: "<DropdownMenu>\n  <DropdownMenuTrigger>Options</DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuLabel>My account</DropdownMenuLabel>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem shortcut=\"\u2318P\">Profile</DropdownMenuItem>\n    <DropdownMenuItem shortcut=\"\u2318S\">Settings</DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem disabled>Sign out</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>",
+      },
     ],
     subComponents: ['DropdownMenuTrigger', 'DropdownMenuContent', 'DropdownMenuItem', 'DropdownMenuSeparator', 'DropdownMenuLabel'],
   },
@@ -961,6 +1101,21 @@ const [open, setOpen] = useState(false);
       { name: 'open', type: 'boolean', description: 'Controlled open state' },
       { name: 'defaultOpen', type: 'boolean', default: 'false', description: 'Default open state' },
       { name: 'onOpenChange', type: '(open: boolean) => void', description: 'Open state change' },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Click the trigger to open. Content is portalled and anchored to the trigger, flipping if it would overflow the viewport.",
+        code: "<Popover>\n  <PopoverTrigger>\n    <Button variant=\"outline\">Open popover</Button>\n  </PopoverTrigger>\n  <PopoverContent className=\"w-64 p-4\">\n    <p className=\"text-sm font-medium text-veil-text-primary\">Dimensions</p>\n    <p className=\"mt-1 text-sm text-veil-text-muted\">\n      Set the width and height for the layer.\n    </p>\n  </PopoverContent>\n</Popover>",
+      },
+      {
+        id: 'sides',
+        title: "Sides",
+        description: "Choose a preferred side; it flips automatically when there is not enough room.",
+        code: "<div className=\"flex flex-wrap gap-3\">\n  {(['top', 'bottom', 'left', 'right'] as const).map((side) => (\n    <Popover key={side}>\n      <PopoverTrigger>\n        <Button size=\"sm\" variant=\"outline\">{side}</Button>\n      </PopoverTrigger>\n      <PopoverContent side={side} className=\"px-3 py-2\">\n        <p className=\"text-sm text-veil-text-secondary\">Side: {side}</p>\n      </PopoverContent>\n    </Popover>\n  ))}\n</div>",
+      },
     ],
     subComponents: ['PopoverTrigger', 'PopoverContent'],
   },
@@ -973,19 +1128,18 @@ const [open, setOpen] = useState(false);
     props: [
       { name: 'openDelay', type: 'number', default: '300', description: 'Open delay in ms' },
       { name: 'closeDelay', type: 'number', default: '150', description: 'Close delay in ms' },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+      { name: 'classNames', type: "SlotClassNames<HoverCardSlot>", description: 'Per-slot class overrides. Slots: `base`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Reveals extra detail on hover or focus, after a short delay.",
+        code: "<HoverCard>\n  <HoverCardTrigger>\n    <span className=\"text-veil-accent underline underline-offset-4 cursor-default\">\n      @veil-ui\n    </span>\n  </HoverCardTrigger>\n  <HoverCardContent className=\"w-64\">\n    <div className=\"flex gap-3\">\n      <Avatar name=\"Veil UI\" size=\"md\" />\n      <div>\n        <p className=\"text-sm font-medium text-veil-text-primary\">veil-ui</p>\n        <p className=\"text-xs text-veil-text-muted\">\n          A lightweight React component library.\n        </p>\n      </div>\n    </div>\n  </HoverCardContent>\n</HoverCard>",
+      },
     ],
     subComponents: ['HoverCardTrigger', 'HoverCardContent'],
-  },
-  {
-    id: 'tooltip',
-    name: 'Tooltip',
-    description: 'Simple hover tooltip.',
-    category: 'overlay',
-    import: "import { Tooltip } from 'veil-ui';",
-    props: [
-      { name: 'content', type: 'ReactNode', description: 'Tooltip content' },
-      { name: 'side', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'", description: 'Position' },
-    ],
   },
 
   // Data Display
@@ -997,6 +1151,8 @@ const [open, setOpen] = useState(false);
     import: "import { Card, CardHeader, CardContent, CardFooter } from 'veil-ui';",
     props: [
       { name: 'className', type: 'string', description: 'Additional classes' },
+      { name: 'variant', type: "CardVariant", description: 'Visual style variant.' },
+      { name: 'classNames', type: "SlotClassNames<CardSlot>", description: 'Per-slot class overrides. Slots: `base`.' },
     ],
     subComponents: ['CardHeader', 'CardContent', 'CardFooter'],
     examples: [
@@ -1065,30 +1221,149 @@ const [open, setOpen] = useState(false);
   {
     id: 'data-table',
     name: 'DataTable',
-    description: 'Sortable data table with typed columns.',
+    description: 'A full-featured data grid built on the Table primitives: sorting (single or multi-column), global and per-column filtering, pagination, row selection, expandable rows, column visibility and column resizing — plus loading, empty and footer states.',
     category: 'data-display',
     import: "import { DataTable } from 'veil-ui';",
     props: [
-      { name: 'columns', type: 'DataTableColumn<T>[]', description: 'Column definitions' },
-      { name: 'data', type: 'T[]', description: 'Table data' },
-      { name: 'sortColumn', type: 'string', description: 'Active sort column' },
-      { name: 'sortDirection', type: "'asc' | 'desc'", description: 'Sort direction' },
-      { name: 'onSort', type: '(column: string) => void', description: 'Sort handler' },
+      { name: 'columns', type: 'DataTableColumn<T>[]', required: true, description: 'Column definitions: key, header, cell renderer, accessor, sortable, filterable, align, width, footer.' },
+      { name: 'data', type: 'T[]', required: true, description: 'Row data.' },
+      { name: 'rowKey', type: '(row: T, index: number) => string', description: 'Stable identity per row. Defaults to the array index — set this when using selection or expansion.' },
+      { name: 'sortable', type: 'boolean', default: 'true', description: 'Enable click-to-sort on columns that do not opt out.' },
+      { name: 'multiSort', type: 'boolean', default: 'false', description: 'Stack sorts across columns; a rank badge shows the order.' },
+      { name: 'defaultSort', type: 'SortState[]', description: 'Initial sort when uncontrolled.' },
+      { name: 'sort', type: 'SortState[]', description: 'Controlled sort state.' },
+      { name: 'onSortChange', type: '(sort: SortState[]) => void', description: 'Called with the next sort state.' },
+      { name: 'searchable', type: 'boolean', default: 'false', description: 'Show a global search box in the toolbar.' },
+      { name: 'columnFilters', type: 'boolean', default: 'false', description: 'Render a filter input under each filterable column header.' },
+      { name: 'paginated', type: 'boolean', default: 'false', description: 'Enable the pagination bar.' },
+      { name: 'pageSize', type: 'number', default: '10', description: 'Rows per page.' },
+      { name: 'pageSizeOptions', type: 'number[]', default: '[5, 10, 25, 50]', description: 'Choices in the rows-per-page selector.' },
+      { name: 'selectionMode', type: "'none' | 'single' | 'multiple'", default: "'none'", description: 'Row selection behaviour. Multiple adds a select-all checkbox with an indeterminate state.' },
+      { name: 'selectedKeys', type: 'string[]', description: 'Controlled selection.' },
+      { name: 'onSelectionChange', type: '(keys: string[]) => void', description: 'Called with the next selected row keys.' },
+      { name: 'expandedContent', type: '(row: T) => ReactNode', description: 'Renders a detail row beneath each row and adds an expander column.' },
+      { name: 'columnVisibility', type: 'boolean', default: 'false', description: 'Show a Columns menu for toggling column visibility.' },
+      { name: 'resizableColumns', type: 'boolean', default: 'false', description: 'Drag column edges to resize.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Row density.' },
+      { name: 'striped', type: 'boolean', default: 'false', description: 'Zebra striping.' },
+      { name: 'gridlines', type: 'boolean', default: 'false', description: 'Vertical gridlines.' },
+      { name: 'stickyHeader', type: 'boolean', default: 'false', description: 'Pin the header while the body scrolls.' },
+      { name: 'maxHeight', type: 'number | string', description: 'Scroll container height.' },
+      { name: 'loading', type: 'boolean', default: 'false', description: 'Render shimmering skeleton rows.' },
+      { name: 'emptyMessage', type: 'ReactNode', default: "'No results.'", description: 'Shown when there are no rows.' },
+      { name: 'showFooter', type: 'boolean', default: 'false', description: 'Render a footer row from each column footer.' },
+      { name: 'onRowClick', type: '(row: T, index: number) => void', description: 'Row click handler; also sets a pointer cursor.' },
+      { name: 'classNames', type: 'SlotClassNames<DataTableSlot>', description: 'Per-slot class overrides. Slots: `base`, `toolbar`, `search`, `table`, `thead`, `headerRow`, `th`, `tbody`, `row`, `cell`, `tfoot`, `empty`, `pagination`, `expandedRow`.' },
+    ],
+    examples: [
+      {
+        id: 'sorting',
+        title: "Sorting",
+        description: "Click a header to sort; click again to reverse, a third time to clear. Set multiSort to stack columns \u2014 a rank badge shows the order.",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows}\n  rowKey={(r) => r.id}\n  multiSort\n  defaultSort={[{ key: 'status', direction: 'asc' }]}\n/>",
+      },
+      {
+        id: 'search-and-filters',
+        title: "Search & Column Filters",
+        description: "A global search across every column, plus per-column filter inputs.",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows}\n  rowKey={(r) => r.id}\n  searchable\n  columnFilters\n  searchPlaceholder=\"Search packages\u2026\"\n/>",
+      },
+      {
+        id: 'pagination',
+        title: "Pagination",
+        description: "A pagination bar with a rows-per-page selector and a live result range.",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows}\n  rowKey={(r) => r.id}\n  paginated\n  pageSize={3}\n  pageSizeOptions={[3, 5, 10]}\n/>",
+      },
+      {
+        id: 'selection',
+        title: "Row Selection",
+        description: "Checkbox selection with a select-all that goes indeterminate on partial pages. Use selectionMode=\"single\" for radio behaviour.",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\nconst [selected, setSelected] = useState<string[]>(['1']);\n\n<div className=\"w-full space-y-3\">\n  <DataTable\n    columns={columns}\n    data={rows}\n    rowKey={(r) => r.id}\n    selectionMode=\"multiple\"\n    selectedKeys={selected}\n    onSelectionChange={setSelected}\n  />\n  <p className=\"text-sm text-veil-text-muted\">\n    Selected: {selected.length ? selected.join(', ') : 'none'}\n  </p>\n</div>",
+      },
+      {
+        id: 'expandable',
+        title: "Expandable Rows",
+        description: "Return content from expandedContent and an expander column is added automatically.",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows.slice(0, 4)}\n  rowKey={(r) => r.id}\n  expandedContent={(r) => (\n    <div className=\"space-y-1 text-sm\">\n      <p className=\"font-medium text-veil-text-primary\">{r.name}</p>\n      <p className=\"text-veil-text-muted\">\n        Maintained by {r.owner} \u2014 {r.downloads.toLocaleString()} downloads, last updated {r.updated}.\n      </p>\n    </div>\n  )}\n/>",
+      },
+      {
+        id: 'column-tools',
+        title: "Column Visibility & Resizing",
+        description: "Toggle columns from the Columns menu, and drag any column edge to resize it.",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\n<DataTable\n  columns={columns}\n  data={rows}\n  rowKey={(r) => r.id}\n  columnVisibility\n  resizableColumns\n  searchable\n/>",
+      },
+      {
+        id: 'states',
+        title: "Loading & Empty States",
+        description: "Skeleton rows while data is in flight, and a configurable empty message.",
+        code: "const [loading, setLoading] = useState(true);\n\n<div className=\"w-full space-y-3\">\n  <Button size=\"sm\" variant=\"outline\" onClick={() => setLoading((v) => !v)}>\n    {loading ? 'Show empty state' : 'Show loading state'}\n  </Button>\n  <DataTable\n    columns={[\n      { key: 'name', header: 'Package' },\n      { key: 'owner', header: 'Owner' },\n      { key: 'status', header: 'Status' },\n    ]}\n    data={[]}\n    loading={loading}\n    loadingRows={4}\n    emptyMessage=\"No packages match your filters.\"\n  />\n</div>",
+      },
+      {
+        id: 'everything',
+        title: "Everything At Once",
+        description: "Sorting, search, pagination, selection, expansion, column tools, sticky header, striping and a footer \u2014 together.",
+        code: "type Row = {\n  id: string; name: string; owner: string;\n  status: 'stable' | 'beta'; downloads: number; updated: string;\n};\n\nconst rows: Row[] = [\n  { id: '1', name: 'veil-ui',     owner: 'Ada Lovelace',  status: 'beta',   downloads: 1240,  updated: '2026-08-24' },\n  { id: '2', name: 'react',       owner: 'Meta',          status: 'stable', downloads: 98200, updated: '2026-07-11' },\n  { id: '3', name: 'tailwindcss', owner: 'Tailwind Labs', status: 'stable', downloads: 44100, updated: '2026-08-02' },\n  { id: '4', name: 'vite',        owner: 'Evan You',      status: 'stable', downloads: 61300, updated: '2026-06-29' },\n  { id: '5', name: 'rollup',      owner: 'Rich Harris',   status: 'stable', downloads: 30500, updated: '2026-05-17' },\n  { id: '6', name: 'vitest',      owner: 'Anthony Fu',    status: 'beta',   downloads: 21800, updated: '2026-08-19' },\n];\n\nconst columns: DataTableColumn<Row>[] = [\n  { key: 'name', header: 'Package', sortable: true, cell: (r) => (\n    <span className=\"font-medium text-veil-text-primary\">{r.name}</span>\n  ) },\n  { key: 'owner', header: 'Owner', sortable: true },\n  { key: 'status', header: 'Status', sortable: true, cell: (r) => (\n    <Badge variant={r.status === 'stable' ? 'success' : 'warning'}>{r.status}</Badge>\n  ) },\n  { key: 'downloads', header: 'Downloads', sortable: true, align: 'right',\n    cell: (r) => r.downloads.toLocaleString() },\n  { key: 'updated', header: 'Updated', sortable: true, align: 'right' },\n];\n\nconst [selected, setSelected] = useState<string[]>([]);\n\n<DataTable\n  columns={columns.map((c) =>\n    c.key === 'downloads'\n      ? { ...c, footer: rows.reduce((n, r) => n + r.downloads, 0).toLocaleString() }\n      : c.key === 'name'\n      ? { ...c, footer: 'Total' }\n      : c\n  )}\n  data={rows}\n  rowKey={(r) => r.id}\n  multiSort\n  searchable\n  paginated\n  pageSize={4}\n  selectionMode=\"multiple\"\n  selectedKeys={selected}\n  onSelectionChange={setSelected}\n  expandedContent={(r) => (\n    <p className=\"text-sm text-veil-text-muted\">\n      {r.name} is maintained by {r.owner}.\n    </p>\n  )}\n  columnVisibility\n  resizableColumns\n  stickyHeader\n  maxHeight={260}\n  striped\n  showFooter\n/>",
+      },
     ],
   },
+
   {
     id: 'tree-view',
     name: 'TreeView',
-    description: 'Hierarchical tree with expand/collapse and selection.',
+    description: 'An accessible hierarchical tree: single, multiple or checkbox selection with cascading, full keyboard navigation, filtering with match highlighting, custom icons, trailing content, disabled nodes and indent guides. Follows the WAI-ARIA tree pattern.',
     category: 'data-display',
     import: "import { TreeView } from 'veil-ui';",
     props: [
-      { name: 'nodes', type: 'TreeNode[]', description: 'Tree data structure' },
-      { name: 'selectedId', type: 'string', description: 'Selected node id' },
-      { name: 'onSelect', type: '(id: string) => void', description: 'Selection handler' },
-      { name: 'defaultExpandedIds', type: 'string[]', description: 'Initially expanded nodes' },
+      { name: 'nodes', type: 'TreeNode[]', required: true, description: 'Tree data: id, label, children, icon, disabled, trailing.' },
+      { name: 'selectionMode', type: "'none' | 'single' | 'multiple' | 'checkbox'", default: "'single'", description: 'How nodes are selected. `none` makes a click toggle expansion instead.' },
+      { name: 'selectedIds', type: 'string[]', description: 'Controlled selection.' },
+      { name: 'defaultSelectedIds', type: 'string[]', default: '[]', description: 'Initial selection when uncontrolled.' },
+      { name: 'onSelectionChange', type: '(ids: string[]) => void', description: 'Called with the next selected ids.' },
+      { name: 'cascadeSelection', type: 'boolean', default: 'true', description: 'In checkbox mode, selecting a branch selects all descendants; partially selected branches show an indeterminate box.' },
+      { name: 'expandedIds', type: 'string[]', description: 'Controlled expansion.' },
+      { name: 'defaultExpandedIds', type: 'string[]', default: '[]', description: 'Branches open on first render.' },
+      { name: 'onExpandedChange', type: '(ids: string[]) => void', description: 'Called with the next expanded ids.' },
+      { name: 'filter', type: 'string', description: 'Shows only matching nodes and their ancestors, auto-expanded, with the match highlighted.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Row density and icon scale.' },
+      { name: 'showGuides', type: 'boolean', default: 'true', description: 'Vertical guide lines marking each level of nesting.' },
+      { name: 'indent', type: 'number', default: '16', description: 'Indentation per level, in px.' },
+      { name: 'emptyMessage', type: 'ReactNode', default: "'No matches.'", description: 'Shown when the filter matches nothing.' },
+      { name: 'classNames', type: 'SlotClassNames<TreeViewSlot>', description: 'Per-slot class overrides. Slots: `base`, `item`, `node`, `expander`, `checkbox`, `icon`, `label`, `trailing`, `children`, `empty`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Click a row to select it; click the chevron to expand. Selecting and expanding are separate actions, so a folder can be selected without opening it.",
+        code: "const tree = [\n  {\n    id: 'src', label: 'src', children: [\n      { id: 'components', label: 'components', children: [\n        { id: 'button', label: 'Button.tsx' },\n        { id: 'card', label: 'Card.tsx' },\n        { id: 'table', label: 'Table.tsx' },\n      ]},\n      { id: 'utils', label: 'utils', children: [{ id: 'cn', label: 'cn.ts' }] },\n      { id: 'index', label: 'index.ts' },\n    ],\n  },\n  { id: 'readme', label: 'README.md' },\n  { id: 'lock', label: 'package-lock.json', disabled: true },\n];\n\nconst [selected, setSelected] = useState<string[]>(['button']);\n\n<div className=\"w-full max-w-xs\">\n  <TreeView\n    nodes={tree}\n    selectedIds={selected}\n    onSelectionChange={setSelected}\n    defaultExpandedIds={['src', 'components']}\n  />\n</div>",
+      },
+      {
+        id: 'checkbox',
+        title: "Checkbox Selection",
+        description: "Checkbox mode with cascading: ticking a folder selects everything inside it, and a partly selected folder shows an indeterminate box.",
+        code: "const tree = [\n  {\n    id: 'src', label: 'src', children: [\n      { id: 'components', label: 'components', children: [\n        { id: 'button', label: 'Button.tsx' },\n        { id: 'card', label: 'Card.tsx' },\n        { id: 'table', label: 'Table.tsx' },\n      ]},\n      { id: 'utils', label: 'utils', children: [{ id: 'cn', label: 'cn.ts' }] },\n      { id: 'index', label: 'index.ts' },\n    ],\n  },\n  { id: 'readme', label: 'README.md' },\n  { id: 'lock', label: 'package-lock.json', disabled: true },\n];\n\nconst [selected, setSelected] = useState<string[]>([]);\n\n<div className=\"w-full max-w-xs space-y-3\">\n  <TreeView\n    nodes={tree}\n    selectionMode=\"checkbox\"\n    selectedIds={selected}\n    onSelectionChange={setSelected}\n    defaultExpandedIds={['src', 'components']}\n  />\n  <p className=\"text-xs text-veil-text-muted\">{selected.length} selected</p>\n</div>",
+      },
+      {
+        id: 'filter',
+        title: "Filter",
+        description: "Type to filter. Matching nodes stay visible along with their ancestors, branches auto-expand, and the matched run is highlighted.",
+        code: "const tree = [\n  {\n    id: 'src', label: 'src', children: [\n      { id: 'components', label: 'components', children: [\n        { id: 'button', label: 'Button.tsx' },\n        { id: 'card', label: 'Card.tsx' },\n        { id: 'table', label: 'Table.tsx' },\n      ]},\n      { id: 'utils', label: 'utils', children: [{ id: 'cn', label: 'cn.ts' }] },\n      { id: 'index', label: 'index.ts' },\n    ],\n  },\n  { id: 'readme', label: 'README.md' },\n  { id: 'lock', label: 'package-lock.json', disabled: true },\n];\n\nconst [query, setQuery] = useState('ca');\n\n<div className=\"w-full max-w-xs space-y-3\">\n  <Input inputSize=\"sm\" value={query} placeholder=\"Filter files\u2026\"\n    onChange={(e) => setQuery(e.target.value)} />\n  <TreeView nodes={tree} filter={query} />\n</div>",
+      },
+      {
+        id: 'icons',
+        title: "Icons & Trailing Content",
+        description: "Each node takes a custom icon and trailing content \u2014 a count, badge or action.",
+        code: "<div className=\"w-full max-w-xs\">\n  <TreeView\n    defaultExpandedIds={['inbox']}\n    nodes={[\n      {\n        id: 'inbox', label: 'Inbox', trailing: <Badge variant=\"secondary\">12</Badge>,\n        icon: (\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" className=\"h-full w-full\">\n            <path d=\"M3 13h4l2 3h6l2-3h4M3 13l2.5-7h13L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Z\" stroke=\"currentColor\" strokeWidth=\"1.6\" strokeLinejoin=\"round\" />\n          </svg>\n        ),\n        children: [\n          { id: 'starred', label: 'Starred', trailing: <Badge variant=\"warning\">3</Badge> },\n          { id: 'archive', label: 'Archive' },\n        ],\n      },\n      { id: 'sent', label: 'Sent' },\n      { id: 'trash', label: 'Trash', disabled: true },\n    ]}\n  />\n</div>",
+      },
+      {
+        id: 'keyboard',
+        title: "Keyboard & Density",
+        description: "Full WAI-ARIA tree navigation: arrows to move, Right/Left to expand and collapse, Home/End to jump, Enter or Space to select, and * to expand everything. Click a row, then try the keys.",
+        code: "const tree = [\n  {\n    id: 'src', label: 'src', children: [\n      { id: 'components', label: 'components', children: [\n        { id: 'button', label: 'Button.tsx' },\n        { id: 'card', label: 'Card.tsx' },\n        { id: 'table', label: 'Table.tsx' },\n      ]},\n      { id: 'utils', label: 'utils', children: [{ id: 'cn', label: 'cn.ts' }] },\n      { id: 'index', label: 'index.ts' },\n    ],\n  },\n  { id: 'readme', label: 'README.md' },\n  { id: 'lock', label: 'package-lock.json', disabled: true },\n];\n\n<div className=\"grid w-full gap-6 sm:grid-cols-2\">\n  {(['sm', 'lg'] as const).map((size) => (\n    <div key={size} className=\"space-y-2\">\n      <p className=\"text-xs text-veil-text-muted\">size=&quot;{size}&quot;</p>\n      <TreeView nodes={tree} size={size} defaultExpandedIds={['src']} />\n    </div>\n  ))}\n</div>",
+      },
     ],
   },
+
   {
     id: 'accordion',
     name: 'Accordion',
@@ -1099,6 +1374,11 @@ const [open, setOpen] = useState(false);
       { name: 'type', type: "'single' | 'multiple'", default: "'single'", description: 'Expansion mode' },
       { name: 'collapsible', type: 'boolean', default: 'false', description: 'Allow collapsing all (single only)' },
       { name: 'defaultValue', type: 'string | string[]', description: 'Default open item(s)' },
+      { name: 'value', type: "string | string[]", description: 'Controlled value.' },
+      { name: 'onValueChange', type: "(value: string | string[]) => void", description: 'Called with the new value when it changes.' },
+      { name: 'variant', type: "AccordionVariant", default: "default", description: 'Visual style variant.' },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+      { name: 'classNames', type: "SlotClassNames<AccordionSlot>", description: 'Per-slot class overrides. Slots: `base`.' },
     ],
     subComponents: ['AccordionItem', 'AccordionTrigger', 'AccordionContent'],
     examples: [
@@ -1150,6 +1430,22 @@ const [open, setOpen] = useState(false);
       { name: 'open', type: 'boolean', description: 'Controlled state' },
       { name: 'defaultOpen', type: 'boolean', default: 'false', description: 'Default state' },
       { name: 'onOpenChange', type: '(open: boolean) => void', description: 'Change handler' },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+      { name: 'classNames', type: "SlotClassNames<CollapsibleSlot>", description: 'Per-slot class overrides. Slots: `base`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A disclosure that shows and hides its content. Uncontrolled via defaultOpen.",
+        code: "<div className=\"w-full max-w-md\">\n  <Collapsible defaultOpen>\n    <CollapsibleTrigger>What is veil-ui?</CollapsibleTrigger>\n    <CollapsibleContent>\n      <p className=\"text-sm text-veil-text-muted\">\n        A lightweight React component library built on Tailwind CSS, with no\n        CSS-in-JS and no runtime style generation.\n      </p>\n    </CollapsibleContent>\n  </Collapsible>\n</div>",
+      },
+      {
+        id: 'controlled',
+        title: "Controlled",
+        description: "Own the state with open + onOpenChange.",
+        code: "const [open, setOpen] = useState(false);\n\n<div className=\"w-full max-w-md space-y-2\">\n  <Collapsible open={open} onOpenChange={setOpen}>\n    <CollapsibleTrigger>Advanced options</CollapsibleTrigger>\n    <CollapsibleContent>\n      <p className=\"text-sm text-veil-text-muted\">Only shown while open.</p>\n    </CollapsibleContent>\n  </Collapsible>\n  <p className=\"text-xs text-veil-text-muted\">open: {String(open)}</p>\n</div>",
+      },
     ],
     subComponents: ['CollapsibleTrigger', 'CollapsibleContent'],
   },
@@ -1164,6 +1460,16 @@ const [open, setOpen] = useState(false);
       { name: 'interval', type: 'number', default: '4000', description: 'Auto-play interval ms' },
       { name: 'showControls', type: 'boolean', default: 'true', description: 'Show prev/next buttons' },
       { name: 'showDots', type: 'boolean', default: 'true', description: 'Show dot indicators' },
+      { name: 'classNames', type: "SlotClassNames<CarouselSlot>", description: 'Per-slot class overrides. Slots: `base`, `viewport`, `track`, `slide`, `controls`, `prev`, `next`, `dots`, `dot`.' },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Arrow controls and dot indicators for stepping through slides.",
+        code: "<div className=\"w-full max-w-md\">\n  <Carousel>\n    {['One', 'Two', 'Three'].map((label) => (\n      <div\n        key={label}\n        className=\"flex h-40 items-center justify-center rounded-veil-lg border border-veil-border bg-veil-surface text-veil-text-secondary\"\n      >\n        Slide {label}\n      </div>\n    ))}\n  </Carousel>\n</div>",
+      },
     ],
   },
   {
@@ -1174,6 +1480,15 @@ const [open, setOpen] = useState(false);
     import: "import { ScrollArea } from 'veil-ui';",
     props: [
       { name: 'orientation', type: "'vertical' | 'horizontal' | 'both'", default: "'vertical'", description: 'Scroll direction' },
+      { name: 'classNames', type: "SlotClassNames<ScrollAreaSlot>", description: 'Per-slot class overrides. Slots: `base`, `viewport`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A scrollable region with themed scrollbars that follow the active theme.",
+        code: "<div className=\"w-full max-w-sm\">\n  <ScrollArea className=\"h-40 rounded-veil-lg border border-veil-border p-3\">\n    <div className=\"space-y-2\">\n      {Array.from({ length: 20 }, (_, i) => (\n        <p key={i} className=\"text-sm text-veil-text-secondary\">\n          Item number {i + 1}\n        </p>\n      ))}\n    </div>\n  </ScrollArea>\n</div>",
+      },
     ],
   },
 
@@ -1185,9 +1500,18 @@ const [open, setOpen] = useState(false);
     category: 'advanced',
     import: "import { Command, CommandInput, CommandList, CommandGroup, CommandItem, CommandEmpty } from 'veil-ui';",
     props: [
-      { name: 'open', type: 'boolean', description: 'Controlled open state' },
-      { name: 'onClose', type: '() => void', description: 'Close handler' },
+      { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
+      { name: 'onClose', type: '() => void', description: 'Close handler', required: true },
       { name: 'placeholder', type: 'string', default: "'Type a command...'", description: 'Search placeholder' },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A command palette. Type to filter; groups and shortcut hints are supported.",
+        code: "const [open, setOpen] = useState(false);\n\n<div>\n  <Button variant=\"outline\" onClick={() => setOpen(true)}>\n    Open command menu\n  </Button>\n  <Command open={open} onClose={() => setOpen(false)}>\n    <CommandList>\n      <CommandGroup heading=\"Navigation\">\n        <CommandItem shortcut=\"\u2318H\">Go home</CommandItem>\n        <CommandItem shortcut=\"\u2318P\">Go to projects</CommandItem>\n      </CommandGroup>\n      <CommandGroup heading=\"Actions\">\n        <CommandItem shortcut=\"\u2318N\">New file</CommandItem>\n        <CommandItem>Invite teammate</CommandItem>\n      </CommandGroup>\n    </CommandList>\n  </Command>\n</div>",
+      },
     ],
     subComponents: ['CommandInput', 'CommandList', 'CommandGroup', 'CommandItem', 'CommandEmpty'],
   },
@@ -1198,10 +1522,89 @@ const [open, setOpen] = useState(false);
     category: 'advanced',
     import: "import { Combobox } from 'veil-ui';",
     props: [
-      { name: 'options', type: 'ComboboxOption[]', description: 'Dropdown options' },
+      { name: 'options', type: 'ComboboxOption[]', description: 'Dropdown options', required: true },
       { name: 'value', type: 'string', description: 'Selected value' },
       { name: 'onValueChange', type: '(value: string) => void', description: 'Change handler' },
       { name: 'placeholder', type: 'string', description: 'Placeholder text' },
+      { name: 'disabled', type: "boolean", description: 'Disable interaction.' },
+      { name: 'className', type: "string", description: 'Additional Tailwind classes for the root element.' },
+      { name: 'classNames', type: "SlotClassNames<ComboboxSlot>", description: 'Per-slot class overrides. Slots: `base`, `trigger`, `value`, `icon`, `content`, `search`, `item`, `empty`, `itemIcon`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A searchable single-select. Type to filter the list.",
+        code: "const [value, setValue] = useState('');\n\n<div className=\"w-full max-w-sm\">\n  <Combobox\n    value={value}\n    onValueChange={setValue}\n    placeholder=\"Pick a framework\u2026\"\n    options={[\n      { value: 'react', label: 'React' },\n      { value: 'vue', label: 'Vue' },\n      { value: 'svelte', label: 'Svelte' },\n      { value: 'solid', label: 'Solid' },\n    ]}\n  />\n</div>",
+      },
+    ],
+  },
+  {
+    id: 'theme-configurator',
+    name: 'Theme Configurator',
+    description: 'Interactive theming playground. Customize colors, radius, and transitions at runtime using the ThemeProvider.',
+    category: 'advanced',
+    import: "import { ThemeProvider, createTheme } from 'veil-ui';",
+    props: [
+      { name: 'theme', type: 'VeilThemeConfig', description: 'Theme configuration object' },
+      { name: 'className', type: 'string', description: 'Wrapper className' },
+      { name: 'children', type: 'ReactNode', description: 'Child components' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: 'Custom Accent Color',
+        description: 'Override the primary accent color for all components in the subtree.',
+        code: `import { ThemeProvider, Button, Badge } from 'veil-ui';
+
+<ThemeProvider theme={{ colors: { accent: '#2FA084' } }}>
+  <Button>Accent Button</Button>
+  <Badge>Themed Badge</Badge>
+</ThemeProvider>`,
+      },
+      {
+        id: 'full-theme',
+        title: 'Full Theme Override',
+        description: 'Override multiple tokens including semantic colors and radius.',
+        code: `import { ThemeProvider, createTheme } from 'veil-ui';
+
+const theme = createTheme({
+  colors: {
+    accent: '#2FA084',
+    accentSecondary: '#4A4466',
+    danger: '#ef4444',
+    success: '#22c55e',
+    warning: '#f59e0b',
+  },
+  radius: {
+    base: '8px',
+    lg: '14px',
+  },
+  transitions: {
+    fast: '75ms',
+    base: '150ms',
+    slow: '300ms',
+  },
+});
+
+<ThemeProvider theme={theme}>
+  <App />
+</ThemeProvider>`,
+      },
+      {
+        id: 'oklch',
+        title: 'OKLCH Colors',
+        description: 'Use OKLCH for perceptually uniform colors that look consistent across hues.',
+        code: `<ThemeProvider theme={{
+  colors: {
+    accent: 'oklch(65% 0.2 280)',
+    danger: 'oklch(60% 0.25 25)',
+    success: 'oklch(70% 0.18 145)',
+  }
+}}>
+  <Button>OKLCH Themed</Button>
+</ThemeProvider>`,
+      },
     ],
   },
   {
@@ -1212,6 +1615,14 @@ const [open, setOpen] = useState(false);
     import: "import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from 'veil-ui';",
     props: [
       { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Resize direction' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Drag the handle to resize the panels either side of it.",
+        code: "<div className=\"w-full h-40 rounded-veil-lg border border-veil-border overflow-hidden\">\n  <ResizablePanelGroup orientation=\"horizontal\">\n    <ResizablePanel defaultSize={35}>\n      <div className=\"h-full p-4 text-sm text-veil-text-secondary\">Sidebar</div>\n    </ResizablePanel>\n    <ResizableHandle />\n    <ResizablePanel defaultSize={65}>\n      <div className=\"h-full p-4 text-sm text-veil-text-secondary\">Content</div>\n    </ResizablePanel>\n  </ResizablePanelGroup>\n</div>",
+      },
     ],
     subComponents: ['ResizablePanel', 'ResizableHandle'],
   },
@@ -1224,6 +1635,21 @@ const [open, setOpen] = useState(false);
     props: [
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Spinner size' },
       { name: 'label', type: 'string', description: 'Loading label text' },
+      { name: 'classNames', type: "SlotClassNames<SpinnerSlot>", description: 'Per-slot class overrides. Slots: `base`, `indicator`, `label`.' },
+    ],
+    examples: [
+      {
+        id: 'sizes',
+        title: "Sizes",
+        description: "Three sizes to match the surrounding density.",
+        code: "<div className=\"flex items-center gap-6\">\n  <Spinner size=\"sm\" />\n  <Spinner size=\"md\" />\n  <Spinner size=\"lg\" />\n</div>",
+      },
+      {
+        id: 'with-label',
+        title: "With Label",
+        description: "Pass a label to announce the loading state and show text beside the indicator.",
+        code: "<Spinner label=\"Loading projects\u2026\" />",
+      },
     ],
   },
   {
@@ -1239,6 +1665,20 @@ const [open, setOpen] = useState(false);
       { name: 'defaultPressed', type: 'boolean', default: 'false', description: 'Default pressed state' },
       { name: 'onPressedChange', type: '(pressed: boolean) => void', description: 'Press change handler' },
     ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "An on/off button. Uncontrolled by default via defaultPressed.",
+        code: "<div className=\"flex gap-2\">\n  <Toggle>Bold</Toggle>\n  <Toggle defaultPressed>Italic</Toggle>\n</div>",
+      },
+      {
+        id: 'controlled',
+        title: "Controlled",
+        description: "Drive the pressed state yourself with pressed + onPressedChange.",
+        code: "const [pressed, setPressed] = useState(false);\n\n<div className=\"flex items-center gap-3\">\n  <Toggle pressed={pressed} onPressedChange={setPressed}>Notifications</Toggle>\n  <span className=\"text-sm text-veil-text-muted\">{pressed ? 'On' : 'Off'}</span>\n</div>",
+      },
+    ],
   },
   {
     id: 'kbd',
@@ -1248,19 +1688,75 @@ const [open, setOpen] = useState(false);
     import: "import { Kbd } from 'veil-ui';",
     props: [
       { name: 'children', type: 'ReactNode', description: 'Key text' },
+      { name: 'size', type: "KbdSize", description: 'Size preset.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Render keyboard keys inline with surrounding text.",
+        code: "<div className=\"flex items-center gap-2 text-sm text-veil-text-secondary\">\n  Press <Kbd>\u2318</Kbd> <Kbd>K</Kbd> to open the command menu.\n</div>",
+      },
+      {
+        id: 'sizes',
+        title: "Sizes",
+        description: "Match the key size to the text around it.",
+        code: "<div className=\"flex items-center gap-3\">\n  <Kbd size=\"sm\">Esc</Kbd>\n  <Kbd size=\"md\">Enter</Kbd>\n  <Kbd size=\"lg\">Space</Kbd>\n</div>",
+      },
     ],
   },
   {
     id: 'select',
     name: 'Select',
-    description: 'Styled native select dropdown with label and error states.',
+    description: 'Fully themed dropdown built on the ARIA combobox pattern, with keyboard navigation, option groups and validation states.',
     category: 'forms',
     import: "import { Select } from 'veil-ui';",
     props: [
-      { name: 'options', type: 'SelectOption[]', description: 'Dropdown options' },
-      { name: 'label', type: 'string', description: 'Field label' },
-      { name: 'error', type: 'string', description: 'Error message' },
-      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Input size' },
+      { name: 'options', type: 'SelectOption[]', description: 'Options to choose from. Each takes value, label, optional disabled and group.', required: true },
+      { name: 'value', type: 'string', description: 'Selected value (controlled)' },
+      { name: 'defaultValue', type: 'string', description: 'Initial value (uncontrolled)' },
+      { name: 'onValueChange', type: '(value: string) => void', description: 'Fired with the newly selected value' },
+      { name: 'label', type: 'string', description: 'Field label, wired to the trigger with htmlFor' },
+      { name: 'error', type: 'string', description: 'Error message; also sets aria-invalid and aria-describedby' },
+      { name: 'placeholder', type: 'string', default: "'Select an option'", description: 'Shown while nothing is selected' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Control size' },
+      { name: 'name', type: 'string', description: 'Form field name. A hidden input carries the value so it posts with a form.' },
+      { name: 'emptyMessage', type: 'string', default: "'No options'", description: 'Rendered when options is empty' },
+      { name: 'native', type: 'boolean', default: 'false', description: 'Render a real <select> instead. The OS draws the popup — unstyleable, but it is the native wheel picker on touch devices.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the control' },
+      { name: 'classNames', type: "SlotClassNames<SelectSlot>", description: 'Per-slot class overrides. Slots: `base`, `label`, `trigger`, `value`, `icon`, `listbox`, `option`, `groupLabel`, `empty`, `error`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Click or press Up/Down to open. The popup is a real listbox, so it follows your theme.",
+        code: "<div className=\"w-full max-w-sm\">\n  <Select\n    label=\"Country\"\n    options={[\n      { value: 'uk', label: 'United Kingdom' },\n      { value: 'de', label: 'Germany' },\n      { value: 'jp', label: 'Japan' },\n    ]}\n  />\n</div>",
+      },
+      {
+        id: 'error',
+        title: "Error State",
+        description: "Pass error to show a message and wire up aria-invalid.",
+        code: "<div className=\"w-full max-w-sm\">\n  <Select\n    label=\"Region\"\n    error=\"Please choose a region\"\n    options={[\n      { value: 'eu', label: 'Europe' },\n      { value: 'na', label: 'North America' },\n    ]}\n  />\n</div>",
+      },
+      {
+        id: 'groups',
+        title: "Option Groups",
+        description: "Give options a group and consecutive matches render under one heading.",
+        code: "<div className=\"w-full max-w-sm\">\n  <Select\n    label=\"Timezone\"\n    defaultValue=\"lon\"\n    options={[\n      { value: 'lon', label: 'London', group: 'Europe' },\n      { value: 'ber', label: 'Berlin', group: 'Europe' },\n      { value: 'tyo', label: 'Tokyo', group: 'Asia' },\n      { value: 'sin', label: 'Singapore', group: 'Asia' },\n    ]}\n  />\n</div>",
+      },
+      {
+        id: 'disabled-options',
+        title: "Disabled Options",
+        description: "Disabled rows are skipped by the keyboard and cannot be clicked.",
+        code: "<div className=\"w-full max-w-sm\">\n  <Select\n    label=\"Plan\"\n    options={[\n      { value: 'free', label: 'Free' },\n      { value: 'pro', label: 'Pro' },\n      { value: 'ent', label: 'Enterprise (contact sales)', disabled: true },\n    ]}\n  />\n</div>",
+      },
+      {
+        id: 'native',
+        title: "Native",
+        description: "Opt back into a real <select> when you want the OS picker on touch devices.",
+        code: "<div className=\"w-full max-w-sm\">\n  <Select\n    native\n    label=\"Country\"\n    options={[\n      { value: 'uk', label: 'United Kingdom' },\n      { value: 'de', label: 'Germany' },\n    ]}\n  />\n</div>",
+      },
     ],
   },
   {
@@ -1271,6 +1767,21 @@ const [open, setOpen] = useState(false);
     import: "import { AspectRatio } from 'veil-ui';",
     props: [
       { name: 'ratio', type: 'number', default: '1.777 (16/9)', description: 'Width/height ratio' },
+      { name: 'classNames', type: "SlotClassNames<AspectRatioSlot>", description: 'Per-slot class overrides. Slots: `base`, `content`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Reserve space at a fixed ratio so content never causes layout shift.",
+        code: "<div className=\"w-full max-w-sm\">\n  <AspectRatio ratio={16 / 9}>\n    <div className=\"h-full w-full rounded-veil-lg border border-veil-border bg-veil-surface flex items-center justify-center text-sm text-veil-text-muted\">\n      16 / 9\n    </div>\n  </AspectRatio>\n</div>",
+      },
+      {
+        id: 'square',
+        title: "Square",
+        description: "Pass ratio={1} for square media such as avatars or album art.",
+        code: "<div className=\"w-40\">\n  <AspectRatio ratio={1}>\n    <div className=\"h-full w-full rounded-veil-lg border border-veil-border bg-veil-surface flex items-center justify-center text-sm text-veil-text-muted\">\n      1 / 1\n    </div>\n  </AspectRatio>\n</div>",
+      },
     ],
   },
   {
@@ -1283,6 +1794,14 @@ const [open, setOpen] = useState(false);
       { name: 'as', type: "'h1' | 'h2' | 'h3' | 'h4'", default: "'h2'", description: 'Heading tag (Heading only)' },
       { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg'", default: "'md'", description: 'Text size (Text only)' },
     ],
+    examples: [
+      {
+        id: 'scale',
+        title: "Type Scale",
+        description: "Semantic text components that keep sizing and colour consistent.",
+        code: "<div className=\"space-y-3\">\n  <Heading as=\"h1\">Heading level one</Heading>\n  <Heading as=\"h2\">Heading level two</Heading>\n  <Lead>A lead paragraph introduces the section with slightly larger text.</Lead>\n  <Text>Body text uses the primary text colour at a comfortable reading size.</Text>\n  <Muted>Muted text de-emphasises secondary information.</Muted>\n  <Small>Small text is for captions and footnotes.</Small>\n</div>",
+      },
+    ],
     subComponents: ['Heading', 'Text', 'Muted', 'Lead', 'Small'],
   },
   {
@@ -1292,8 +1811,17 @@ const [open, setOpen] = useState(false);
     category: 'overlay',
     import: "import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from 'veil-ui';",
     props: [
-      { name: 'open', type: 'boolean', description: 'Controlled open state' },
-      { name: 'onOpenChange', type: '(open: boolean) => void', description: 'Open change handler' },
+      { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
+      { name: 'onOpenChange', type: '(open: boolean) => void', description: 'Open change handler', required: true },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A modal that interrupts to confirm a destructive action.",
+        code: "const [open, setOpen] = useState(false);\n\n<AlertDialog open={open} onOpenChange={setOpen}>\n  <AlertDialogTrigger>Delete project</AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n      <AlertDialogDescription>\n        This permanently deletes the project and everything in it.\n        This action cannot be undone.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction>Delete</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>",
+      },
     ],
     subComponents: ['AlertDialogTrigger', 'AlertDialogContent', 'AlertDialogHeader', 'AlertDialogTitle', 'AlertDialogDescription', 'AlertDialogFooter', 'AlertDialogCancel', 'AlertDialogAction'],
   },
@@ -1304,7 +1832,15 @@ const [open, setOpen] = useState(false);
     category: 'overlay',
     import: "import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuLabel } from 'veil-ui';",
     props: [
-      { name: 'children', type: 'ReactNode', description: 'Trigger and content' },
+      { name: 'children', type: 'ReactNode', description: 'Trigger and content', required: true },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Right-click the area below to open the menu at the pointer.",
+        code: "<ContextMenu>\n  <ContextMenuTrigger>\n    <div className=\"flex h-28 w-full max-w-sm items-center justify-center rounded-veil-lg border border-dashed border-veil-border text-sm text-veil-text-muted\">\n      Right-click here\n    </div>\n  </ContextMenuTrigger>\n  <ContextMenuContent>\n    <ContextMenuLabel>Actions</ContextMenuLabel>\n    <ContextMenuSeparator />\n    <ContextMenuItem>Cut</ContextMenuItem>\n    <ContextMenuItem>Copy</ContextMenuItem>\n    <ContextMenuItem>Paste</ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>",
+      },
     ],
     subComponents: ['ContextMenuTrigger', 'ContextMenuContent', 'ContextMenuItem', 'ContextMenuSeparator', 'ContextMenuLabel', 'ContextMenuGroup'],
   },
@@ -1320,6 +1856,21 @@ const [open, setOpen] = useState(false);
       { name: 'onValueChange', type: '(date: Date | undefined) => void', description: 'Selection change handler' },
       { name: 'disabled', type: 'boolean', description: 'Disable all interaction' },
       { name: 'disabledDates', type: '(date: Date) => boolean', description: 'Disable specific dates' },
+      { name: 'className', type: "string", description: 'Additional Tailwind classes for the root element.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A month grid for picking a single date.",
+        code: "const [date, setDate] = useState<Date | undefined>(new Date());\n\n<div className=\"space-y-2\">\n  <Calendar value={date} onValueChange={setDate} />\n  <p className=\"text-sm text-veil-text-muted\">\n    {date ? date.toDateString() : 'No date selected'}\n  </p>\n</div>",
+      },
+      {
+        id: 'disabled-dates',
+        title: "Disabled Dates",
+        description: "Pass disabledDates to block specific days \u2014 here, weekends.",
+        code: "const [date, setDate] = useState<Date | undefined>();\n\n<Calendar\n  value={date}\n  onValueChange={setDate}\n  disabledDates={(d) => d.getDay() === 0 || d.getDay() === 6}\n/>",
+      },
     ],
   },
   {
@@ -1335,6 +1886,23 @@ const [open, setOpen] = useState(false);
       { name: 'onValueChange', type: '(value: string | string[]) => void', description: 'Change handler' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable all items' },
+      { name: 'className', type: "string", description: 'Additional Tailwind classes for the root element.' },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+      { name: 'classNames', type: "SlotClassNames<ToggleGroupSlot>", description: 'Per-slot class overrides. Slots: `base`.' },
+    ],
+    examples: [
+      {
+        id: 'single',
+        title: "Single Selection",
+        description: "Only one item can be active at a time.",
+        code: "<ToggleGroup type=\"single\" defaultValue=\"center\">\n  <ToggleGroupItem value=\"left\" ariaLabel=\"Align left\">Left</ToggleGroupItem>\n  <ToggleGroupItem value=\"center\" ariaLabel=\"Align center\">Center</ToggleGroupItem>\n  <ToggleGroupItem value=\"right\" ariaLabel=\"Align right\">Right</ToggleGroupItem>\n</ToggleGroup>",
+      },
+      {
+        id: 'multiple',
+        title: "Multiple Selection",
+        description: "Set type=\"multiple\" to allow any number of active items.",
+        code: "<ToggleGroup type=\"multiple\" defaultValue={['bold']}>\n  <ToggleGroupItem value=\"bold\" ariaLabel=\"Bold\">B</ToggleGroupItem>\n  <ToggleGroupItem value=\"italic\" ariaLabel=\"Italic\">I</ToggleGroupItem>\n  <ToggleGroupItem value=\"underline\" ariaLabel=\"Underline\">U</ToggleGroupItem>\n</ToggleGroup>",
+      },
     ],
     subComponents: ['ToggleGroupItem'],
   },
@@ -1349,6 +1917,15 @@ const [open, setOpen] = useState(false);
       { name: 'heading', type: 'ReactNode', description: 'Title text' },
       { name: 'description', type: 'ReactNode', description: 'Secondary text' },
       { name: 'action', type: 'ReactNode', description: 'CTA button or link' },
+      { name: 'classNames', type: "SlotClassNames<EmptyStateSlot>", description: 'Per-slot class overrides. Slots: `base`, `icon`, `title`, `description`, `action`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Explain why a surface is empty and offer the next action.",
+        code: "<EmptyState\n  heading=\"No projects yet\"\n  description=\"Create your first project to get started.\"\n  action={<Button size=\"sm\">New project</Button>}\n/>",
+      },
     ],
   },
   {
@@ -1358,9 +1935,24 @@ const [open, setOpen] = useState(false);
     category: 'data-display',
     import: "import { CopyButton } from 'veil-ui';",
     props: [
-      { name: 'text', type: 'string', description: 'Text to copy' },
+      { name: 'text', type: 'string', description: 'Text to copy', required: true },
       { name: 'copiedLabel', type: 'string', default: "'Copied!'", description: 'Label after copy' },
       { name: 'defaultLabel', type: 'string', default: "'Copy'", description: 'Default label' },
+      { name: 'classNames', type: "SlotClassNames<CopyButtonSlot>", description: 'Per-slot class overrides. Slots: `base`, `icon`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Copies text to the clipboard and swaps to a confirmation for two seconds.",
+        code: "<CopyButton text=\"npm install veil-ui\" />",
+      },
+      {
+        id: 'custom-labels',
+        title: "Custom Labels",
+        description: "Override the idle and copied labels for context-specific wording.",
+        code: "<CopyButton\n  text=\"veil_sk_live_51H...\"\n  defaultLabel=\"Copy key\"\n  copiedLabel=\"Key copied\"\n/>",
+      },
     ],
   },
   {
@@ -1374,6 +1966,21 @@ const [open, setOpen] = useState(false);
       { name: 'size', type: 'number', default: '40', description: 'Diameter in px' },
       { name: 'strokeWidth', type: 'number', default: '3', description: 'Ring thickness' },
       { name: 'showValue', type: 'boolean', default: 'true', description: 'Show percentage' },
+      { name: 'classNames', type: "SlotClassNames<CircularProgressSlot>", description: 'Per-slot class overrides. Slots: `base`, `svg`, `track`, `indicator`, `label`.' },
+    ],
+    examples: [
+      {
+        id: 'values',
+        title: "Values",
+        description: "A ring that fills from 0 to 100.",
+        code: "<div className=\"flex items-center gap-6\">\n  <CircularProgress value={25} />\n  <CircularProgress value={60} />\n  <CircularProgress value={100} />\n</div>",
+      },
+      {
+        id: 'sizes',
+        title: "Size & Stroke",
+        description: "Tune size and strokeWidth; hide the readout with showValue={false}.",
+        code: "<div className=\"flex items-center gap-6\">\n  <CircularProgress value={70} size={32} strokeWidth={2} showValue={false} />\n  <CircularProgress value={70} size={56} strokeWidth={4} />\n  <CircularProgress value={70} size={80} strokeWidth={6} />\n</div>",
+      },
     ],
   },
   {
@@ -1384,20 +1991,69 @@ const [open, setOpen] = useState(false);
     import: "import { AvatarGroup } from 'veil-ui';",
     props: [
       { name: 'limit', type: 'number', default: '3', description: 'Max visible avatars' },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+      { name: 'classNames', type: "SlotClassNames<AvatarGroupSlot>", description: 'Per-slot class overrides. Slots: `base`, `item`, `overflow`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Overlapping avatars with an overflow count once the limit is passed.",
+        code: "<AvatarGroup limit={3}>\n  <Avatar name=\"AL\" />\n  <Avatar name=\"GH\" />\n  <Avatar name=\"MK\" />\n  <Avatar name=\"RS\" />\n  <Avatar name=\"TW\" />\n</AvatarGroup>",
+      },
+      {
+        id: 'limit',
+        title: "Limit",
+        description: "Raise the limit to show more faces before collapsing.",
+        code: "<div className=\"flex flex-col gap-4\">\n  <AvatarGroup limit={2}>\n    <Avatar name=\"AL\" />\n    <Avatar name=\"GH\" />\n    <Avatar name=\"MK\" />\n    <Avatar name=\"RS\" />\n  </AvatarGroup>\n  <AvatarGroup limit={4}>\n    <Avatar name=\"AL\" />\n    <Avatar name=\"GH\" />\n    <Avatar name=\"MK\" />\n    <Avatar name=\"RS\" />\n  </AvatarGroup>\n</div>",
+      },
     ],
   },
   {
-    id: 'simple-table',
-    name: 'SimpleTable',
-    description: 'Styled HTML table with headers, rows, and hover states.',
+    id: 'table',
+    name: 'Table',
+    description: 'Composable table primitives — Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell and TableCaption. Density, striping, gridlines, hover and a sticky header all cascade from the root. For sorting, filtering, pagination and selection, use DataTable, which is built on these primitives.',
     category: 'data-display',
-    import: "import { SimpleTable } from 'veil-ui';",
+    import: "import {\n  Table, TableHeader, TableBody, TableFooter,\n  TableRow, TableHead, TableCell, TableCaption,\n} from 'veil-ui';",
+    subComponents: ['TableHeader', 'TableBody', 'TableFooter', 'TableRow', 'TableHead', 'TableCell', 'TableCaption'],
     props: [
-      { name: 'columns', type: 'SimpleTableColumn<T>[]', description: 'Column definitions' },
-      { name: 'data', type: 'T[]', description: 'Row data' },
-      { name: 'footer', type: 'ReactNode', description: 'Footer content' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Row density. Cascades to every head and cell.' },
+      { name: 'striped', type: 'boolean', default: 'false', description: 'Zebra striping on body rows.' },
+      { name: 'bordered', type: 'boolean', default: 'true', description: 'Outer border and rounded container.' },
+      { name: 'gridlines', type: 'boolean', default: 'false', description: 'Vertical gridlines between columns.' },
+      { name: 'hoverable', type: 'boolean', default: 'true', description: 'Row hover highlight.' },
+      { name: 'stickyHeader', type: 'boolean', default: 'false', description: 'Keep the header visible while the body scrolls. Pair with maxHeight.' },
+      { name: 'maxHeight', type: 'number | string', description: 'Constrains the scroll container, e.g. 360 or "24rem".' },
+      { name: 'classNames', type: 'SlotClassNames<TableSlot>', description: 'Per-slot class overrides. Slots: `base`, `table`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Compose the primitives directly for full control over markup.",
+        code: "<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Role</TableHead>\n      <TableHead align=\"right\">Commits</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Ada Lovelace</TableCell>\n      <TableCell>Engineer</TableCell>\n      <TableCell align=\"right\">1,204</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell>Grace Hopper</TableCell>\n      <TableCell>Admiral</TableCell>\n      <TableCell align=\"right\">982</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell>Alan Turing</TableCell>\n      <TableCell>Researcher</TableCell>\n      <TableCell align=\"right\">1,733</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>",
+      },
+      {
+        id: 'density',
+        title: "Density, Striping & Gridlines",
+        description: "size cascades to every head and cell. Combine with striped and gridlines to tune information density.",
+        code: "<div className=\"w-full space-y-6\">\n  {(['sm', 'md', 'lg'] as const).map((size) => (\n    <Table key={size} size={size} striped gridlines>\n      <TableHeader>\n        <TableRow>\n          <TableHead>size=&quot;{size}&quot;</TableHead>\n          <TableHead>Status</TableHead>\n          <TableHead align=\"right\">Value</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <TableRow>\n          <TableCell>First row</TableCell>\n          <TableCell><Badge variant=\"success\">Active</Badge></TableCell>\n          <TableCell align=\"right\">128</TableCell>\n        </TableRow>\n        <TableRow>\n          <TableCell>Second row</TableCell>\n          <TableCell><Badge variant=\"warning\">Pending</Badge></TableCell>\n          <TableCell align=\"right\">64</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  ))}\n</div>",
+      },
+      {
+        id: 'sticky',
+        title: "Sticky Header",
+        description: "Pin the header and cap the height so long tables stay readable.",
+        code: "<Table stickyHeader maxHeight={220}>\n  <TableHeader sticky>\n    <TableRow>\n      <TableHead>#</TableHead>\n      <TableHead>Event</TableHead>\n      <TableHead align=\"right\">Duration</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    {Array.from({ length: 14 }, (_, i) => (\n      <TableRow key={i}>\n        <TableCell>{i + 1}</TableCell>\n        <TableCell>Build step {i + 1}</TableCell>\n        <TableCell align=\"right\">{(i * 37) % 90}s</TableCell>\n      </TableRow>\n    ))}\n  </TableBody>\n</Table>",
+      },
+      {
+        id: 'footer',
+        title: "Footer & Caption",
+        description: "TableFooter carries totals; TableCaption describes the table for assistive tech.",
+        code: "<Table>\n  <TableCaption>Quarterly revenue by region, in thousands.</TableCaption>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Region</TableHead>\n      <TableHead align=\"right\">Q1</TableHead>\n      <TableHead align=\"right\">Q2</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Europe</TableCell>\n      <TableCell align=\"right\">412</TableCell>\n      <TableCell align=\"right\">508</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell>Americas</TableCell>\n      <TableCell align=\"right\">386</TableCell>\n      <TableCell align=\"right\">441</TableCell>\n    </TableRow>\n  </TableBody>\n  <TableFooter>\n    <TableRow>\n      <TableCell>Total</TableCell>\n      <TableCell align=\"right\">798</TableCell>\n      <TableCell align=\"right\">949</TableCell>\n    </TableRow>\n  </TableFooter>\n</Table>",
+      },
     ],
   },
+
   {
     id: 'password-input',
     name: 'PasswordInput',
@@ -1406,6 +2062,15 @@ const [open, setOpen] = useState(false);
     import: "import { PasswordInput } from 'veil-ui';",
     props: [
       { name: 'placeholder', type: 'string', description: 'Placeholder text' },
+      { name: 'classNames', type: "SlotClassNames<PasswordInputSlot>", description: 'Per-slot class overrides. Slots: `base`, `input`, `toggle`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A password field with a built-in show/hide toggle.",
+        code: "<div className=\"w-full max-w-sm\">\n  <PasswordInput placeholder=\"Enter your password\" />\n</div>",
+      },
     ],
   },
   {
@@ -1417,6 +2082,21 @@ const [open, setOpen] = useState(false);
     props: [
       { name: 'loading', type: 'boolean', description: 'Show spinner' },
       { name: 'onClear', type: '() => void', description: 'Clear handler' },
+      { name: 'classNames', type: "SlotClassNames<SearchInputSlot>", description: 'Per-slot class overrides. Slots: `base`, `icon`, `input`, `clear`, `spinner`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A search field with a leading icon and a clear button once there is a value.",
+        code: "const [query, setQuery] = useState('');\n\n<div className=\"w-full max-w-sm\">\n  <SearchInput\n    placeholder=\"Search components\u2026\"\n    value={query}\n    onChange={(e) => setQuery(e.target.value)}\n    onClear={() => setQuery('')}\n  />\n</div>",
+      },
+      {
+        id: 'loading',
+        title: "Loading",
+        description: "Set loading while results are in flight; the spinner replaces the clear button.",
+        code: "<div className=\"w-full max-w-sm\">\n  <SearchInput placeholder=\"Searching\u2026\" value=\"veil\" loading readOnly />\n</div>",
+      },
     ],
   },
   {
@@ -1431,6 +2111,21 @@ const [open, setOpen] = useState(false);
       { name: 'onTagsChange', type: '(tags: string[]) => void', description: 'Change handler' },
       { name: 'placeholder', type: 'string', default: "'Add tag...'", description: 'Input placeholder' },
       { name: 'maxTags', type: 'number', description: 'Max tag count' },
+      { name: 'classNames', type: "SlotClassNames<TagsInputSlot>", description: 'Per-slot class overrides. Slots: `base`, `tag`, `remove`, `input`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Type and press Enter or comma to add a tag; Backspace removes the last one.",
+        code: "const [tags, setTags] = useState(['react', 'tailwind']);\n\n<div className=\"w-full max-w-sm space-y-2\">\n  <TagsInput tags={tags} onTagsChange={setTags} placeholder=\"Add a technology\u2026\" />\n  <p className=\"text-xs text-veil-text-muted\">{tags.length} tag(s)</p>\n</div>",
+      },
+      {
+        id: 'max-tags',
+        title: "Max Tags",
+        description: "Cap the list with maxTags \u2014 the input hides once the limit is reached.",
+        code: "const [tags, setTags] = useState(['one', 'two']);\n\n<div className=\"w-full max-w-sm\">\n  <TagsInput tags={tags} onTagsChange={setTags} maxTags={3} />\n</div>",
+      },
     ],
   },
   {
@@ -1440,9 +2135,21 @@ const [open, setOpen] = useState(false);
     category: 'forms',
     import: "import { MultiSelect } from 'veil-ui';",
     props: [
-      { name: 'options', type: 'MultiSelectOption[]', description: 'Dropdown options' },
+      { name: 'options', type: 'MultiSelectOption[]', description: 'Dropdown options', required: true },
       { name: 'value', type: 'string[]', description: 'Selected values' },
       { name: 'onValueChange', type: '(value: string[]) => void', description: 'Change handler' },
+      { name: 'defaultValue', type: "string[]", default: "[]", description: 'Initial value when uncontrolled.' },
+      { name: 'placeholder', type: "string", default: "Select items...", description: 'Placeholder text shown when empty.' },
+      { name: 'disabled', type: "boolean", description: 'Disable interaction.' },
+      { name: 'classNames', type: "SlotClassNames<MultiSelectSlot>", description: 'Per-slot class overrides. Slots: `base`, `trigger`, `value`, `icon`, `content`, `item`, `checkbox`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Pick several options from a dropdown; selections show as a summary.",
+        code: "const [value, setValue] = useState(['react']);\n\n<div className=\"w-full max-w-sm\">\n  <MultiSelect\n    value={value}\n    onValueChange={setValue}\n    placeholder=\"Choose frameworks\u2026\"\n    options={[\n      { value: 'react', label: 'React' },\n      { value: 'vue', label: 'Vue' },\n      { value: 'svelte', label: 'Svelte' },\n      { value: 'angular', label: 'Angular', disabled: true },\n    ]}\n  />\n</div>",
+      },
     ],
   },
   {
@@ -1456,6 +2163,17 @@ const [open, setOpen] = useState(false);
       { name: 'onValueChange', type: '(date: Date | undefined) => void', description: 'Change handler' },
       { name: 'placeholder', type: 'string', default: "'Pick a date...'", description: 'Placeholder text' },
       { name: 'disabledDates', type: '(date: Date) => boolean', description: 'Disable specific dates' },
+      { name: 'classNames', type: "SlotClassNames<DatePickerSlot>", description: 'Per-slot class overrides. Slots: `base`, `trigger`, `value`, `icon`, `popover`.' },
+      { name: 'defaultValue', type: "Date", description: 'Initial value when uncontrolled.' },
+      { name: 'disabled', type: "boolean", description: 'Disable interaction.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A trigger button that opens a calendar popover.",
+        code: "const [date, setDate] = useState<Date | undefined>();\n\n<div className=\"w-full max-w-xs\">\n  <DatePicker value={date} onValueChange={setDate} placeholder=\"Pick a date\u2026\" />\n</div>",
+      },
     ],
   },
   {
@@ -1465,7 +2183,15 @@ const [open, setOpen] = useState(false);
     category: 'navigation',
     import: "import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from 'veil-ui';",
     props: [
-      { name: 'children', type: 'ReactNode', description: 'Menu items' },
+      { name: 'children', type: 'ReactNode', description: 'Menu items', required: true },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A horizontal application menu bar.",
+        code: "<Menubar>\n  <MenubarMenu>\n    <MenubarTrigger>File</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>New file</MenubarItem>\n      <MenubarItem>Open\u2026</MenubarItem>\n      <MenubarSeparator />\n      <MenubarItem>Save</MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n  <MenubarMenu>\n    <MenubarTrigger>Edit</MenubarTrigger>\n    <MenubarContent>\n      <MenubarLabel>History</MenubarLabel>\n      <MenubarItem>Undo</MenubarItem>\n      <MenubarItem>Redo</MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>",
+      },
     ],
     subComponents: ['MenubarMenu', 'MenubarTrigger', 'MenubarContent', 'MenubarItem', 'MenubarSeparator', 'MenubarLabel', 'MenubarSub', 'MenubarSubTrigger', 'MenubarSubContent'],
   },
@@ -1476,9 +2202,19 @@ const [open, setOpen] = useState(false);
     category: 'overlay',
     import: "import { Drawer, DrawerHeader, DrawerTitle, DrawerContent, DrawerFooter } from 'veil-ui';",
     props: [
-      { name: 'open', type: 'boolean', description: 'Controlled open state' },
-      { name: 'onClose', type: '() => void', description: 'Close handler' },
+      { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
+      { name: 'onClose', type: '() => void', description: 'Close handler', required: true },
       { name: 'side', type: "'top' | 'right' | 'bottom' | 'left'", default: "'right'", description: 'Slide direction' },
+      { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
+      { name: 'classNames', type: "SlotClassNames<DrawerSlot>", description: 'Per-slot class overrides. Slots: `base`, `overlay`, `panel`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A slide-over panel with a header, body and footer.",
+        code: "const [open, setOpen] = useState(false);\n\n<div>\n  <Button variant=\"outline\" onClick={() => setOpen(true)}>Open drawer</Button>\n  <Drawer open={open} onClose={() => setOpen(false)}>\n    <DrawerHeader>\n      <DrawerTitle>Notifications</DrawerTitle>\n      <DrawerClose onClick={() => setOpen(false)}>\u00d7</DrawerClose>\n    </DrawerHeader>\n    <DrawerContent>\n      <p className=\"text-sm text-veil-text-muted\">You have no new notifications.</p>\n    </DrawerContent>\n    <DrawerFooter>\n      <Button size=\"sm\" onClick={() => setOpen(false)}>Done</Button>\n    </DrawerFooter>\n  </Drawer>\n</div>",
+      },
     ],
     subComponents: ['DrawerHeader', 'DrawerTitle', 'DrawerClose', 'DrawerContent', 'DrawerFooter'],
   },
@@ -1489,10 +2225,18 @@ const [open, setOpen] = useState(false);
     category: 'overlay',
     import: "import { Tour } from 'veil-ui';",
     props: [
-      { name: 'steps', type: 'TourStep[]', description: 'Tour steps' },
-      { name: 'open', type: 'boolean', description: 'Controlled open state' },
-      { name: 'onClose', type: '() => void', description: 'Close handler' },
+      { name: 'steps', type: 'TourStep[]', description: 'Tour steps', required: true },
+      { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
+      { name: 'onClose', type: '() => void', description: 'Close handler', required: true },
       { name: 'onComplete', type: '() => void', description: 'Completion handler' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A guided walkthrough. Each step targets an element by CSS selector and spotlights it.",
+        code: "const [open, setOpen] = useState(false);\n\n<div className=\"space-y-4\">\n  <div className=\"flex gap-3\">\n    <Button id=\"tour-save\" size=\"sm\">Save</Button>\n    <Button id=\"tour-share\" size=\"sm\" variant=\"outline\">Share</Button>\n  </div>\n  <Button size=\"sm\" variant=\"ghost\" onClick={() => setOpen(true)}>\n    Start tour\n  </Button>\n  <Tour\n    open={open}\n    onClose={() => setOpen(false)}\n    onComplete={() => setOpen(false)}\n    steps={[\n      {\n        target: '#tour-save',\n        title: 'Save your work',\n        description: 'Changes are stored instantly and versioned automatically.',\n      },\n      {\n        target: '#tour-share',\n        title: 'Share with the team',\n        description: 'Invite collaborators or generate a public link.',\n      },\n    ]}\n  />\n</div>",
+      },
     ],
   },
   {
@@ -1507,31 +2251,114 @@ const [open, setOpen] = useState(false);
       { name: 'description', type: 'string', description: 'Toast body' },
       { name: 'duration', type: 'number', default: '4000', description: 'Auto-dismiss ms' },
     ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A stacked toaster. Wrap the subtree in SonnerProvider, then call addToast from useSonner.",
+        code: "<SonnerProvider>\n  <SonnerDemoButtons />\n</SonnerProvider>",
+      },
+    ],
   },
   {
     id: 'file-upload',
     name: 'FileUpload',
-    description: 'Drag-and-drop file upload with file list and remove support.',
+    description: 'A drop zone with click-to-browse, image thumbnails, list or grid previews, and validation for file type, size and count. Sizing is controllable and the accept rule is enforced on drops as well as through the picker.',
     category: 'forms',
     import: "import { FileUpload } from 'veil-ui';",
     props: [
-      { name: 'files', type: 'FileUploadFile[]', description: 'Controlled files' },
-      { name: 'onFilesChange', type: '(files: FileUploadFile[]) => void', description: 'Change handler' },
-      { name: 'accept', type: 'string', description: 'Accepted MIME types' },
-      { name: 'multiple', type: 'boolean', default: 'false', description: 'Allow multiple files' },
-      { name: 'maxSize', type: 'number', description: 'Max file size in bytes' },
+      { name: 'files', type: 'FileUploadFile[]', description: 'Controlled file list. Each entry carries the underlying File and, for images, a preview URL.' },
+      { name: 'onFilesChange', type: '(files: FileUploadFile[]) => void', description: 'Called with the next accepted files.' },
+      { name: 'onReject', type: '(rejections: FileRejection[]) => void', description: 'Called with anything rejected by accept, maxSize or maxFiles, each with a reason.' },
+      { name: 'accept', type: 'string', description: 'Accept rule, e.g. "image/*,.pdf". Enforced on drop as well as in the file picker.' },
+      { name: 'multiple', type: 'boolean', default: 'false', description: 'Allow more than one file.' },
+      { name: 'maxSize', type: 'number', description: 'Maximum size per file, in bytes.' },
+      { name: 'maxFiles', type: 'number', description: 'Maximum number of files.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable the drop zone and picker.' },
+      { name: 'icon', type: 'ReactNode', description: 'Glyph shown in the drop zone.' },
+      { name: 'title', type: 'ReactNode', default: "'Click or drag files to upload'", description: 'Headline inside the drop zone.' },
+      { name: 'hint', type: 'ReactNode', description: 'Secondary line. Derived from accept and maxSize when omitted.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Drop zone padding and text scale.' },
+      { name: 'height', type: "number | string | 'auto'", description: 'Drop zone height — a number (px), any CSS length, or auto to size to content.' },
+      { name: 'width', type: 'number | string', description: 'Drop zone width. Fills its container by default.' },
+      { name: 'preview', type: "'none' | 'list' | 'grid'", default: "'list'", description: 'How accepted files are shown. Grid renders image thumbnails.' },
+      { name: 'classNames', type: 'SlotClassNames<FileUploadSlot>', description: 'Per-slot class overrides. Slots: `base`, `dropzone`, `icon`, `title`, `hint`, `input`, `list`, `item`, `thumb`, `fileName`, `fileSize`, `remove`, `error`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Click or drop files. Images get a thumbnail; anything else falls back to a file glyph.",
+        code: "const [files, setFiles] = useState<FileUploadFile[]>([]);\n\n<div className=\"w-full max-w-sm\">\n  <FileUpload files={files} onFilesChange={setFiles} multiple />\n</div>",
+      },
+      {
+        id: 'validation',
+        title: "Accept, Size & Count",
+        description: "accept is enforced on drops as well as through the picker. Rejections surface an inline message and fire onReject.",
+        code: "const [files, setFiles] = useState<FileUploadFile[]>([]);\n\n<div className=\"w-full max-w-sm\">\n  <FileUpload\n    files={files}\n    onFilesChange={setFiles}\n    onReject={(rejections) => console.warn('rejected', rejections)}\n    accept=\"image/*\"\n    maxSize={2 * 1024 * 1024}\n    maxFiles={3}\n    multiple\n  />\n</div>",
+      },
+      {
+        id: 'grid',
+        title: "Grid Preview",
+        description: "preview=\"grid\" lays accepted files out as thumbnails, with a remove control on hover.",
+        code: "const [files, setFiles] = useState<FileUploadFile[]>([]);\n\n<div className=\"w-full max-w-md\">\n  <FileUpload\n    files={files}\n    onFilesChange={setFiles}\n    accept=\"image/*\"\n    multiple\n    preview=\"grid\"\n    title=\"Drop images here\"\n  />\n</div>",
+      },
+      {
+        id: 'sizing',
+        title: "Icon, Size & Height",
+        description: "Swap the icon, pick a density, and set an explicit height \u2014 or leave it to size to its content.",
+        code: "<div className=\"w-full space-y-4\">\n  <FileUpload size=\"sm\" title=\"Small\" />\n  <FileUpload\n    size=\"lg\"\n    height={200}\n    title=\"Tall drop zone\"\n    hint=\"height={200}\"\n    icon={\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" className=\"h-full w-full\">\n        <path d=\"M12 17V7m0 0-4 4m4-4 4 4\" stroke=\"currentColor\" strokeWidth=\"1.7\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n        <rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\" stroke=\"currentColor\" strokeWidth=\"1.7\" />\n      </svg>\n    }\n  />\n</div>",
+      },
     ],
   },
+
   {
     id: 'timeline',
     name: 'Timeline',
-    description: 'Vertical step timeline for activity feeds and roadmaps.',
+    description: 'A sequence of events along a vertical or horizontal axis. Each item takes a variant, an optional icon rendered inside the dot, and free-form title, description and time. Horizontal timelines stack vertically on narrow screens.',
     category: 'data-display',
     import: "import { Timeline } from 'veil-ui';",
     props: [
-      { name: 'items', type: 'TimelineItemData[]', description: 'Timeline steps' },
+      { name: 'items', type: 'TimelineItemData[]', required: true, description: 'Items: id, title, description, time, variant and an optional icon.' },
+      { name: 'orientation', type: "'vertical' | 'horizontal'", default: "'vertical'", description: 'Axis the timeline runs along.' },
+      { name: 'responsive', type: 'boolean', default: 'true', description: 'Horizontal timelines stack vertically below the sm breakpoint. Set false to stay horizontal at every width.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Dot and text scale. Icons are sized to match.' },
+      { name: 'classNames', type: 'SlotClassNames<TimelineSlot>', description: 'Per-slot class overrides. Slots: `base`, `item`, `indicator`, `dot`, `icon`, `connector`, `content`, `title`, `description`, `time`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A vertical sequence. The connector grows to fill the rail between dots, so it can never collapse.",
+        code: "<Timeline\n  items={[\n    { id: '1', title: 'Order placed', time: '09:14', variant: 'success' },\n    { id: '2', title: 'Payment confirmed', description: 'Charged to \u2022\u2022\u2022\u2022 4242', time: '09:15', variant: 'success' },\n    { id: '3', title: 'Preparing shipment', description: 'Packing at the Leeds warehouse', time: '11:02', variant: 'active' },\n    { id: '4', title: 'Out for delivery', time: 'Expected tomorrow' },\n  ]}\n/>",
+      },
+      {
+        id: 'icons',
+        title: "Custom Icons",
+        description: "Pass any node as `icon` and it renders inside the dot, sized to match the timeline.",
+        code: "const checkIcon = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\">\n    <path d=\"m5 12.5 4.5 4.5L19 7\" stroke=\"currentColor\" strokeWidth=\"2.4\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n  </svg>\n);\n\nconst truckIcon = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\">\n    <path d=\"M2.5 7.5h11v9h-11zM13.5 11h4l3 3v2.5h-7z\" stroke=\"currentColor\" strokeWidth=\"1.8\" strokeLinejoin=\"round\" />\n    <circle cx=\"7\" cy=\"17.5\" r=\"1.8\" stroke=\"currentColor\" strokeWidth=\"1.8\" />\n    <circle cx=\"17\" cy=\"17.5\" r=\"1.8\" stroke=\"currentColor\" strokeWidth=\"1.8\" />\n  </svg>\n);\n\nconst clockIcon = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\">\n    <circle cx=\"12\" cy=\"12\" r=\"8.5\" stroke=\"currentColor\" strokeWidth=\"1.8\" />\n    <path d=\"M12 7.5V12l3 2\" stroke=\"currentColor\" strokeWidth=\"1.8\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n  </svg>\n);\n\nconst alertIcon = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\">\n    <path d=\"M12 8v5M12 16.5h.01\" stroke=\"currentColor\" strokeWidth=\"2.2\" strokeLinecap=\"round\" />\n    <circle cx=\"12\" cy=\"12\" r=\"8.5\" stroke=\"currentColor\" strokeWidth=\"1.8\" />\n  </svg>\n);\n\n<Timeline\n  items={[\n    { id: '1', title: 'Order placed', time: '09:14', variant: 'success', icon: checkIcon },\n    { id: '2', title: 'Payment confirmed', time: '09:15', variant: 'success', icon: checkIcon },\n    { id: '3', title: 'Out for delivery', description: 'Driver assigned', time: '11:02', variant: 'active', icon: truckIcon },\n    { id: '4', title: 'Delivery delayed', description: 'Weather disruption on the route', time: '14:30', variant: 'warning', icon: alertIcon },\n    { id: '5', title: 'Estimated arrival', time: 'Tomorrow, 09:00', icon: clockIcon },\n  ]}\n/>",
+      },
+      {
+        id: 'horizontal',
+        title: "Horizontal",
+        description: "Set orientation=\"horizontal\" to run along the x-axis \u2014 good for checkout or onboarding progress.",
+        code: "const checkIcon = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\">\n    <path d=\"m5 12.5 4.5 4.5L19 7\" stroke=\"currentColor\" strokeWidth=\"2.4\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n  </svg>\n);\n\n<Timeline\n  orientation=\"horizontal\"\n  items={[\n    { id: '1', title: 'Cart', time: 'Done', variant: 'success', icon: checkIcon },\n    { id: '2', title: 'Address', time: 'Done', variant: 'success', icon: checkIcon },\n    { id: '3', title: 'Payment', time: 'In progress', variant: 'active' },\n    { id: '4', title: 'Confirm', time: 'Pending' },\n  ]}\n/>",
+      },
+      {
+        id: 'responsive',
+        title: "Responsive",
+        description: "Horizontal timelines stack vertically below the sm breakpoint so they stay readable \u2014 narrow this window to see it flip. Pass responsive={false} to keep it horizontal at every width.",
+        code: "<Timeline\n  orientation=\"horizontal\"\n  items={[\n    { id: '1', title: 'Draft', description: 'Created by Ada', variant: 'success' },\n    { id: '2', title: 'In review', description: 'Two approvals needed', variant: 'active' },\n    { id: '3', title: 'Published', description: 'Goes live automatically' },\n  ]}\n/>",
+      },
+      {
+        id: 'variants',
+        title: "Variants & Sizes",
+        description: "Five semantic variants, and three sizes that scale the dot, icon and text together.",
+        code: "const checkIcon = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\">\n    <path d=\"m5 12.5 4.5 4.5L19 7\" stroke=\"currentColor\" strokeWidth=\"2.4\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n  </svg>\n);\n\nconst alertIcon = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\">\n    <path d=\"M12 8v5M12 16.5h.01\" stroke=\"currentColor\" strokeWidth=\"2.2\" strokeLinecap=\"round\" />\n    <circle cx=\"12\" cy=\"12\" r=\"8.5\" stroke=\"currentColor\" strokeWidth=\"1.8\" />\n  </svg>\n);\n\n<div className=\"w-full space-y-8\">\n  {(['sm', 'md', 'lg'] as const).map((size) => (\n    <Timeline\n      key={size}\n      size={size}\n      items={[\n        { id: `${size}-1`, title: `size=\"${size}\" \u2014 default` },\n        { id: `${size}-2`, title: 'active', variant: 'active' },\n        { id: `${size}-3`, title: 'success', variant: 'success', icon: checkIcon },\n        { id: `${size}-4`, title: 'warning', variant: 'warning', icon: alertIcon },\n        { id: `${size}-5`, title: 'error', variant: 'error', icon: alertIcon },\n      ]}\n    />\n  ))}\n</div>",
+      },
     ],
   },
+
   {
     id: 'rating',
     name: 'Rating',
@@ -1544,6 +2371,22 @@ const [open, setOpen] = useState(false);
       { name: 'max', type: 'number', default: '5', description: 'Max stars' },
       { name: 'readonly', type: 'boolean', default: 'false', description: 'Disable interaction' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Star size' },
+      { name: 'defaultValue', type: "number", default: "0", description: 'Initial value when uncontrolled.' },
+      { name: 'classNames', type: "SlotClassNames<RatingSlot>", description: 'Per-slot class overrides. Slots: `base`, `item`, `icon`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Click a star to set the rating; hover to preview.",
+        code: "const [rating, setRating] = useState(3);\n\n<div className=\"flex items-center gap-3\">\n  <Rating value={rating} onValueChange={setRating} />\n  <span className=\"text-sm text-veil-text-muted\">{rating} / 5</span>\n</div>",
+      },
+      {
+        id: 'readonly',
+        title: "Read-only & Sizes",
+        description: "Set readonly to display a score, and size to fit the context.",
+        code: "<div className=\"flex flex-col gap-3\">\n  <Rating value={4} readonly size=\"sm\" />\n  <Rating value={3.5} readonly size=\"md\" />\n  <Rating value={5} readonly size=\"lg\" />\n</div>",
+      },
     ],
   },
   {
@@ -1558,6 +2401,22 @@ const [open, setOpen] = useState(false);
       { name: 'min', type: 'number', description: 'Minimum value' },
       { name: 'max', type: 'number', description: 'Maximum value' },
       { name: 'step', type: 'number', default: '1', description: 'Step increment' },
+      { name: 'defaultValue', type: "number", description: 'Initial value when uncontrolled.' },
+      { name: 'classNames', type: "SlotClassNames<NumberInputSlot>", description: 'Per-slot class overrides. Slots: `base`, `input`, `increment`, `decrement`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Increment and decrement buttons flank the field; the value clamps to min/max.",
+        code: "const [qty, setQty] = useState(1);\n\n<div className=\"flex items-center gap-3\">\n  <NumberInput value={qty} onValueChange={setQty} min={1} max={10} />\n  <span className=\"text-sm text-veil-text-muted\">Quantity: {qty}</span>\n</div>",
+      },
+      {
+        id: 'step',
+        title: "Custom Step",
+        description: "Use step for fractional or coarse increments.",
+        code: "const [price, setPrice] = useState(9.5);\n\n<NumberInput value={price} onValueChange={setPrice} min={0} max={100} step={0.5} />",
+      },
     ],
   },
   {
@@ -1569,6 +2428,16 @@ const [open, setOpen] = useState(false);
     props: [
       { name: 'value', type: 'string', description: 'Hex color value' },
       { name: 'onValueChange', type: '(value: string) => void', description: 'Change handler' },
+      { name: 'classNames', type: "SlotClassNames<ColorPickerSlot>", description: 'Per-slot class overrides. Slots: `base`, `header`, `preview`, `input`, `swatches`, `swatch`.' },
+      { name: 'defaultValue', type: "string", default: "#6366f1", description: 'Initial value when uncontrolled.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A hex field with a live preview and a preset swatch grid.",
+        code: "const [color, setColor] = useState('#7B6BF7');\n\n<div className=\"w-full max-w-xs\">\n  <ColorPicker value={color} onValueChange={setColor} />\n</div>",
+      },
     ],
   },
   {
@@ -1578,9 +2447,18 @@ const [open, setOpen] = useState(false);
     category: 'navigation',
     import: "import { BottomNavigation } from 'veil-ui';",
     props: [
-      { name: 'items', type: 'BottomNavItem[]', description: 'Navigation items' },
+      { name: 'items', type: 'BottomNavItem[]', description: 'Navigation items', required: true },
       { name: 'value', type: 'string', description: 'Active item value' },
       { name: 'onValueChange', type: '(value: string) => void', description: 'Selection handler' },
+      { name: 'classNames', type: "SlotClassNames<BottomNavigationSlot>", description: 'Per-slot class overrides. Slots: `base`, `item`, `icon`, `label`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A mobile tab bar with icon and label items.",
+        code: "const [tab, setTab] = useState('home');\n\n<div className=\"relative w-full max-w-sm h-24 rounded-veil-lg border border-veil-border overflow-hidden\">\n  <BottomNavigation\n    className=\"absolute\"\n    value={tab}\n    onValueChange={setTab}\n    items={[\n      { value: 'home', label: 'Home', icon: (\n        <svg viewBox=\"0 0 15 15\" fill=\"none\" className=\"h-5 w-5\"><path d=\"M7.5 1.5l6 5v7h-4v-4h-4v4h-4v-7l6-5z\" stroke=\"currentColor\" strokeWidth=\"1.1\" strokeLinejoin=\"round\"/></svg>\n      ) },\n      { value: 'search', label: 'Search', icon: (\n        <svg viewBox=\"0 0 15 15\" fill=\"none\" className=\"h-5 w-5\"><circle cx=\"6.5\" cy=\"6.5\" r=\"4.5\" stroke=\"currentColor\" strokeWidth=\"1.1\"/><path d=\"M10 10l3 3\" stroke=\"currentColor\" strokeWidth=\"1.1\" strokeLinecap=\"round\"/></svg>\n      ) },\n      { value: 'profile', label: 'Profile', icon: (\n        <svg viewBox=\"0 0 15 15\" fill=\"none\" className=\"h-5 w-5\"><circle cx=\"7.5\" cy=\"5\" r=\"2.5\" stroke=\"currentColor\" strokeWidth=\"1.1\"/><path d=\"M2.5 13c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5\" stroke=\"currentColor\" strokeWidth=\"1.1\" strokeLinecap=\"round\"/></svg>\n      ) },\n    ]}\n  />\n</div>",
+      },
     ],
   },
   {
@@ -1590,23 +2468,57 @@ const [open, setOpen] = useState(false);
     category: 'overlay',
     import: "import { Lightbox } from 'veil-ui';",
     props: [
-      { name: 'open', type: 'boolean', description: 'Controlled open state' },
-      { name: 'onClose', type: '() => void', description: 'Close handler' },
-      { name: 'images', type: 'string[]', description: 'Image URLs' },
+      { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
+      { name: 'onClose', type: '() => void', description: 'Close handler', required: true },
+      { name: 'images', type: 'string[]', description: 'Image URLs', required: true },
       { name: 'currentIndex', type: 'number', default: '0', description: 'Current image index' },
       { name: 'onIndexChange', type: '(index: number) => void', description: 'Index change handler' },
+      { name: 'classNames', type: "SlotClassNames<LightboxSlot>", description: 'Per-slot class overrides. Slots: `base`, `close`, `prev`, `next`, `image`, `counter`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "A full-screen image viewer with previous/next navigation.",
+        code: "const images = [\n  'https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=1200',\n  'https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1200',\n];\nconst [open, setOpen] = useState(false);\nconst [index, setIndex] = useState(0);\n\n<div>\n  <div className=\"flex gap-2\">\n    {images.map((src, i) => (\n      <button\n        key={src}\n        onClick={() => { setIndex(i); setOpen(true); }}\n        className=\"h-20 w-28 overflow-hidden rounded-veil border border-veil-border\"\n      >\n        <img src={src} alt=\"\" className=\"h-full w-full object-cover\" />\n      </button>\n    ))}\n  </div>\n  <Lightbox\n    open={open}\n    onClose={() => setOpen(false)}\n    images={images}\n    currentIndex={index}\n    onIndexChange={setIndex}\n  />\n</div>",
+      },
     ],
   },
   {
     id: 'scroll-to-top',
     name: 'ScrollToTop',
-    description: 'Floating button that appears on scroll.',
+    description: 'A floating button that fades in past a scroll threshold, with a ring that fills to show how far down the page you are. Can scroll the window or any scrollable element.',
     category: 'foundation',
     import: "import { ScrollToTop } from 'veil-ui';",
     props: [
-      { name: 'threshold', type: 'number', default: '400', description: 'Scroll px before showing' },
+      { name: 'threshold', type: 'number', default: '400', description: 'Scroll distance, in px, before the button appears.' },
+      { name: 'showProgress', type: 'boolean', default: 'true', description: 'Ring around the button that fills with scroll progress.' },
+      { name: 'showPercentage', type: 'boolean', default: 'false', description: 'Replaces the arrow with the scroll percentage.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size.' },
+      { name: 'position', type: "'bottom-right' | 'bottom-left' | 'bottom-center'", default: "'bottom-right'", description: 'Where it docks in the viewport.' },
+      { name: 'offset', type: 'number', default: '24', description: 'Distance from the viewport edges, in px.' },
+      { name: 'icon', type: 'ReactNode', description: 'Custom glyph. Defaults to an upward arrow.' },
+      { name: 'target', type: 'RefObject<HTMLElement | null>', description: 'Scrollable element to track and scroll. Defaults to the window.' },
+      { name: 'smooth', type: 'boolean', default: 'true', description: 'Smooth scrolling. Automatically disabled under prefers-reduced-motion.' },
+      { name: 'label', type: 'string', default: "'Scroll to top'", description: 'Accessible name.' },
+      { name: 'classNames', type: 'SlotClassNames<ScrollToTopSlot>', description: 'Per-slot class overrides. Slots: `base`, `ring`, `ringTrack`, `ringProgress`, `icon`, `percent`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Scroll this page \u2014 the button fades in past the threshold and its ring fills to show how far down you are.",
+        code: "<ScrollToTop threshold={200} />",
+      },
+      {
+        id: 'variants',
+        title: "Size, Position & Percentage",
+        description: "Dock it to any bottom corner, pick a size, and swap the arrow for a live percentage. These render inline so you can compare them.",
+        code: "<div className=\"flex flex-wrap items-center gap-6\">\n  {(['sm', 'md', 'lg'] as const).map((size) => (\n    <div key={size} className=\"flex flex-col items-center gap-2\">\n      <div className=\"relative h-16 w-16\">\n        <ScrollToTop size={size} threshold={0} offset={0} className=\"!absolute !inset-0 !m-auto\" />\n      </div>\n      <span className=\"text-xs text-veil-text-muted\">{size}</span>\n    </div>\n  ))}\n  <div className=\"flex flex-col items-center gap-2\">\n    <div className=\"relative h-16 w-16\">\n      <ScrollToTop showPercentage threshold={0} offset={0} className=\"!absolute !inset-0 !m-auto\" />\n    </div>\n    <span className=\"text-xs text-veil-text-muted\">percentage</span>\n  </div>\n</div>",
+      },
     ],
   },
+
   {
     id: 'description-list',
     name: 'DescriptionList',
@@ -1614,7 +2526,16 @@ const [open, setOpen] = useState(false);
     category: 'data-display',
     import: "import { DescriptionList } from 'veil-ui';",
     props: [
-      { name: 'items', type: 'DescriptionItem[]', description: 'Key-value pairs' },
+      { name: 'items', type: 'DescriptionItem[]', description: 'Key-value pairs', required: true },
+      { name: 'classNames', type: "SlotClassNames<DescriptionListSlot>", description: 'Per-slot class overrides. Slots: `base`, `item`, `term`, `detail`.' },
+    ],
+    examples: [
+      {
+        id: 'basic',
+        title: "Basic",
+        description: "Key-value pairs in a two-column layout.",
+        code: "<DescriptionList\n  items={[\n    { term: 'Plan', detail: 'Pro (annual)' },\n    { term: 'Seats', detail: '12 of 20 used' },\n    { term: 'Renews', detail: '14 March 2027' },\n  ]}\n/>",
+      },
     ],
   },
   {
@@ -1627,6 +2548,22 @@ const [open, setOpen] = useState(false);
       { name: 'variant', type: "'default' | 'info' | 'warning' | 'success' | 'error'", default: "'default'", description: 'Visual style' },
       { name: 'dismissible', type: 'boolean', default: 'false', description: 'Show close button' },
       { name: 'icon', type: 'ReactNode', description: 'Leading icon' },
+      { name: 'onDismiss', type: "() => void", description: 'Called when the user dismisses it.' },
+      { name: 'classNames', type: "SlotClassNames<BannerSlot>", description: 'Per-slot class overrides. Slots: `base`, `icon`, `content`, `close`.' },
+    ],
+    examples: [
+      {
+        id: 'variants',
+        title: "Variants",
+        description: "Semantic colours for announcements and system messages.",
+        code: "<div className=\"w-full space-y-2\">\n  <Banner>A neutral announcement.</Banner>\n  <Banner variant=\"info\">A new version is available.</Banner>\n  <Banner variant=\"success\">Your changes have been saved.</Banner>\n  <Banner variant=\"warning\">Your trial ends in 3 days.</Banner>\n  <Banner variant=\"error\">We could not reach the server.</Banner>\n</div>",
+      },
+      {
+        id: 'dismissible',
+        title: "Dismissible",
+        description: "Set dismissible and handle onDismiss to let people close it.",
+        code: "const [open, setOpen] = useState(true);\n\n<div className=\"w-full\">\n  {open ? (\n    <Banner variant=\"info\" dismissible onDismiss={() => setOpen(false)}>\n      Scheduled maintenance on Sunday at 02:00 UTC.\n    </Banner>\n  ) : (\n    <Button size=\"sm\" variant=\"outline\" onClick={() => setOpen(true)}>\n      Show banner again\n    </Button>\n  )}\n</div>",
+      },
     ],
   },
 ];
