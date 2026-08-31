@@ -9,7 +9,7 @@ import {
   AvatarGroup,
   Input,
   Checkbox,
-} from 'veil-uikit';
+} from 'onyxkit';
 import { mixHex, easeInOutCubic } from '../utils/oklab';
 
 /**

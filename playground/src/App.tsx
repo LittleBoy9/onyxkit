@@ -5,7 +5,7 @@ import { LandingPage } from './components/LandingPage';
 import { ThemeToggle } from './components/ThemeToggle';
 import { registry } from './data/registry';
 import { exampleDemoMap } from './demos/exampleDemos';
-import { ToastProvider } from 'veil-uikit';
+import { ToastProvider } from 'onyxkit';
 import {
   ButtonDemo, BadgeDemo, AvatarDemo, SeparatorDemo, SkeletonDemo, TooltipDemo,
   InputDemo, TextareaDemo, LabelDemo, CheckboxDemo, RadioGroupDemo, SwitchDemo, SliderDemo, OTPInputDemo,

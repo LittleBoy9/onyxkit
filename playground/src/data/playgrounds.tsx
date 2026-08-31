@@ -6,7 +6,7 @@ import {
   CardContent, Label, SearchInput, NumberInput, Timeline,
   Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell,
   DataTable, TreeView, ScrollToTop, FileUpload, CardTitle, CardDescription, CardFooter,
-} from 'veil-uikit';
+} from 'onyxkit';
 
 /**
  * `default` is the COMPONENT's default — a value equal to it is omitted from the

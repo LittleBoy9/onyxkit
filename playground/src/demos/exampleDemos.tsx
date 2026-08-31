@@ -33,10 +33,10 @@ import {
   CardMedia,
   FloatingButton,
   VideoPlayer,
-} from 'veil-uikit';
-import type { DateRange } from 'veil-uikit';
+} from 'onyxkit';
+import type { DateRange } from 'onyxkit';
 import { VideoSourceStudio } from '../components/VideoSourceStudio';
-import type { DataTableColumn, FileUploadFile } from 'veil-uikit';
+import type { DataTableColumn, FileUploadFile } from 'onyxkit';
 
 // ─── Button ───
 
@@ -824,7 +824,7 @@ export function TypographyScaleDemo() {
 
 export function CopyButtonBasicDemo() {
   return (
-      <CopyButton text="npm install veil-uikit" />
+      <CopyButton text="npm install onyxkit" />
   );
 }
 

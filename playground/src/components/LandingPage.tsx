@@ -19,7 +19,7 @@ import {
   TabsTrigger,
   TabsContent,
   Spinner,
-} from 'veil-uikit';
+} from 'onyxkit';
 import { registry } from '../data/registry';
 import { ThemeStudio } from './ThemeStudio';
 import { useReveal } from '../hooks/useReveal';
@@ -505,7 +505,7 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
           </p>
           <div className="mt-8 flex flex-col items-center gap-4">
             <code className="rounded-veil border border-veil-border bg-veil-surface px-4 py-2.5 font-mono text-[13px] text-veil-text-secondary">
-              npm install veil-uikit
+              npm install onyxkit
             </code>
             <Button size="lg" onClick={onExplore}>Explore all components</Button>
           </div>

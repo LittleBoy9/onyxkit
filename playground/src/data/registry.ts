@@ -48,7 +48,7 @@ export const registry: ComponentDoc[] = [
     name: 'Button',
     description: 'Interactive button element with multiple variants and sizes. Use variants for different visual hierarchies, sizes for density control, and compose with icons for action clarity.',
     category: 'foundation',
-    import: "import { Button } from 'veil-uikit';",
+    import: "import { Button } from 'onyxkit';",
     props: [
       { name: 'variant', type: "'default' | 'outline' | 'ghost' | 'destructive'", default: "'default'", description: 'Visual style variant' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size' },
@@ -95,7 +95,7 @@ export const registry: ComponentDoc[] = [
         id: 'with-icons',
         title: 'With Icons',
         description: 'Compose with any icon library. The button handles layout spacing automatically.',
-        code: `import { Button } from 'veil-uikit';
+        code: `import { Button } from 'onyxkit';
 
 <Button>
   <svg width="16" height="16" viewBox="0 0 15 15" fill="none">
@@ -123,7 +123,7 @@ export const registry: ComponentDoc[] = [
     name: 'Badge',
     description: 'Small status indicator for UI elements. Use for labels, counts, and status markers.',
     category: 'foundation',
-    import: "import { Badge } from 'veil-uikit';",
+    import: "import { Badge } from 'onyxkit';",
     props: [
       { name: 'variant', type: "'default' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Color variant' },
       { name: 'className', type: 'string', description: 'Additional Tailwind classes' },
@@ -163,7 +163,7 @@ export const registry: ComponentDoc[] = [
     name: 'Avatar',
     description: 'User avatar with image fallback and status indicator. Falls back to initials when no image is provided.',
     category: 'foundation',
-    import: "import { Avatar } from 'veil-uikit';",
+    import: "import { Avatar } from 'onyxkit';",
     props: [
       { name: 'src', type: 'string', description: 'Image URL' },
       { name: 'alt', type: 'string', description: 'Alt text for image' },
@@ -221,7 +221,7 @@ export const registry: ComponentDoc[] = [
     name: 'Separator',
     description: 'Visual divider between content sections. Use for separating unrelated content or creating visual hierarchy.',
     category: 'foundation',
-    import: "import { Separator } from 'veil-uikit';",
+    import: "import { Separator } from 'onyxkit';",
     props: [
       { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Divider orientation' },
       { name: 'label', type: 'string', description: 'Optional centered text' },
@@ -265,7 +265,7 @@ export const registry: ComponentDoc[] = [
     name: 'Skeleton',
     description: 'Loading placeholder that reserves layout space while content arrives. Ships with sensible default dimensions, so a bare <Skeleton /> is visible without any sizing classes.',
     category: 'foundation',
-    import: "import { Skeleton } from 'veil-uikit';",
+    import: "import { Skeleton } from 'onyxkit';",
     props: [
       { name: 'shape', type: "'text' | 'rectangle' | 'rounded' | 'circle'", default: "'rectangle'", description: 'Preset shape and default size. `circle` is square so it renders as an actual circle.' },
       { name: 'animation', type: "'pulse' | 'shimmer' | 'none'", default: "'pulse'", description: 'Loading animation. `shimmer` sweeps a highlight across the block; both stop under prefers-reduced-motion.' },
@@ -307,7 +307,7 @@ export const registry: ComponentDoc[] = [
     name: 'Tooltip',
     description: 'Simple hover tooltip with configurable position. Wraps any element to show contextual help on hover.',
     category: 'foundation',
-    import: "import { Tooltip } from 'veil-uikit';",
+    import: "import { Tooltip } from 'onyxkit';",
     props: [
       { name: 'content', type: 'ReactNode', description: 'Tooltip content', required: true },
       { name: 'side', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'", description: 'Tooltip position' },
@@ -323,7 +323,7 @@ export const registry: ComponentDoc[] = [
         id: 'positions',
         title: 'Positions',
         description: 'Tooltips can appear on all four sides of the trigger.',
-        code: `import { Tooltip, Button } from 'veil-uikit';
+        code: `import { Tooltip, Button } from 'onyxkit';
 
 <div className="flex flex-wrap gap-3">
   <Tooltip content="Top tooltip">
@@ -361,7 +361,7 @@ export const registry: ComponentDoc[] = [
     name: 'Input',
     description: 'Text input with label and error state support. Built on native input with enhanced styling for focus states, errors, and disabled appearance.',
     category: 'forms',
-    import: "import { Input } from 'veil-uikit';",
+    import: "import { Input } from 'onyxkit';",
     props: [
       { name: 'label', type: 'string', description: 'Input label' },
       { name: 'error', type: 'string', description: 'Error message text' },
@@ -382,7 +382,7 @@ export const registry: ComponentDoc[] = [
         id: 'with-label',
         title: 'With Label',
         description: 'Use with the Label component for accessible form fields.',
-        code: `import { Label, Input } from 'veil-uikit';
+        code: `import { Label, Input } from 'onyxkit';
 
 <div className="space-y-1.5 max-w-sm">
   <Label htmlFor="email">Email Address</Label>
@@ -393,7 +393,7 @@ export const registry: ComponentDoc[] = [
         id: 'error-state',
         title: 'Error State',
         description: 'Display validation errors with red border and helper text.',
-        code: `import { Label, Input } from 'veil-uikit';
+        code: `import { Label, Input } from 'onyxkit';
 
 <div className="space-y-1.5 max-w-sm">
   <Label htmlFor="password">Password</Label>
@@ -414,7 +414,7 @@ export const registry: ComponentDoc[] = [
     name: 'Textarea',
     description: 'Multi-line text input with label and error states. Use for longer form responses, comments, and descriptions.',
     category: 'forms',
-    import: "import { Textarea } from 'veil-uikit';",
+    import: "import { Textarea } from 'onyxkit';",
     props: [
       { name: 'label', type: 'string', description: 'Textarea label' },
       { name: 'error', type: 'string', description: 'Error message text' },
@@ -426,7 +426,7 @@ export const registry: ComponentDoc[] = [
         id: 'basic',
         title: 'Basic',
         description: 'A textarea with placeholder and label.',
-        code: `import { Textarea, Label } from 'veil-uikit';
+        code: `import { Textarea, Label } from 'onyxkit';
 
 <div className="max-w-sm space-y-1.5">
   <Label>Message</Label>
@@ -437,7 +437,7 @@ export const registry: ComponentDoc[] = [
         id: 'with-error',
         title: 'With Error',
         description: 'Display validation errors below the textarea.',
-        code: `import { Textarea, Label } from 'veil-uikit';
+        code: `import { Textarea, Label } from 'onyxkit';
 
 <div className="max-w-sm space-y-1.5">
   <Label>Bio</Label>
@@ -452,7 +452,7 @@ export const registry: ComponentDoc[] = [
     name: 'Label',
     description: 'Form label with optional required indicator.',
     category: 'forms',
-    import: "import { Label } from 'veil-uikit';",
+    import: "import { Label } from 'onyxkit';",
     props: [
       { name: 'required', type: 'boolean', default: 'false', description: 'Show required asterisk' },
       { name: 'htmlFor', type: 'string', description: 'Target input id' },
@@ -479,7 +479,7 @@ export const registry: ComponentDoc[] = [
     name: 'Checkbox',
     description: 'Styled checkbox with label and indeterminate state. Use for multi-select options and binary consent.',
     category: 'forms',
-    import: "import { Checkbox } from 'veil-uikit';",
+    import: "import { Checkbox } from 'onyxkit';",
     props: [
       { name: 'label', type: 'string', description: 'Checkbox label' },
       { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Indeterminate state' },
@@ -520,7 +520,7 @@ export const registry: ComponentDoc[] = [
     name: 'RadioGroup',
     description: 'Group of radio buttons with shared selection state.',
     category: 'forms',
-    import: "import { RadioGroup, RadioItem } from 'veil-uikit';",
+    import: "import { RadioGroup, RadioItem } from 'onyxkit';",
     props: [
       { name: 'name', type: 'string', description: 'Radio group name', required: true },
       { name: 'value', type: 'string', description: 'Selected value' },
@@ -556,7 +556,7 @@ export const registry: ComponentDoc[] = [
     name: 'Switch',
     description: 'Toggle switch with iOS-style animation. Use for binary settings that take effect immediately.',
     category: 'forms',
-    import: "import { Switch } from 'veil-uikit';",
+    import: "import { Switch } from 'onyxkit';",
     props: [
       { name: 'label', type: 'string', description: 'Switch label' },
       { name: 'checked', type: 'boolean', description: 'Controlled state' },
@@ -604,7 +604,7 @@ export const registry: ComponentDoc[] = [
     name: 'Slider',
     description: 'Range value input with track and thumb.',
     category: 'forms',
-    import: "import { Slider } from 'veil-uikit';",
+    import: "import { Slider } from 'onyxkit';",
     props: [
       { name: 'value', type: 'number', description: 'Current value' },
       { name: 'min', type: 'number', default: '0', description: 'Minimum value' },
@@ -635,7 +635,7 @@ export const registry: ComponentDoc[] = [
     name: 'OTPInput',
     description: 'Multi-digit code entry with paste and keyboard navigation. Optimized for 2FA codes and verification flows.',
     category: 'forms',
-    import: "import { OTPInput } from 'veil-uikit';",
+    import: "import { OTPInput } from 'onyxkit';",
     props: [
       { name: 'length', type: 'number', default: '6', description: 'Number of digits' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Input size' },
@@ -652,7 +652,7 @@ export const registry: ComponentDoc[] = [
         title: 'Basic',
         description: 'Standard 6-digit OTP input with dash separator.',
         code: `import { useState } from 'react';
-import { OTPInput } from 'veil-uikit';
+import { OTPInput } from 'onyxkit';
 
 const [val, setVal] = useState('');
 
@@ -680,7 +680,7 @@ const [val, setVal] = useState('');
     name: 'Alert',
     description: 'Inline message box for system feedback. Use for form validation summaries, action confirmations, and status updates.',
     category: 'feedback',
-    import: "import { Alert, AlertTitle, AlertDescription } from 'veil-uikit';",
+    import: "import { Alert, AlertTitle, AlertDescription } from 'onyxkit';",
     props: [
       { name: 'variant', type: "'info' | 'success' | 'warning' | 'error'", default: "'info'", description: 'Alert color theme' },
       { name: 'icon', type: "React.ReactNode", description: 'Leading icon rendered beside the content.' },
@@ -692,7 +692,7 @@ const [val, setVal] = useState('');
         id: 'variants',
         title: 'Variants',
         description: 'Four semantic variants for different message types.',
-        code: `import { Alert, AlertTitle, AlertDescription } from 'veil-uikit';
+        code: `import { Alert, AlertTitle, AlertDescription } from 'onyxkit';
 
 <div className="space-y-3 max-w-md">
   <Alert variant="info">
@@ -728,7 +728,7 @@ const [val, setVal] = useState('');
     name: 'Progress',
     description: 'Linear progress indicator with determinate and indeterminate modes. Use for file uploads, form steps, and loading states.',
     category: 'feedback',
-    import: "import { Progress } from 'veil-uikit';",
+    import: "import { Progress } from 'onyxkit';",
     props: [
       { name: 'value', type: 'number', default: '0', description: 'Current progress value' },
       { name: 'max', type: 'number', default: '100', description: 'Maximum value' },
@@ -774,7 +774,7 @@ const [val, setVal] = useState('');
     name: 'Toast',
     description: 'Stacked notification system with auto-dismiss.',
     category: 'feedback',
-    import: "import { ToastProvider, useToast } from 'veil-uikit';",
+    import: "import { ToastProvider, useToast } from 'onyxkit';",
     props: [
       { name: 'variant', type: "'default' | 'success' | 'warning' | 'error'", default: "'default'", description: 'Toast style' },
       { name: 'title', type: 'string', description: 'Toast heading' },
@@ -808,7 +808,7 @@ const [val, setVal] = useState('');
     name: 'Breadcrumb',
     description: 'Path navigation with separators and ellipsis. Helps users understand their location within a hierarchy and navigate back.',
     category: 'navigation',
-    import: "import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from 'veil-uikit';",
+    import: "import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from 'onyxkit';",
     props: [],
     subComponents: ['BreadcrumbList', 'BreadcrumbItem', 'BreadcrumbLink', 'BreadcrumbPage', 'BreadcrumbSeparator', 'BreadcrumbEllipsis'],
     examples: [
@@ -816,7 +816,7 @@ const [val, setVal] = useState('');
         id: 'basic',
         title: 'Basic',
         description: 'A standard breadcrumb trail with clickable links and current page.',
-        code: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from 'veil-uikit';
+        code: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from 'onyxkit';
 
 <Breadcrumb>
   <BreadcrumbList>
@@ -841,7 +841,7 @@ const [val, setVal] = useState('');
     name: 'Pagination',
     description: 'Page number controls with ellipsis and prev/next. Use for splitting large datasets across multiple pages.',
     category: 'navigation',
-    import: "import { Pagination } from 'veil-uikit';",
+    import: "import { Pagination } from 'onyxkit';",
     props: [
       { name: 'currentPage', type: 'number', description: 'Active page number', required: true },
       { name: 'totalPages', type: 'number', description: 'Total page count', required: true },
@@ -856,7 +856,7 @@ const [val, setVal] = useState('');
         title: 'Basic',
         description: 'Controlled pagination with page change handling.',
         code: `import { useState } from 'react';
-import { Pagination } from 'veil-uikit';
+import { Pagination } from 'onyxkit';
 
 const [page, setPage] = useState(3);
 
@@ -871,7 +871,7 @@ const [page, setPage] = useState(3);
         title: 'Sibling Count',
         description: 'Adjust how many page numbers appear around the current page.',
         code: `import { useState } from 'react';
-import { Pagination } from 'veil-uikit';
+import { Pagination } from 'onyxkit';
 
 const [page, setPage] = useState(5);
 
@@ -887,7 +887,7 @@ const [page, setPage] = useState(5);
     name: 'Tabs',
     description: 'Tabbed interface with list, trigger, and content panels. Use for organizing content into sections without leaving the page.',
     category: 'navigation',
-    import: "import { Tabs, TabsList, TabsTrigger, TabsContent } from 'veil-uikit';",
+    import: "import { Tabs, TabsList, TabsTrigger, TabsContent } from 'onyxkit';",
     props: [
       { name: 'value', type: 'string', description: 'Active tab value' },
       { name: 'defaultValue', type: 'string', description: 'Default active tab' },
@@ -903,7 +903,7 @@ const [page, setPage] = useState(5);
         title: 'Basic',
         description: 'A controlled tab group with three panels.',
         code: `import { useState } from 'react';
-import { Tabs, TabsList, TabsTrigger, TabsContent, Text } from 'veil-uikit';
+import { Tabs, TabsList, TabsTrigger, TabsContent, Text } from 'onyxkit';
 
 const [val, setVal] = useState('account');
 
@@ -952,7 +952,7 @@ const [val, setVal] = useState('account');
     name: 'Stepper',
     description: 'Progress indicator for multi-step workflows.',
     category: 'navigation',
-    import: "import { Stepper } from 'veil-uikit';",
+    import: "import { Stepper } from 'onyxkit';",
     props: [
       { name: 'steps', type: 'Step[]', description: 'Array of step objects', required: true },
       { name: 'currentStep', type: 'number', description: 'Active step index (0-based)', required: true },
@@ -981,7 +981,7 @@ const [val, setVal] = useState('account');
     name: 'Dialog',
     description: 'Modal dialog with portal-based overlay. Use for confirmations, forms, and focused tasks that require user attention.',
     category: 'overlay',
-    import: "import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from 'veil-uikit';",
+    import: "import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from 'onyxkit';",
     props: [
       { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
       { name: 'onClose', type: '() => void', description: 'Close handler', required: true },
@@ -995,7 +995,7 @@ const [val, setVal] = useState('account');
         title: 'Confirmation',
         description: 'A standard confirmation dialog with destructive action.',
         code: `import { useState } from 'react';
-import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter, Button } from 'veil-uikit';
+import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter, Button } from 'onyxkit';
 
 const [open, setOpen] = useState(false);
 
@@ -1024,7 +1024,7 @@ const [open, setOpen] = useState(false);
         title: 'With Form',
         description: 'Dialogs can contain full forms for creating or editing records.',
         code: `import { useState } from 'react';
-import { Dialog, DialogHeader, DialogTitle, DialogFooter, Button, Input, Label, Textarea } from 'veil-uikit';
+import { Dialog, DialogHeader, DialogTitle, DialogFooter, Button, Input, Label, Textarea } from 'onyxkit';
 
 const [open, setOpen] = useState(false);
 
@@ -1058,7 +1058,7 @@ const [open, setOpen] = useState(false);
     name: 'Sheet',
     description: 'Side-sliding panel with overlay backdrop.',
     category: 'overlay',
-    import: "import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose } from 'veil-uikit';",
+    import: "import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose } from 'onyxkit';",
     props: [
       { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
       { name: 'onClose', type: '() => void', description: 'Close handler', required: true },
@@ -1080,7 +1080,7 @@ const [open, setOpen] = useState(false);
     name: 'DropdownMenu',
     description: 'Button-triggered menu with items and separators.',
     category: 'overlay',
-    import: "import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuLabel } from 'veil-uikit';",
+    import: "import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuLabel } from 'onyxkit';",
     props: [
       { name: 'open', type: 'boolean', description: 'Controlled open state' },
       { name: 'defaultOpen', type: 'boolean', default: 'false', description: 'Default open state' },
@@ -1102,7 +1102,7 @@ const [open, setOpen] = useState(false);
     name: 'Popover',
     description: 'Floating content panel anchored to a trigger.',
     category: 'overlay',
-    import: "import { Popover, PopoverTrigger, PopoverContent } from 'veil-uikit';",
+    import: "import { Popover, PopoverTrigger, PopoverContent } from 'onyxkit';",
     props: [
       { name: 'open', type: 'boolean', description: 'Controlled open state' },
       { name: 'defaultOpen', type: 'boolean', default: 'false', description: 'Default open state' },
@@ -1130,7 +1130,7 @@ const [open, setOpen] = useState(false);
     name: 'HoverCard',
     description: 'Delayed preview card on hover.',
     category: 'overlay',
-    import: "import { HoverCard, HoverCardTrigger, HoverCardContent } from 'veil-uikit';",
+    import: "import { HoverCard, HoverCardTrigger, HoverCardContent } from 'onyxkit';",
     props: [
       { name: 'openDelay', type: 'number', default: '300', description: 'Open delay in ms' },
       { name: 'closeDelay', type: 'number', default: '150', description: 'Close delay in ms' },
@@ -1154,7 +1154,7 @@ const [open, setOpen] = useState(false);
     name: 'Card',
     description: 'Composable content container — header with leading media and a trailing action, title, description, media, content and footer, all sharing one size scale.',
     category: 'data-display',
-    import: "import { Card, CardHeader, CardTitle, CardDescription, CardMedia, CardContent, CardFooter } from 'veil-uikit';",
+    import: "import { Card, CardHeader, CardTitle, CardDescription, CardMedia, CardContent, CardFooter } from 'onyxkit';",
     props: [
       { name: 'variant', type: "'default' | 'elevated' | 'ghost' | 'outline' | 'accent'", default: "'default'", description: 'Visual treatment. `accent` tints the card that should pull focus.' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Padding and type scale, inherited by the header, content and footer' },
@@ -1218,7 +1218,7 @@ const [open, setOpen] = useState(false);
     name: 'DataTable',
     description: 'A full-featured data grid built on the Table primitives: sorting (single or multi-column), global and per-column filtering, pagination, row selection, expandable rows, column visibility and column resizing — plus loading, empty and footer states.',
     category: 'data-display',
-    import: "import { DataTable } from 'veil-uikit';",
+    import: "import { DataTable } from 'onyxkit';",
     props: [
       { name: 'columns', type: 'DataTableColumn<T>[]', required: true, description: 'Column definitions: key, header, cell renderer, accessor, sortable, filterable, align, width, footer.' },
       { name: 'data', type: 'T[]', required: true, description: 'Row data.' },
@@ -1307,7 +1307,7 @@ const [open, setOpen] = useState(false);
     name: 'TreeView',
     description: 'An accessible hierarchical tree: single, multiple or checkbox selection with cascading, full keyboard navigation, filtering with match highlighting, custom icons, trailing content, disabled nodes and indent guides. Follows the WAI-ARIA tree pattern.',
     category: 'data-display',
-    import: "import { TreeView } from 'veil-uikit';",
+    import: "import { TreeView } from 'onyxkit';",
     props: [
       { name: 'nodes', type: 'TreeNode[]', required: true, description: 'Tree data: id, label, children, icon, disabled, trailing.' },
       { name: 'selectionMode', type: "'none' | 'single' | 'multiple' | 'checkbox'", default: "'single'", description: 'How nodes are selected. `none` makes a click toggle expansion instead.' },
@@ -1364,7 +1364,7 @@ const [open, setOpen] = useState(false);
     name: 'Accordion',
     description: 'Expandable sections with single or multiple open items. Use for FAQs, settings groups, and collapsible content.',
     category: 'data-display',
-    import: "import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from 'veil-uikit';",
+    import: "import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from 'onyxkit';",
     props: [
       { name: 'type', type: "'single' | 'multiple'", default: "'single'", description: 'Expansion mode' },
       { name: 'collapsible', type: 'boolean', default: 'false', description: 'Allow collapsing all (single only)' },
@@ -1385,7 +1385,7 @@ const [open, setOpen] = useState(false);
         id: 'single',
         title: 'Single (Default)',
         description: 'Only one item can be open at a time. Use collapsible to allow closing all items.',
-        code: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from 'veil-uikit';
+        code: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from 'onyxkit';
 
 <Accordion type="single" collapsible defaultValue="item-1" className="max-w-sm">
   <AccordionItem value="item-1">
@@ -1436,7 +1436,7 @@ const [open, setOpen] = useState(false);
     name: 'Collapsible',
     description: 'Simple show/hide container with trigger.',
     category: 'data-display',
-    import: "import { Collapsible, CollapsibleTrigger, CollapsibleContent } from 'veil-uikit';",
+    import: "import { Collapsible, CollapsibleTrigger, CollapsibleContent } from 'onyxkit';",
     props: [
       { name: 'open', type: 'boolean', description: 'Controlled state' },
       { name: 'defaultOpen', type: 'boolean', default: 'false', description: 'Default state' },
@@ -1475,7 +1475,7 @@ const [open, setOpen] = useState(false);
     name: 'Carousel',
     description: 'Slideshow with controls, dots, and auto-play.',
     category: 'data-display',
-    import: "import { Carousel } from 'veil-uikit';",
+    import: "import { Carousel } from 'onyxkit';",
     props: [
       { name: 'autoPlay', type: 'boolean', default: 'false', description: 'Auto-advance slides' },
       { name: 'interval', type: 'number', default: '4000', description: 'Auto-play interval ms' },
@@ -1498,7 +1498,7 @@ const [open, setOpen] = useState(false);
     name: 'ScrollArea',
     description: 'Custom scrollable container.',
     category: 'data-display',
-    import: "import { ScrollArea } from 'veil-uikit';",
+    import: "import { ScrollArea } from 'onyxkit';",
     props: [
       { name: 'orientation', type: "'vertical' | 'horizontal' | 'both'", default: "'vertical'", description: 'Scroll direction' },
       { name: 'classNames', type: "SlotClassNames<ScrollAreaSlot>", description: 'Per-slot class overrides. Slots: `base`, `viewport`.' },
@@ -1519,7 +1519,7 @@ const [open, setOpen] = useState(false);
     name: 'Command',
     description: 'Cmd+K command palette with search and keyboard navigation.',
     category: 'advanced',
-    import: "import { Command, CommandInput, CommandList, CommandGroup, CommandItem, CommandEmpty } from 'veil-uikit';",
+    import: "import { Command, CommandInput, CommandList, CommandGroup, CommandItem, CommandEmpty } from 'onyxkit';",
     props: [
       { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
       { name: 'onClose', type: '() => void', description: 'Close handler', required: true },
@@ -1541,7 +1541,7 @@ const [open, setOpen] = useState(false);
     name: 'Combobox',
     description: 'Searchable dropdown with input filtering.',
     category: 'advanced',
-    import: "import { Combobox } from 'veil-uikit';",
+    import: "import { Combobox } from 'onyxkit';",
     props: [
       { name: 'options', type: 'ComboboxOption[]', description: 'Dropdown options', required: true },
       { name: 'value', type: 'string', description: 'Selected value' },
@@ -1566,7 +1566,7 @@ const [open, setOpen] = useState(false);
     name: 'Theme Configurator',
     description: 'Interactive theming playground. Customize colors, radius, and transitions at runtime using the ThemeProvider.',
     category: 'advanced',
-    import: "import { ThemeProvider, createTheme } from 'veil-uikit';",
+    import: "import { ThemeProvider, createTheme } from 'onyxkit';",
     props: [
       { name: 'theme', type: 'VeilThemeConfig', description: 'Theme configuration object' },
       { name: 'className', type: 'string', description: 'Wrapper className' },
@@ -1577,7 +1577,7 @@ const [open, setOpen] = useState(false);
         id: 'basic',
         title: 'Custom Accent Color',
         description: 'Override the primary accent color for all components in the subtree.',
-        code: `import { ThemeProvider, Button, Badge } from 'veil-uikit';
+        code: `import { ThemeProvider, Button, Badge } from 'onyxkit';
 
 <ThemeProvider theme={{ colors: { accent: '#2FA084' } }}>
   <Button>Accent Button</Button>
@@ -1588,7 +1588,7 @@ const [open, setOpen] = useState(false);
         id: 'full-theme',
         title: 'Full Theme Override',
         description: 'Override multiple tokens including semantic colors and radius.',
-        code: `import { ThemeProvider, createTheme } from 'veil-uikit';
+        code: `import { ThemeProvider, createTheme } from 'onyxkit';
 
 const theme = createTheme({
   colors: {
@@ -1634,7 +1634,7 @@ const theme = createTheme({
     name: 'Resizable',
     description: 'Drag-to-resize panel group with size constraints, keyboard support and a reported layout.',
     category: 'advanced',
-    import: "import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from 'veil-uikit';",
+    import: "import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from 'onyxkit';",
     props: [
       { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Axis the panels are laid out and resized along (ResizablePanelGroup)' },
       { name: 'onLayout', type: '(sizes: number[]) => void', description: 'Fired with the panel sizes, as percentages, whenever they change (ResizablePanelGroup)' },
@@ -1679,7 +1679,7 @@ const theme = createTheme({
     name: 'Spinner',
     description: 'Animated loading indicator with size variants.',
     category: 'foundation',
-    import: "import { Spinner } from 'veil-uikit';",
+    import: "import { Spinner } from 'onyxkit';",
     props: [
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Spinner size' },
       { name: 'label', type: 'string', description: 'Loading label text' },
@@ -1705,7 +1705,7 @@ const theme = createTheme({
     name: 'Toggle',
     description: 'Pressable button that toggles active state.',
     category: 'foundation',
-    import: "import { Toggle } from 'veil-uikit';",
+    import: "import { Toggle } from 'onyxkit';",
     props: [
       { name: 'variant', type: "'default' | 'outline' | 'ghost'", default: "'default'", description: 'Visual style' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size' },
@@ -1733,7 +1733,7 @@ const theme = createTheme({
     name: 'Kbd',
     description: 'Keyboard key display for shortcuts and commands.',
     category: 'foundation',
-    import: "import { Kbd } from 'veil-uikit';",
+    import: "import { Kbd } from 'onyxkit';",
     props: [
       { name: 'children', type: 'ReactNode', description: 'Key text' },
       { name: 'size', type: "KbdSize", description: 'Size preset.' },
@@ -1758,7 +1758,7 @@ const theme = createTheme({
     name: 'Select',
     description: 'Fully themed dropdown built on the ARIA combobox pattern, with keyboard navigation, option groups and validation states.',
     category: 'forms',
-    import: "import { Select } from 'veil-uikit';",
+    import: "import { Select } from 'onyxkit';",
     props: [
       { name: 'options', type: 'SelectOption[]', description: 'Options to choose from. Each takes value, label, optional disabled and group.', required: true },
       { name: 'value', type: 'string', description: 'Selected value (controlled)' },
@@ -1812,7 +1812,7 @@ const theme = createTheme({
     name: 'FloatingButton',
     description: 'Floating action button that pins to a viewport corner, with an optional speed dial of secondary actions.',
     category: 'foundation',
-    import: "import { FloatingButton } from 'veil-uikit';",
+    import: "import { FloatingButton } from 'onyxkit';",
     props: [
       { name: 'icon', type: 'React.ReactNode', description: 'Glyph inside the button. Defaults to a plus.' },
       { name: 'label', type: 'string', description: 'Text beside the icon. Implies the extended, pill-shaped form.' },
@@ -1864,7 +1864,7 @@ const theme = createTheme({
     name: 'VideoPlayer',
     description: 'Themed video player with a seek bar, volume, playback speed, picture-in-picture, fullscreen and keyboard shortcuts.',
     category: 'data-display',
-    import: "import { VideoPlayer } from 'veil-uikit';",
+    import: "import { VideoPlayer } from 'onyxkit';",
     props: [
       { name: 'src', type: 'string', description: 'Video source URL', required: true },
       { name: 'poster', type: 'string', description: 'Image shown before playback starts' },
@@ -1922,7 +1922,7 @@ const theme = createTheme({
     name: 'AspectRatio',
     description: 'Container that maintains a given width-to-height ratio.',
     category: 'data-display',
-    import: "import { AspectRatio } from 'veil-uikit';",
+    import: "import { AspectRatio } from 'onyxkit';",
     props: [
       { name: 'ratio', type: 'number', default: '1.777 (16/9)', description: 'Width/height ratio' },
       { name: 'classNames', type: "SlotClassNames<AspectRatioSlot>", description: 'Per-slot class overrides. Slots: `base`, `content`.' },
@@ -1947,7 +1947,7 @@ const theme = createTheme({
     name: 'Typography',
     description: 'Text primitives: Heading, Text, Muted, Lead, and Small.',
     category: 'foundation',
-    import: "import { Heading, Text, Muted, Lead, Small } from 'veil-uikit';",
+    import: "import { Heading, Text, Muted, Lead, Small } from 'onyxkit';",
     props: [
       { name: 'as', type: "'h1' | 'h2' | 'h3' | 'h4'", default: "'h2'", description: 'Heading tag (Heading only)' },
       { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg'", default: "'md'", description: 'Text size (Text only)' },
@@ -1967,7 +1967,7 @@ const theme = createTheme({
     name: 'AlertDialog',
     description: 'Modal dialog that interrupts the user with a critical confirmation.',
     category: 'overlay',
-    import: "import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from 'veil-uikit';",
+    import: "import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from 'onyxkit';",
     props: [
       { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
       { name: 'onOpenChange', type: '(open: boolean) => void', description: 'Open change handler', required: true },
@@ -1988,7 +1988,7 @@ const theme = createTheme({
     name: 'ContextMenu',
     description: 'Right-click context menu displayed at cursor position.',
     category: 'overlay',
-    import: "import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuLabel } from 'veil-uikit';",
+    import: "import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuLabel } from 'onyxkit';",
     props: [
       { name: 'children', type: 'ReactNode', description: 'Trigger and content', required: true },
     ],
@@ -2007,7 +2007,7 @@ const theme = createTheme({
     name: 'Calendar',
     description: 'Month grid with single, range and multiple selection, optional time, validation and full control over the visible month.',
     category: 'forms',
-    import: "import { Calendar } from 'veil-uikit';",
+    import: "import { Calendar } from 'onyxkit';",
     props: [
       { name: 'mode', type: "'single' | 'range' | 'multiple'", default: "'single'", description: 'What a click selects' },
       { name: 'value', type: 'Date', description: 'Selected date (single mode, controlled)' },
@@ -2098,7 +2098,7 @@ const theme = createTheme({
     name: 'ToggleGroup',
     description: 'Group of toggle buttons with single or multiple selection.',
     category: 'foundation',
-    import: "import { ToggleGroup, ToggleGroupItem } from 'veil-uikit';",
+    import: "import { ToggleGroup, ToggleGroupItem } from 'onyxkit';",
     props: [
       { name: 'type', type: "'single' | 'multiple'", default: "'single'", description: 'Selection mode' },
       { name: 'value', type: 'string | string[]', description: 'Controlled value' },
@@ -2131,7 +2131,7 @@ const theme = createTheme({
     name: 'EmptyState',
     description: 'Placeholder for empty lists, search results, and error states.',
     category: 'data-display',
-    import: "import { EmptyState } from 'veil-uikit';",
+    import: "import { EmptyState } from 'onyxkit';",
     props: [
       { name: 'icon', type: 'ReactNode', description: 'Icon or illustration' },
       { name: 'heading', type: 'ReactNode', description: 'Title text' },
@@ -2176,7 +2176,7 @@ const theme = createTheme({
     name: 'CopyButton',
     description: 'One-click copy to clipboard with visual feedback.',
     category: 'data-display',
-    import: "import { CopyButton } from 'veil-uikit';",
+    import: "import { CopyButton } from 'onyxkit';",
     props: [
       { name: 'text', type: 'string', description: 'Text to copy', required: true },
       { name: 'copiedLabel', type: 'string', default: "'Copied!'", description: 'Label after copy' },
@@ -2188,7 +2188,7 @@ const theme = createTheme({
         id: 'basic',
         title: "Basic",
         description: "Copies text to the clipboard and swaps to a confirmation for two seconds.",
-        code: "<CopyButton text=\"npm install veil-uikit\" />",
+        code: "<CopyButton text=\"npm install onyxkit\" />",
       },
       {
         id: 'custom-labels',
@@ -2203,7 +2203,7 @@ const theme = createTheme({
     name: 'CircularProgress',
     description: 'SVG ring progress indicator with percentage label.',
     category: 'feedback',
-    import: "import { CircularProgress } from 'veil-uikit';",
+    import: "import { CircularProgress } from 'onyxkit';",
     props: [
       { name: 'value', type: 'number', default: '0', description: 'Progress 0–100' },
       { name: 'size', type: 'number', default: '40', description: 'Diameter in px' },
@@ -2231,7 +2231,7 @@ const theme = createTheme({
     name: 'AvatarGroup',
     description: 'Stacked avatars with overflow counter.',
     category: 'data-display',
-    import: "import { AvatarGroup } from 'veil-uikit';",
+    import: "import { AvatarGroup } from 'onyxkit';",
     props: [
       { name: 'limit', type: 'number', default: '3', description: 'Max visible avatars' },
       { name: 'children', type: "React.ReactNode", required: true, description: 'Content rendered inside the component.' },
@@ -2257,7 +2257,7 @@ const theme = createTheme({
     name: 'Table',
     description: 'Composable table primitives — Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell and TableCaption. Density, striping, gridlines, hover and a sticky header all cascade from the root. For sorting, filtering, pagination and selection, use DataTable, which is built on these primitives.',
     category: 'data-display',
-    import: "import {\n  Table, TableHeader, TableBody, TableFooter,\n  TableRow, TableHead, TableCell, TableCaption,\n} from 'veil-uikit';",
+    import: "import {\n  Table, TableHeader, TableBody, TableFooter,\n  TableRow, TableHead, TableCell, TableCaption,\n} from 'onyxkit';",
     subComponents: ['TableHeader', 'TableBody', 'TableFooter', 'TableRow', 'TableHead', 'TableCell', 'TableCaption'],
     props: [
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Row density. Cascades to every head and cell.' },
@@ -2302,7 +2302,7 @@ const theme = createTheme({
     name: 'PasswordInput',
     description: 'Password field with show/hide visibility toggle.',
     category: 'forms',
-    import: "import { PasswordInput } from 'veil-uikit';",
+    import: "import { PasswordInput } from 'onyxkit';",
     props: [
       { name: 'placeholder', type: 'string', description: 'Placeholder text' },
       { name: 'classNames', type: "SlotClassNames<PasswordInputSlot>", description: 'Per-slot class overrides. Slots: `base`, `input`, `toggle`.' },
@@ -2321,7 +2321,7 @@ const theme = createTheme({
     name: 'SearchInput',
     description: 'Search field with icon, clear button, and loading state.',
     category: 'forms',
-    import: "import { SearchInput } from 'veil-uikit';",
+    import: "import { SearchInput } from 'onyxkit';",
     props: [
       { name: 'loading', type: 'boolean', description: 'Show spinner' },
       { name: 'onClear', type: '() => void', description: 'Clear handler' },
@@ -2347,7 +2347,7 @@ const theme = createTheme({
     name: 'TagsInput',
     description: 'Free-text tag chips with add/remove support.',
     category: 'forms',
-    import: "import { TagsInput } from 'veil-uikit';",
+    import: "import { TagsInput } from 'onyxkit';",
     props: [
       { name: 'tags', type: 'string[]', description: 'Controlled tags' },
       { name: 'defaultTags', type: 'string[]', description: 'Default tags' },
@@ -2376,7 +2376,7 @@ const theme = createTheme({
     name: 'MultiSelect',
     description: 'Dropdown with checkbox multi-selection.',
     category: 'forms',
-    import: "import { MultiSelect } from 'veil-uikit';",
+    import: "import { MultiSelect } from 'onyxkit';",
     props: [
       { name: 'options', type: 'MultiSelectOption[]', description: 'Dropdown options', required: true },
       { name: 'value', type: 'string[]', description: 'Selected values' },
@@ -2400,7 +2400,7 @@ const theme = createTheme({
     name: 'DatePicker',
     description: 'Date selection using Calendar inside a dropdown.',
     category: 'forms',
-    import: "import { DatePicker } from 'veil-uikit';",
+    import: "import { DatePicker } from 'onyxkit';",
     props: [
       { name: 'value', type: 'Date', description: 'Selected date' },
       { name: 'onValueChange', type: '(date: Date | undefined) => void', description: 'Change handler' },
@@ -2424,7 +2424,7 @@ const theme = createTheme({
     name: 'Menubar',
     description: 'Horizontal menu bar with dropdowns and nested submenus.',
     category: 'navigation',
-    import: "import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from 'veil-uikit';",
+    import: "import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from 'onyxkit';",
     props: [
       { name: 'children', type: 'ReactNode', description: 'Menu items', required: true },
     ],
@@ -2443,7 +2443,7 @@ const theme = createTheme({
     name: 'Drawer',
     description: 'Slide-in panel from any side — bottom sheet on mobile.',
     category: 'overlay',
-    import: "import { Drawer, DrawerHeader, DrawerTitle, DrawerContent, DrawerFooter } from 'veil-uikit';",
+    import: "import { Drawer, DrawerHeader, DrawerTitle, DrawerContent, DrawerFooter } from 'onyxkit';",
     props: [
       { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
       { name: 'onClose', type: '() => void', description: 'Close handler', required: true },
@@ -2472,7 +2472,7 @@ const theme = createTheme({
     name: 'Tour',
     description: 'Onboarding spotlight with step-by-step tooltips.',
     category: 'overlay',
-    import: "import { Tour } from 'veil-uikit';",
+    import: "import { Tour } from 'onyxkit';",
     props: [
       { name: 'steps', type: 'TourStep[]', description: 'Tour steps', required: true },
       { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
@@ -2493,7 +2493,7 @@ const theme = createTheme({
     name: 'Sonner',
     description: 'Stacked toast notifications with promise support.',
     category: 'feedback',
-    import: "import { SonnerProvider, useSonner } from 'veil-uikit';",
+    import: "import { SonnerProvider, useSonner } from 'onyxkit';",
     props: [
       { name: 'type', type: "'success' | 'error' | 'loading' | 'info'", default: "'info'", description: 'Toast type' },
       { name: 'title', type: 'string', description: 'Toast title' },
@@ -2514,7 +2514,7 @@ const theme = createTheme({
     name: 'FileUpload',
     description: 'A drop zone with click-to-browse, image thumbnails, list or grid previews, and validation for file type, size and count. Sizing is controllable and the accept rule is enforced on drops as well as through the picker.',
     category: 'forms',
-    import: "import { FileUpload } from 'veil-uikit';",
+    import: "import { FileUpload } from 'onyxkit';",
     props: [
       { name: 'files', type: 'FileUploadFile[]', description: 'Controlled file list. Each entry carries the underlying File and, for images, a preview URL.' },
       { name: 'onFilesChange', type: '(files: FileUploadFile[]) => void', description: 'Called with the next accepted files.' },
@@ -2566,7 +2566,7 @@ const theme = createTheme({
     name: 'Timeline',
     description: 'A sequence of events along a vertical or horizontal axis. Each item takes a variant, an optional icon rendered inside the dot, and free-form title, description and time. Horizontal timelines stack vertically on narrow screens.',
     category: 'data-display',
-    import: "import { Timeline } from 'veil-uikit';",
+    import: "import { Timeline } from 'onyxkit';",
     props: [
       { name: 'items', type: 'TimelineItemData[]', required: true, description: 'Items: id, title, description, time, variant and an optional icon.' },
       { name: 'orientation', type: "'vertical' | 'horizontal'", default: "'vertical'", description: 'Axis the timeline runs along.' },
@@ -2613,7 +2613,7 @@ const theme = createTheme({
     name: 'Rating',
     description: 'Star rating with half-star support and read-only mode.',
     category: 'forms',
-    import: "import { Rating } from 'veil-uikit';",
+    import: "import { Rating } from 'onyxkit';",
     props: [
       { name: 'value', type: 'number', description: 'Controlled rating 0–max' },
       { name: 'onValueChange', type: '(value: number) => void', description: 'Change handler' },
@@ -2643,7 +2643,7 @@ const theme = createTheme({
     name: 'NumberInput',
     description: 'Number field with increment/decrement stepper buttons.',
     category: 'forms',
-    import: "import { NumberInput } from 'veil-uikit';",
+    import: "import { NumberInput } from 'onyxkit';",
     props: [
       { name: 'value', type: 'number', description: 'Controlled value' },
       { name: 'onValueChange', type: '(value: number) => void', description: 'Change handler' },
@@ -2673,7 +2673,7 @@ const theme = createTheme({
     name: 'ColorPicker',
     description: 'Hex color input with preset swatch grid.',
     category: 'forms',
-    import: "import { ColorPicker } from 'veil-uikit';",
+    import: "import { ColorPicker } from 'onyxkit';",
     props: [
       { name: 'value', type: 'string', description: 'Hex color value' },
       { name: 'onValueChange', type: '(value: string) => void', description: 'Change handler' },
@@ -2694,7 +2694,7 @@ const theme = createTheme({
     name: 'BottomNavigation',
     description: 'Mobile tab bar with icon and label items.',
     category: 'navigation',
-    import: "import { BottomNavigation } from 'veil-uikit';",
+    import: "import { BottomNavigation } from 'onyxkit';",
     props: [
       { name: 'items', type: 'BottomNavItem[]', description: 'Navigation items', required: true },
       { name: 'value', type: 'string', description: 'Active item value' },
@@ -2715,7 +2715,7 @@ const theme = createTheme({
     name: 'Lightbox',
     description: 'Image zoom overlay with gallery navigation.',
     category: 'overlay',
-    import: "import { Lightbox } from 'veil-uikit';",
+    import: "import { Lightbox } from 'onyxkit';",
     props: [
       { name: 'open', type: 'boolean', description: 'Controlled open state', required: true },
       { name: 'onClose', type: '() => void', description: 'Close handler', required: true },
@@ -2750,7 +2750,7 @@ const theme = createTheme({
     name: 'ScrollToTop',
     description: 'A floating button that fades in past a scroll threshold, with a ring that fills to show how far down the page you are. Can scroll the window or any scrollable element.',
     category: 'foundation',
-    import: "import { ScrollToTop } from 'veil-uikit';",
+    import: "import { ScrollToTop } from 'onyxkit';",
     props: [
       { name: 'threshold', type: 'number', default: '400', description: 'Scroll distance, in px, before the button appears.' },
       { name: 'showProgress', type: 'boolean', default: 'true', description: 'Ring around the button that fills with scroll progress.' },
@@ -2785,7 +2785,7 @@ const theme = createTheme({
     name: 'DescriptionList',
     description: 'Key-value pairs in a styled two-column layout.',
     category: 'data-display',
-    import: "import { DescriptionList } from 'veil-uikit';",
+    import: "import { DescriptionList } from 'onyxkit';",
     props: [
       { name: 'items', type: 'DescriptionItem[]', description: 'Key-value pairs', required: true },
       { name: 'classNames', type: "SlotClassNames<DescriptionListSlot>", description: 'Per-slot class overrides. Slots: `base`, `item`, `term`, `detail`.' },
@@ -2804,7 +2804,7 @@ const theme = createTheme({
     name: 'Banner',
     description: 'Sticky announcement bar with variants and dismiss.',
     category: 'feedback',
-    import: "import { Banner } from 'veil-uikit';",
+    import: "import { Banner } from 'onyxkit';",
     props: [
       { name: 'variant', type: "'default' | 'info' | 'warning' | 'success' | 'error'", default: "'default'", description: 'Visual style' },
       { name: 'dismissible', type: 'boolean', default: 'false', description: 'Show close button' },
