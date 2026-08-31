@@ -1,20 +1,9 @@
-/**
- * veil-ui — OKLCH Color Space Overrides
- * Optional theme layer using OKLCH for perceptually uniform colors.
- * Import after variables.css to override accent and semantic tokens.
- */
+/* OKLCH accent overrides — use this file if you prefer perceptual color space.
+   Perceptual equivalent of the Midnight Iris accent (#7B6BF7 / #A78BFA). */
 
-@layer veil-theme {
-  :root {
-    --veil-accent: oklch(70% 0.1 60);
-    --veil-danger: oklch(65% 0.2 25);
-    --veil-success: oklch(70% 0.15 145);
-    --veil-warning: oklch(75% 0.12 85);
-    --veil-info: oklch(65% 0.1 250);
-    --veil-border-focus: oklch(70% 0.1 60 / 0.4);
-    --veil-ring: oklch(70% 0.1 60 / 0.2);
-    --veil-overlay: oklch(0% 0 0 / 0.6);
-    --veil-overlay-strong: oklch(0% 0 0 / 0.7);
-    --veil-overlay-heavy: oklch(0% 0 0 / 0.9);
-  }
+[data-oklch-accent] {
+  --veil-accent: oklch(62% 0.2 285);
+  --veil-accent-secondary: oklch(75% 0.13 290);
+  --veil-border-focus: oklch(62% 0.2 285 / 0.4);
+  --veil-ring: oklch(62% 0.2 285 / 0.25);
 }

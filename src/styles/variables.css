@@ -1,50 +1,118 @@
 /**
- * veil-ui Design Tokens
+ * veil-ui Design Tokens — Midnight Iris
  * Override these CSS variables to theme the entire library.
+ *
+ * Keep the canonical tokens in sync with `src/theme/defaults.ts` (the JS
+ * source of truth used by <ThemeProvider>).
+ *
+ * COLOR FORMAT: every `--veil-*` color is a plain CSS color, in ANY format you
+ * like — hex, rgb(), hsl(), oklch(), a named color, anything. Tailwind consumes
+ * them through `color-mix()`, so opacity modifiers (`bg-veil-accent/10`,
+ * `ring-veil-accent/70`) work on every colour token regardless of its format.
+ * Do NOT use bare "r, g, b" tuples here — they are not valid CSS colors.
+ *
+ * Derived tokens (radius scale, accent hover/active, focus ring) are computed
+ * from the canonical ones, so a single knob cascades everywhere.
+ *
+ * Light mode: set data-theme="light" on <html> or any ancestor.
  */
 
 :root {
-  /* Backgrounds */
-  --veil-ink: 15, 15, 17;
-  --veil-surface: 24, 24, 27;
-  --veil-surface-elevated: 39, 39, 42;
+  /* ── Backgrounds (surface ladder) ── */
+  --veil-ink: #0E0F12;
+  --veil-surface: #16181C;
+  --veil-surface-elevated: #1E2127; /* alias of --veil-surface-2 */
+  --veil-surface-2: #1E2127;
+  --veil-surface-3: #2A2E36;
 
-  /* Text */
-  --veil-text-primary: 244, 244, 245;
-  --veil-text-secondary: 161, 161, 170;
-  --veil-text-muted: 113, 113, 122;
-  --veil-text-placeholder: 82, 82, 91;
+  /* ── Text ── */
+  --veil-text-primary: #F1F2F3;
+  --veil-text-secondary: #A0A4AB;
+  --veil-text-muted: #6E727A;
+  --veil-text-placeholder: #52565E;
 
-  /* Accent — OKLCH for perceptual uniformity */
-  --veil-accent: oklch(70% 0.1 60);
-  --veil-accent-ink: 15, 15, 17;
+  /* ── Accent ── */
+  /* Primary accent — iris violet for actions, focus, primary buttons */
+  --veil-accent: #7B6BF7;
+  /* Secondary accent — light lavender for selected / highlighted states */
+  --veil-accent-secondary: #A78BFA;
+  /* Text on accent backgrounds (white reads cleanly on the violet) */
+  --veil-accent-ink: #FFFFFF;
+  /* Interaction states — derived from --veil-accent so any accent stays coherent */
+  --veil-accent-hover: color-mix(in oklab, var(--veil-accent), white 12%);
+  --veil-accent-active: color-mix(in oklab, var(--veil-accent), black 12%);
 
-  /* Semantic — OKLCH */
-  --veil-danger: oklch(65% 0.2 25);
-  --veil-success: oklch(70% 0.15 145);
-  --veil-warning: oklch(75% 0.12 85);
-  --veil-info: oklch(65% 0.1 250);
+  /* ── Semantic ── */
+  --veil-danger: #F05540;
+  --veil-success: #25C26B;
+  --veil-warning: #E2A93B;
+  --veil-info: #4F9CF9;
 
-  /* Borders */
+  /* ── Borders ── */
   --veil-border: rgba(255, 255, 255, 0.08);
   --veil-border-strong: rgba(255, 255, 255, 0.15);
   --veil-border-subtle: rgba(255, 255, 255, 0.06);
-  --veil-border-focus: oklch(70% 0.1 60 / 0.4);
+  --veil-border-focus: color-mix(in srgb, var(--veil-accent) 40%, transparent);
+  --veil-border-width: 1px;
 
-  /* Effects */
-  --veil-ring: oklch(70% 0.1 60 / 0.2);
+  /* ── Effects ── */
+  --veil-ring: color-mix(in srgb, var(--veil-accent) 25%, transparent);
   --veil-overlay: oklch(0% 0 0 / 0.6);
   --veil-overlay-strong: oklch(0% 0 0 / 0.7);
   --veil-overlay-heavy: oklch(0% 0 0 / 0.9);
+  --veil-disabled-opacity: 0.4;
 
-  /* Radius */
+  /* Elevation shadows (subtle on dark) */
+  --veil-shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --veil-shadow-overlay: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --veil-shadow-field: 0 1px 2px rgba(0, 0, 0, 0.25);
+
+  /* ── Radius scale (single knob: --veil-radius for controls, --veil-radius-lg for surfaces) ── */
   --veil-radius: 6px;
+  --veil-radius-xs: calc(var(--veil-radius) * 0.5);
+  --veil-radius-sm: calc(var(--veil-radius) * 0.75);
+  --veil-radius-md: var(--veil-radius);
   --veil-radius-lg: 10px;
+  --veil-radius-xl: calc(var(--veil-radius-lg) * 1.5);
+  --veil-radius-full: 9999px;
 
-  /* Motion */
+  /* ── Motion ── */
   --veil-transition-fast: 100ms;
   --veil-transition-base: 150ms;
   --veil-transition-slow: 250ms;
+}
+
+/* ─── Light Theme ─── */
+/* Only neutrals + effects flip; the iris accent carries across both modes. */
+[data-theme="light"] {
+  --veil-ink: #FFFFFF;
+  --veil-surface: #F7F7F8;
+  --veil-surface-elevated: #FFFFFF;
+  --veil-surface-2: #FFFFFF;
+  --veil-surface-3: #F0F0F2;
+
+  --veil-text-primary: #15171A;
+  --veil-text-secondary: #565A61;
+  --veil-text-muted: #767B83;
+  --veil-text-placeholder: #9CA0A8;
+
+  /* Colored buttons darken on light backgrounds so labels stay legible */
+  --veil-accent-hover: color-mix(in oklab, var(--veil-accent), black 10%);
+  --veil-accent-active: color-mix(in oklab, var(--veil-accent), black 18%);
+
+  --veil-border: rgba(0, 0, 0, 0.08);
+  --veil-border-strong: rgba(0, 0, 0, 0.14);
+  --veil-border-subtle: rgba(0, 0, 0, 0.05);
+  --veil-border-focus: color-mix(in srgb, var(--veil-accent) 50%, transparent);
+
+  --veil-ring: color-mix(in srgb, var(--veil-accent) 30%, transparent);
+  --veil-overlay: oklch(0% 0 0 / 0.4);
+  --veil-overlay-strong: oklch(0% 0 0 / 0.5);
+  --veil-overlay-heavy: oklch(0% 0 0 / 0.7);
+
+  --veil-shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.1);
+  --veil-shadow-overlay: 0 10px 38px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --veil-shadow-field: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 /* Respect user's motion preferences */
