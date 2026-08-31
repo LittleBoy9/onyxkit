@@ -337,7 +337,13 @@ export {
 } from './components/ToggleGroup/ToggleGroup';
 
 
-export { EmptyState, type EmptyStateProps } from './components/EmptyState/EmptyState';
+export {
+  EmptyState,
+  type EmptyStateProps,
+  type EmptyStateVariant,
+  type EmptyStateSize,
+} from './components/EmptyState/EmptyState';
+export { emptyStateVariants } from './components/EmptyState/EmptyState.styles';
 
 export { CopyButton, type CopyButtonProps } from './components/CopyButton/CopyButton';
 

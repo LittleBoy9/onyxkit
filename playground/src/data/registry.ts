@@ -2115,7 +2115,12 @@ const theme = createTheme({
       { name: 'heading', type: 'ReactNode', description: 'Title text' },
       { name: 'description', type: 'ReactNode', description: 'Secondary text' },
       { name: 'action', type: 'ReactNode', description: 'CTA button or link' },
-      { name: 'classNames', type: "SlotClassNames<EmptyStateSlot>", description: 'Per-slot class overrides. Slots: `base`, `icon`, `title`, `description`, `action`.' },
+      { name: 'variant', type: "'dashed' | 'solid' | 'plain'", default: "'dashed'", description: 'Chrome around the state. `plain` drops the border and background for dropping inside a card or table.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Scales padding, the icon disc and the type' },
+      { name: 'secondaryAction', type: 'React.ReactNode', description: 'Lower-emphasis action beside the primary one' },
+      { name: 'hideIcon', type: 'boolean', default: 'false', description: 'Drop the icon disc entirely' },
+      { name: 'decorated', type: 'boolean', description: 'Accent bloom and grid behind the content. On by default except for `plain`.' },
+      { name: 'classNames', type: "SlotClassNames<EmptyStateSlot>", description: 'Per-slot class overrides. Slots: `base`, `icon`, `title`, `description`, `action`, `decoration`.' },
     ],
     examples: [
       {
@@ -2123,6 +2128,24 @@ const theme = createTheme({
         title: "Basic",
         description: "Explain why a surface is empty and offer the next action.",
         code: "<EmptyState\n  heading=\"No projects yet\"\n  description=\"Create your first project to get started.\"\n  action={<Button size=\"sm\">New project</Button>}\n/>",
+      },
+      {
+        id: 'variants',
+        title: "Variants",
+        description: "`dashed` reads as a slot waiting to be filled, `solid` as a destination, `plain` drops all chrome for dropping inside a card or table.",
+        code: "<div className=\"grid gap-4 sm:grid-cols-3\">\n  <EmptyState variant=\"dashed\" size=\"sm\" heading=\"Dashed\" />\n  <EmptyState variant=\"solid\" size=\"sm\" heading=\"Solid\" />\n  <EmptyState variant=\"plain\" size=\"sm\" heading=\"Plain\" />\n</div>",
+      },
+      {
+        id: 'sizes',
+        title: "Sizes",
+        description: "Scales the padding, the icon disc and the type together.",
+        code: "<div className=\"space-y-4\">\n  <EmptyState size=\"sm\" heading=\"Small\" description=\"For a table or a narrow panel.\" />\n  <EmptyState size=\"lg\" heading=\"Large\" description=\"For a full page with nothing on it yet.\" />\n</div>",
+      },
+      {
+        id: 'two-actions',
+        title: "Two Actions",
+        description: "A primary call to action with a lower-emphasis alternative beside it.",
+        code: "<EmptyState\n  heading=\"No documents\"\n  description=\"Start from scratch, or bring in what you already have.\"\n  action={<Button size=\"sm\">New document</Button>}\n  secondaryAction={<Button size=\"sm\" variant=\"outline\">Import</Button>}\n/>",
       },
     ],
   },

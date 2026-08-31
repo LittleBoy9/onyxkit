@@ -896,6 +896,38 @@ export function EmptyStateBasicDemo() {
   );
 }
 
+export function EmptyStateVariantsDemo() {
+  return (
+      <div className="grid w-full gap-4 sm:grid-cols-3">
+        <EmptyState variant="dashed" size="sm" heading="Dashed" />
+        <EmptyState variant="solid" size="sm" heading="Solid" />
+        <EmptyState variant="plain" size="sm" heading="Plain" />
+      </div>
+  );
+}
+
+export function EmptyStateSizesDemo() {
+  return (
+      <div className="w-full space-y-4">
+        <EmptyState size="sm" heading="Small" description="For a table or a narrow panel." />
+        <EmptyState size="lg" heading="Large" description="For a full page with nothing on it yet." />
+      </div>
+  );
+}
+
+export function EmptyStateTwoActionsDemo() {
+  return (
+      <div className="w-full">
+        <EmptyState
+          heading="No documents"
+          description="Start from scratch, or bring in what you already have."
+          action={<Button size="sm">New document</Button>}
+          secondaryAction={<Button size="sm" variant="outline">Import</Button>}
+        />
+      </div>
+  );
+}
+
 export function EmptyStateWithIconDemo() {
   return (
       <EmptyState
@@ -2886,6 +2918,9 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   'avatar-group/limit': <AvatarGroupLimitDemo />,
   'empty-state/basic': <EmptyStateBasicDemo />,
   'empty-state/with-icon': <EmptyStateWithIconDemo />,
+  'empty-state/variants': <EmptyStateVariantsDemo />,
+  'empty-state/sizes': <EmptyStateSizesDemo />,
+  'empty-state/two-actions': <EmptyStateTwoActionsDemo />,
   'banner/variants': <BannerVariantsDemo />,
   'banner/dismissible': <BannerDismissibleDemo />,
   'description-list/basic': <DescriptionListBasicDemo />,

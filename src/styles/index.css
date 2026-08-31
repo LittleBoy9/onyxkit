@@ -94,3 +94,25 @@
     display: none;
   }
 }
+
+/**
+ * EmptyState texture — a faint grid that fades toward the edges, so an empty
+ * panel reads as a designed surface rather than a blank rectangle. Derived
+ * from the text colour so it inverts with the theme.
+ */
+.veil-empty-pattern {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--veil-text-primary) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--veil-text-primary) 5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 10%, transparent 75%);
+}
