@@ -1723,6 +1723,91 @@ export function SheetSidesDemo() {
   );
 }
 
+/**
+ * Bundled rather than hotlinked. The first version of this gallery pulled from
+ * an image host and one of the URLs 404'd, which is exactly the failure a docs
+ * page should not have. These are generated at known ratios, so the mixed-size
+ * example demonstrates what it claims.
+ */
+const GALLERY = [
+  { src: './gallery/01.jpg', label: '3:2 · 1200×800' },
+  { src: './gallery/02.jpg', label: '3:4 · 900×1200' },
+  { src: './gallery/03.jpg', label: '16:9 · 1600×900' },
+  { src: './gallery/04.jpg', label: '1:1 · 800×800' },
+  { src: './gallery/05.jpg', label: '32:9 · 1600×450' },
+  { src: './gallery/06.jpg', label: '2:3 · 600×900' },
+];
+
+export function LightboxGalleryDemo() {
+  const images = GALLERY.map((g) => g.src);
+  const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
+  return (
+      <div className="w-full">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+          {images.map((src, i) => (
+            <button
+              key={src}
+              onClick={() => { setIndex(i); setOpen(true); }}
+              aria-label={`Open image ${i + 1}`}
+              className="aspect-square overflow-hidden rounded-veil border border-veil-border transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-veil-accent/70"
+            >
+              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
+            </button>
+          ))}
+        </div>
+        <Lightbox
+          images={images}
+          open={open}
+          currentIndex={index}
+          onIndexChange={setIndex}
+          onClose={() => setOpen(false)}
+        />
+      </div>
+  );
+}
+
+export function LightboxMixedSizesDemo() {
+  // Deliberately extreme ratios: portrait, landscape, square and panorama.
+  const images = [GALLERY[5], GALLERY[2], GALLERY[3], GALLERY[4]];
+  const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
+  return (
+      <div className="w-full space-y-2">
+        <div className="flex flex-wrap items-end gap-2">
+          {images.map((img, i) => (
+            <button
+              key={img.src}
+              onClick={() => { setIndex(i); setOpen(true); }}
+              className="group space-y-1 focus-visible:outline-none"
+            >
+              <span className="block overflow-hidden rounded-veil border border-veil-border transition-transform group-hover:scale-[1.03] group-focus-visible:ring-[1.5px] group-focus-visible:ring-veil-accent/70">
+                <img
+                  src={img.src}
+                  alt=""
+                  loading="lazy"
+                  className="block h-20 w-auto max-w-[160px] object-cover"
+                />
+              </span>
+              <span className="block text-[11px] text-veil-text-muted">{img.label}</span>
+            </button>
+          ))}
+        </div>
+        <p className="text-[12px] text-veil-text-muted">
+          Each is contained rather than cropped, so the ratio survives and the panorama
+          never overflows the viewport.
+        </p>
+        <Lightbox
+          images={images.map((i) => i.src)}
+          open={open}
+          currentIndex={index}
+          onIndexChange={setIndex}
+          onClose={() => setOpen(false)}
+        />
+      </div>
+  );
+}
+
 export function DrawerBasicDemo() {
   const [open, setOpen] = useState(false);
   return (
@@ -1738,6 +1823,35 @@ export function DrawerBasicDemo() {
           </DrawerContent>
           <DrawerFooter>
             <Button size="sm" onClick={() => setOpen(false)}>Done</Button>
+          </DrawerFooter>
+        </Drawer>
+      </div>
+  );
+}
+
+export function DrawerSidesDemo() {
+  const sides = ['top', 'right', 'bottom', 'left'] as const;
+  const [side, setSide] = useState<(typeof sides)[number] | null>(null);
+  return (
+      <div className="flex flex-wrap gap-2">
+        {sides.map((s) => (
+          <Button key={s} variant="outline" size="sm" onClick={() => setSide(s)}>
+            Open from {s}
+          </Button>
+        ))}
+        <Drawer open={side !== null} side={side ?? 'right'} onClose={() => setSide(null)}>
+          <DrawerHeader>
+            <DrawerTitle>Opens from the {side}</DrawerTitle>
+            <DrawerClose onClick={() => setSide(null)}>×</DrawerClose>
+          </DrawerHeader>
+          <DrawerContent>
+            <p className="text-sm text-veil-text-muted">
+              Right suits detail panels, left navigation, bottom mobile sheets, and top
+              search or announcements.
+            </p>
+          </DrawerContent>
+          <DrawerFooter>
+            <Button size="sm" onClick={() => setSide(null)}>Done</Button>
           </DrawerFooter>
         </Drawer>
       </div>
@@ -1767,10 +1881,7 @@ export function AlertDialogBasicDemo() {
 }
 
 export function LightboxBasicDemo() {
-  const images = [
-    'https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=1200',
-    'https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1200',
-  ];
+  const images = [GALLERY[0].src, GALLERY[2].src];
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
   return (
@@ -3180,8 +3291,11 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   'menubar/basic': <MenubarBasicDemo />,
   'sheet/sides': <SheetSidesDemo />,
   'drawer/basic': <DrawerBasicDemo />,
+  'drawer/sides': <DrawerSidesDemo />,
   'alert-dialog/basic': <AlertDialogBasicDemo />,
   'lightbox/basic': <LightboxBasicDemo />,
+  'lightbox/gallery': <LightboxGalleryDemo />,
+  'lightbox/mixed-sizes': <LightboxMixedSizesDemo />,
   'toast/basic': <ToastBasicDemo />,
   'toast/with-action': <ToastWithActionDemo />,
   'sonner/basic': <SonnerBasicDemo />,

@@ -3,6 +3,7 @@ import * as React from 'react';
 import { createPortal } from 'react-dom';
 import {
   tourOverlayStyles,
+  tourSpotlightStyles,
   tourTooltipStyles,
   tourHeaderStyles,
   tourTitleStyles,
@@ -100,11 +101,11 @@ function TourOverlay({
   return createPortal(
     <div data-slot="base" className="fixed inset-0 z-50">
       {/* Dark overlay with spotlight cutout */}
-      <div data-slot="overlay" className={tourOverlayStyles()}>
+      <div data-slot="overlay" data-spotlight={!!rect} className={tourOverlayStyles(!!rect)}>
         {rect && (
           <div
             data-slot="spotlight"
-            className="absolute border-2 border-veil-accent/50 rounded-veil-lg shadow-[0_0_0_9999px_var(--veil-overlay)] transition-all duration-300"
+            className={tourSpotlightStyles()}
             style={{
               top: rect.top - 4,
               left: rect.left - 4,
