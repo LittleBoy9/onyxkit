@@ -29,6 +29,7 @@ import {
   ToggleGroup, ToggleGroupItem, Tooltip, Tour, TreeView, createTheme, useSonner,
   useToast,
 } from 'veil-ui';
+import type { DateRange } from 'veil-ui';
 import type { DataTableColumn, FileUploadFile } from 'veil-ui';
 
 // ─── Button ───
@@ -1300,6 +1301,73 @@ export function CalendarBasicDemo() {
         </p>
       </div>
   );
+}
+
+export function CalendarRangeDemo() {
+  const [range, setRange] = useState<DateRange>({});
+  return (
+      <div className="space-y-2">
+        <Calendar mode="range" range={range} onRangeChange={setRange} />
+        <p className="text-sm text-veil-text-muted">
+          {range.from ? range.from.toDateString() : '—'}
+          {range.to ? ` → ${range.to.toDateString()}` : ''}
+        </p>
+      </div>
+  );
+}
+
+export function CalendarTwoMonthsDemo() {
+  const [range, setRange] = useState<DateRange>({});
+  return (
+      <Calendar mode="range" numberOfMonths={2} range={range} onRangeChange={setRange} />
+  );
+}
+
+export function CalendarValidationDemo() {
+  const today = new Date();
+  const [range, setRange] = useState<DateRange>({});
+  return (
+      <div className="space-y-2">
+        <Calendar
+          mode="range"
+          range={range}
+          onRangeChange={setRange}
+          minDate={today}
+          maxDate={new Date(today.getFullYear(), today.getMonth() + 2, 0)}
+          minRangeDays={2}
+          maxRangeDays={7}
+        />
+        <p className="text-sm text-veil-text-muted">
+          Between 2 and 7 nights, starting today or later.
+        </p>
+      </div>
+  );
+}
+
+export function CalendarWithTimeDemo() {
+  const [date, setDate] = useState<Date | undefined>(new Date());
+  return (
+      <div className="space-y-2">
+        <Calendar withTime timeStep={15} value={date} onValueChange={setDate} />
+        <p className="text-sm text-veil-text-muted">
+          {date ? date.toLocaleString() : 'No date selected'}
+        </p>
+      </div>
+  );
+}
+
+export function CalendarMultipleDemo() {
+  const [dates, setDates] = useState<Date[]>([]);
+  return (
+      <div className="space-y-2">
+        <Calendar mode="multiple" dates={dates} onDatesChange={setDates} />
+        <p className="text-sm text-veil-text-muted">{dates.length} selected</p>
+      </div>
+  );
+}
+
+export function CalendarWeekNumbersDemo() {
+  return <Calendar showWeekNumbers weekStartsOn={1} locale="en-GB" />;
 }
 
 export function CalendarDisabledDatesDemo() {
@@ -2687,6 +2755,12 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   'combobox/basic': <ComboboxBasicDemo />,
   'calendar/basic': <CalendarBasicDemo />,
   'calendar/disabled-dates': <CalendarDisabledDatesDemo />,
+  'calendar/range': <CalendarRangeDemo />,
+  'calendar/two-months': <CalendarTwoMonthsDemo />,
+  'calendar/validation': <CalendarValidationDemo />,
+  'calendar/with-time': <CalendarWithTimeDemo />,
+  'calendar/multiple': <CalendarMultipleDemo />,
+  'calendar/week-numbers': <CalendarWeekNumbersDemo />,
   'date-picker/basic': <DatePickerBasicDemo />,
   'carousel/basic': <CarouselBasicDemo />,
   'resizable/basic': <ResizableBasicDemo />,
