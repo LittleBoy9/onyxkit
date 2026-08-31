@@ -18,6 +18,10 @@
  */
 
 :root {
+  /* Renders native control internals (time/date pickers, spinners,
+     scrollbars) against the right ground. Without it they stay light. */
+  color-scheme: dark;
+
   /* ── Backgrounds (surface ladder) ── */
   --veil-ink: #0E0F12;
   --veil-surface: #16181C;
@@ -85,6 +89,8 @@
 /* ─── Light Theme ─── */
 /* Only neutrals + effects flip; the iris accent carries across both modes. */
 [data-theme="light"] {
+  color-scheme: light;
+
   --veil-ink: #FFFFFF;
   --veil-surface: #F7F7F8;
   --veil-surface-elevated: #FFFFFF;

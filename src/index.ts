@@ -1,10 +1,31 @@
 export { cn } from './utils/cn';
+export type { SlotClassNames } from './utils/slots';
 
-export { Button, type ButtonProps } from './components/Button/Button';
+// ─── Theme System ───
+export {
+  ThemeProvider,
+  useTheme,
+  createTheme,
+  mergeTheme,
+  themeToCssVars,
+  themeToCssString,
+  defaultTheme,
+} from './theme';
+export type {
+  VeilColors,
+  VeilRadius,
+  VeilTransitions,
+  VeilThemeConfig,
+  ResolvedVeilTheme,
+  ThemeProviderProps,
+} from './theme';
+
+export { Button, type ButtonProps, type ButtonSlot } from './components/Button/Button';
 export {
   buttonVariants,
   type ButtonVariant,
   type ButtonSize,
+  type ButtonRadius,
 } from './components/Button/Button.styles';
 
 export {
@@ -19,7 +40,7 @@ export {
 } from './components/Card/Card';
 export { cardVariants } from './components/Card/Card.styles';
 
-export { Input, type InputProps } from './components/Input/Input';
+export { Input, type InputProps, type InputSlot } from './components/Input/Input';
 export { inputVariants, type InputSize } from './components/Input/Input.styles';
 
 export { Badge, type BadgeProps } from './components/Badge/Badge';
@@ -45,7 +66,7 @@ export {
   contentStyles,
 } from './components/Dialog/Dialog.styles';
 
-export { Avatar, type AvatarProps } from './components/Avatar/Avatar';
+export { Avatar, type AvatarProps, type AvatarSlot } from './components/Avatar/Avatar';
 export {
   avatarVariants,
   avatarStatusStyles,
@@ -69,7 +90,7 @@ export { type SwitchSize } from './components/Switch/Switch.styles';
 export { Separator, type SeparatorProps } from './components/Separator/Separator';
 
 export { Skeleton, type SkeletonProps } from './components/Skeleton/Skeleton';
-export { skeletonVariants, type SkeletonShape } from './components/Skeleton/Skeleton.styles';
+export { skeletonVariants, type SkeletonShape, type SkeletonAnimation } from './components/Skeleton/Skeleton.styles';
 
 export { Tooltip, type TooltipProps } from './components/Tooltip/Tooltip';
 export {
@@ -78,7 +99,7 @@ export {
   type TooltipStyleProps,
 } from './components/Tooltip/Tooltip.styles';
 
-export { Alert, AlertTitle, AlertDescription, type AlertProps, type AlertVariant } from './components/Alert/Alert';
+export { Alert, AlertTitle, AlertDescription, type AlertProps, type AlertVariant, type AlertSlot } from './components/Alert/Alert';
 export { alertVariants } from './components/Alert/Alert.styles';
 
 export { Progress, type ProgressProps } from './components/Progress/Progress';
@@ -170,7 +191,13 @@ export type { OTPInputSize } from './components/OTPInput/OTPInput.styles';
 
 export { Stepper, type StepperProps, type Step } from './components/Stepper/Stepper';
 
-export { TreeView, type TreeViewProps, type TreeNode } from './components/TreeView/TreeView';
+export {
+  TreeView,
+  type TreeViewProps,
+  type TreeNode,
+  type TreeSelectionMode,
+  type TreeViewSize,
+} from './components/TreeView/TreeView';
 
 export {
   Command,
@@ -184,7 +211,14 @@ export {
 
 export { Combobox, type ComboboxProps, type ComboboxOption } from './components/Combobox/Combobox';
 
-export { DataTable, type DataTableProps, type DataTableColumn } from './components/DataTable/DataTable';
+export {
+  DataTable,
+  type DataTableProps,
+  type DataTableColumn,
+  type DataTableSlot,
+  type SortState,
+  type SelectionMode,
+} from './components/DataTable/DataTable';
 
 export {
   ResizablePanelGroup,
@@ -266,6 +300,11 @@ export {
 export {
   Calendar,
   type CalendarProps,
+  type CalendarSlot,
+  type CalendarMode,
+  type CalendarInvalidReason,
+  type CalendarValidation,
+  type DateRange,
 } from './components/Calendar/Calendar';
 
 export {
@@ -290,10 +329,25 @@ export {
 export { AvatarGroup, type AvatarGroupProps } from './components/AvatarGroup/AvatarGroup';
 
 export {
-  SimpleTable,
-  type SimpleTableProps,
-  type SimpleTableColumn,
-} from './components/SimpleTable/SimpleTable';
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableCaption,
+  type TableProps,
+  type TableHeaderProps,
+  type TableBodyProps,
+  type TableFooterProps,
+  type TableRowProps,
+  type TableHeadProps,
+  type TableCellProps,
+  type TableCaptionProps,
+  type TableSize,
+  type TableAlign,
+} from './components/Table/Table';
 
 export { PasswordInput, type PasswordInputProps } from './components/PasswordInput/PasswordInput';
 
@@ -361,7 +415,15 @@ export {
 } from './components/Sonner/Sonner';
 
 
-export { FileUpload, type FileUploadProps, type FileUploadFile } from './components/FileUpload/FileUpload';
+export {
+  FileUpload,
+  type FileUploadProps,
+  type FileUploadFile,
+  type FileUploadSize,
+  type FileUploadPreview,
+  type FileRejection,
+  type FileRejectionReason,
+} from './components/FileUpload/FileUpload';
 
 export { Timeline, type TimelineProps, type TimelineItemData, type TimelineItemVariant } from './components/Timeline/Timeline';
 
@@ -376,8 +438,67 @@ export { BottomNavigation, type BottomNavigationProps, type BottomNavItem } from
 
 export { Lightbox, type LightboxProps } from './components/Lightbox/Lightbox';
 
-export { ScrollToTop, type ScrollToTopProps } from './components/ScrollToTop/ScrollToTop';
+export {
+  ScrollToTop,
+  type ScrollToTopProps,
+  type ScrollToTopSize,
+  type ScrollToTopPosition,
+} from './components/ScrollToTop/ScrollToTop';
 
 export { DescriptionList, type DescriptionListProps, type DescriptionItem } from './components/DescriptionList/DescriptionList';
 
 export { Banner, type BannerProps, type BannerVariant } from './components/Banner/Banner';
+
+// ─── Per-slot styling types (see `classNames` on each component) ───
+export { type AccordionSlot, type AccordionItemSlot, type AccordionTriggerSlot, type AccordionContentSlot } from './components/Accordion/Accordion';
+export { type AlertDialogContentSlot } from './components/AlertDialog/AlertDialog';
+export { type AspectRatioSlot } from './components/AspectRatio/AspectRatio';
+export { type AvatarGroupSlot } from './components/AvatarGroup/AvatarGroup';
+export { type BadgeSlot } from './components/Badge/Badge';
+export { type BannerSlot } from './components/Banner/Banner';
+export { type BottomNavigationSlot } from './components/BottomNavigation/BottomNavigation';
+export { type CardSlot } from './components/Card/Card';
+export { type CarouselSlot } from './components/Carousel/Carousel';
+export { type CheckboxSlot } from './components/Checkbox/Checkbox';
+export { type CircularProgressSlot } from './components/CircularProgress/CircularProgress';
+export { type CollapsibleSlot, type CollapsibleTriggerSlot, type CollapsibleContentSlot } from './components/Collapsible/Collapsible';
+export { type ColorPickerSlot } from './components/ColorPicker/ColorPicker';
+export { type ComboboxSlot } from './components/Combobox/Combobox';
+export { type CopyButtonSlot } from './components/CopyButton/CopyButton';
+export { type DatePickerSlot } from './components/DatePicker/DatePicker';
+export { type DescriptionListSlot } from './components/DescriptionList/DescriptionList';
+export { type DialogSlot } from './components/Dialog/Dialog';
+export { type DrawerSlot } from './components/Drawer/Drawer';
+export { type EmptyStateSlot } from './components/EmptyState/EmptyState';
+export { type FileUploadSlot } from './components/FileUpload/FileUpload';
+export { type HoverCardSlot, type HoverCardTriggerSlot, type HoverCardContentSlot } from './components/HoverCard/HoverCard';
+export { type LabelSlot } from './components/Label/Label';
+export { type LightboxSlot } from './components/Lightbox/Lightbox';
+export { type MultiSelectSlot } from './components/MultiSelect/MultiSelect';
+export { type NumberInputSlot } from './components/NumberInput/NumberInput';
+export { type OTPInputSlot } from './components/OTPInput/OTPInput';
+export { type PaginationSlot } from './components/Pagination/Pagination';
+export { type PasswordInputSlot } from './components/PasswordInput/PasswordInput';
+export { type ProgressSlot } from './components/Progress/Progress';
+export { type RadioGroupSlot, type RadioItemSlot } from './components/RadioGroup/RadioGroup';
+export { type RatingSlot } from './components/Rating/Rating';
+export { type ResizableHandleSlot } from './components/Resizable/Resizable';
+export { type ScrollAreaSlot } from './components/ScrollArea/ScrollArea';
+export { type ScrollToTopSlot } from './components/ScrollToTop/ScrollToTop';
+export { type SearchInputSlot } from './components/SearchInput/SearchInput';
+export { type SelectSlot } from './components/Select/Select';
+export { type SeparatorSlot } from './components/Separator/Separator';
+export { type SheetSlot } from './components/Sheet/Sheet';
+export { type TableSlot } from './components/Table/Table';
+export { type SliderSlot } from './components/Slider/Slider';
+export { type SpinnerSlot } from './components/Spinner/Spinner';
+export { type StepperSlot } from './components/Stepper/Stepper';
+export { type SwitchSlot } from './components/Switch/Switch';
+export { type TabsSlot, type TabsListSlot, type TabsTriggerSlot, type TabsContentSlot } from './components/Tabs/Tabs';
+export { type TagsInputSlot } from './components/TagsInput/TagsInput';
+export { type TextareaSlot } from './components/Textarea/Textarea';
+export { type TimelineSlot } from './components/Timeline/Timeline';
+export { type ToastSlot, type ToastViewportSlot } from './components/Toast/Toast';
+export { type ToggleGroupSlot, type ToggleGroupItemSlot } from './components/ToggleGroup/ToggleGroup';
+export { type TooltipSlot } from './components/Tooltip/Tooltip';
+export { type TreeViewSlot } from './components/TreeView/TreeView';
