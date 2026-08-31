@@ -591,6 +591,17 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
                   </svg>
                   GitHub
                 </a>
+                <a
+                  href="https://www.linkedin.com/in/sounakdas"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="veil-glow-border inline-flex items-center gap-2 rounded-veil border border-veil-border bg-veil-surface/50 px-4 py-2 text-[13px] font-medium text-veil-text-secondary backdrop-blur-sm transition-all duration-veil-base hover:-translate-y-0.5 hover:border-veil-border-strong hover:text-veil-text-primary"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2.4 21.5h5.16V9.75H2.4V21.5Zm7.4-11.75h4.95v1.6h.07c.69-1.24 2.38-2.05 4.1-2.05 4.38 0 5.19 2.68 5.19 6.17v6.03h-5.15v-5.34c0-1.28-.02-2.92-1.86-2.92-1.86 0-2.15 1.39-2.15 2.83v5.43H9.8V9.75Z" />
+                  </svg>
+                  LinkedIn
+                </a>
               </div>
             </div>
           </div>
