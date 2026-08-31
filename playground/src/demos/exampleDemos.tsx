@@ -28,6 +28,8 @@ import {
   TabsList, TabsTrigger, TagsInput, Text, Textarea, ThemeProvider, Timeline, Toggle,
   ToggleGroup, ToggleGroupItem, Tooltip, Tour, TreeView, createTheme, useSonner,
   useToast,
+  FloatingButton,
+  VideoPlayer,
 } from 'veil-ui';
 import type { DateRange } from 'veil-ui';
 import type { DataTableColumn, FileUploadFile } from 'veil-ui';
@@ -2631,6 +2633,94 @@ export function SkeletonCardDemo() {
   );
 }
 
+/* ── FloatingButton ── */
+
+const FabIcon = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 15 15" fill="none" aria-hidden="true">
+    <path d={d} stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export function FloatingButtonBasicDemo() {
+  return (
+      <div className="flex gap-3">
+        <FloatingButton position="static" aria-label="Add" />
+        <FloatingButton position="static" variant="secondary" aria-label="Add" />
+        <FloatingButton position="static" variant="surface" aria-label="Add" />
+        <FloatingButton position="static" variant="danger" aria-label="Delete" />
+      </div>
+  );
+}
+
+export function FloatingButtonSizesDemo() {
+  return (
+      <div className="flex items-center gap-3">
+        <FloatingButton position="static" size="sm" aria-label="Add" />
+        <FloatingButton position="static" size="md" aria-label="Add" />
+        <FloatingButton position="static" size="lg" aria-label="Add" />
+        <FloatingButton position="static" label="New post" />
+      </div>
+  );
+}
+
+export function FloatingButtonBadgeDemo() {
+  return (
+      <div className="flex gap-4">
+        <FloatingButton position="static" variant="surface" badge={3} aria-label="Messages" />
+        <FloatingButton position="static" variant="surface" badge={250} aria-label="Messages" />
+      </div>
+  );
+}
+
+export function FloatingButtonSpeedDialDemo() {
+  return (
+      <div className="flex min-h-[230px] items-end justify-center">
+        <FloatingButton
+          position="static"
+          aria-label="Create"
+          actions={[
+            { id: 'doc', label: 'Document', icon: <FabIcon d="M4 2h5l2.5 2.5V13H4V2Zm5 0v2.5h2.5" /> },
+            { id: 'img', label: 'Image', icon: <FabIcon d="M2 3.5h11v8H2v-8Zm0 6 3-3 3 3M9 8l2-2 2 2" /> },
+            { id: 'link', label: 'Link', icon: <FabIcon d="M6 9a2.5 2.5 0 0 0 3.5 0l2-2a2.5 2.5 0 0 0-3.5-3.5l-.5.5M9 6a2.5 2.5 0 0 0-3.5 0l-2 2A2.5 2.5 0 0 0 7 11.5l.5-.5" /> },
+          ]}
+        />
+      </div>
+  );
+}
+
+/* ── VideoPlayer ── */
+
+export function VideoPlayerBasicDemo() {
+  return (
+      <div className="w-full max-w-xl">
+        <VideoPlayer src="./sample.mp4" poster="./sample-poster.jpg" />
+      </div>
+  );
+}
+
+export function VideoPlayerMinimalDemo() {
+  return (
+      <div className="w-full max-w-xl">
+        <VideoPlayer
+          src="./sample.mp4"
+          poster="./sample-poster.jpg"
+          showSkipButtons={false}
+          showSettings={false}
+          showPip={false}
+          autoHideDelay={0}
+        />
+      </div>
+  );
+}
+
+export function VideoPlayerNativeDemo() {
+  return (
+      <div className="w-full max-w-xl">
+        <VideoPlayer src="./sample.mp4" poster="./sample-poster.jpg" nativeControls />
+      </div>
+  );
+}
+
 export const exampleDemoMap: Record<string, React.ReactNode> = {
   // Button
   'button/variants': <ButtonVariantsDemo />,
@@ -2761,6 +2851,13 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   'calendar/with-time': <CalendarWithTimeDemo />,
   'calendar/multiple': <CalendarMultipleDemo />,
   'calendar/week-numbers': <CalendarWeekNumbersDemo />,
+  'floating-button/basic': <FloatingButtonBasicDemo />,
+  'floating-button/sizes': <FloatingButtonSizesDemo />,
+  'floating-button/badge': <FloatingButtonBadgeDemo />,
+  'floating-button/speed-dial': <FloatingButtonSpeedDialDemo />,
+  'video-player/basic': <VideoPlayerBasicDemo />,
+  'video-player/minimal': <VideoPlayerMinimalDemo />,
+  'video-player/native': <VideoPlayerNativeDemo />,
   'date-picker/basic': <DatePickerBasicDemo />,
   'carousel/basic': <CarouselBasicDemo />,
   'resizable/basic': <ResizableBasicDemo />,

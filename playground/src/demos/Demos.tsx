@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   Button, Card, CardHeader, CardContent, CardFooter,
   Input, Badge, Avatar, Textarea, Label, Checkbox,
@@ -31,7 +31,8 @@ import {
   Calendar,
   ToggleGroup, ToggleGroupItem,
   EmptyState, CopyButton, CircularProgress, AvatarGroup,
-  SimpleTable, PasswordInput, SearchInput, TagsInput,
+  Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell,
+  PasswordInput, SearchInput, TagsInput,
   MultiSelect, DatePicker,
   Menubar, MenubarMenu, MenubarTrigger, MenubarContent,
   MenubarItem, MenubarSeparator, MenubarLabel,
@@ -42,7 +43,34 @@ import {
   FileUpload, Timeline, Rating, NumberInput, ColorPicker,
   BottomNavigation, Lightbox, ScrollToTop,
   DescriptionList, Banner,
+  ThemeProvider,
+  createTheme,
+  FloatingButton,
+  VideoPlayer,
 } from 'veil-ui';
+import type { FileUploadFile } from 'veil-ui';
+
+// ─── Tiny inline icons for slot demos ───
+const ico = 'h-4 w-4';
+const PlusIcon = () => (
+  <svg className={ico} viewBox="0 0 15 15" fill="none"><path d="M7.5 1v13M1 7.5h13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>
+);
+const ArrowRightIcon = () => (
+  <svg className={ico} viewBox="0 0 15 15" fill="none"><path d="M3 7.5h9M8.5 4l3.5 3.5L8.5 11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+);
+const SearchIcon = () => (
+  <svg className={ico} viewBox="0 0 15 15" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" strokeWidth="1.2"/><path d="M10 10l3 3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>
+);
+const SparkIcon = () => (
+  <svg className={ico} viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6L2.5 6.5l3.6-1.4z" fill="currentColor"/></svg>
+);
+const InfoIcon = () => (
+  <svg className={ico} viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="currentColor" strokeWidth="1.2"/><path d="M7.5 6.8v3.4M7.5 4.6h.01" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>
+);
+
+const SlotsLabel = ({ children }: { children: ReactNode }) => (
+  <p className="text-[11px] font-medium uppercase tracking-wider text-veil-text-muted">{children}</p>
+);
 
 // ─── Foundation ───
 
@@ -59,6 +87,20 @@ export function ButtonDemo() {
         <Button size="sm">Small</Button>
         <Button size="md">Medium</Button>
         <Button size="lg">Large</Button>
+      </div>
+
+      <div className="space-y-2 border-t border-veil-border-subtle pt-4">
+        <SlotsLabel>Slots — startContent / endContent / classNames</SlotsLabel>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button startContent={<PlusIcon />}>New project</Button>
+          <Button variant="outline" endContent={<ArrowRightIcon />}>Continue</Button>
+          <Button
+            startContent={<SparkIcon />}
+            classNames={{ base: 'shadow-veil-surface', startContent: 'text-veil-accent-secondary' }}
+          >
+            Custom slot styling
+          </Button>
+        </div>
       </div>
     </div>
   );
@@ -78,11 +120,34 @@ export function BadgeDemo() {
 
 export function AvatarDemo() {
   return (
-    <div className="flex items-center gap-4">
-      <Avatar size="sm" name="Alex Chen" status="online" />
-      <Avatar size="md" name="Maya Rao" status="away" />
-      <Avatar size="lg" name="Jon Doe" status="busy" />
-      <Avatar size="xl" name="Sam Park" status="offline" />
+    <div className="space-y-5">
+      <div className="flex items-center gap-4">
+        <Avatar size="sm" name="Alex Chen" status="online" />
+        <Avatar size="md" name="Maya Rao" status="away" />
+        <Avatar size="lg" name="Jon Doe" status="busy" />
+        <Avatar size="xl" name="Sam Park" status="offline" />
+      </div>
+
+      <div className="space-y-2 border-t border-veil-border-subtle pt-4">
+        <SlotsLabel>Slots — base / fallback / status</SlotsLabel>
+        <div className="flex items-center gap-4">
+          <Avatar
+            size="lg"
+            name="VI"
+            status="online"
+            classNames={{
+              base: 'ring-2 ring-veil-accent ring-offset-2 ring-offset-veil-ink',
+              fallback: 'text-veil-accent',
+              status: 'ring-2 ring-veil-ink',
+            }}
+          />
+          <Avatar
+            size="lg"
+            name="Zoe Kim"
+            classNames={{ base: 'bg-veil-accent-secondary/20', fallback: 'text-veil-accent-secondary' }}
+          />
+        </div>
+      </div>
     </div>
   );
 }
@@ -137,6 +202,22 @@ export function InputDemo() {
         <Label>Password</Label>
         <Input type="password" placeholder="••••••••" error />
         <p className="text-xs text-veil-danger">Must be at least 8 characters</p>
+      </div>
+
+      <div className="space-y-2 border-t border-veil-border-subtle pt-4">
+        <SlotsLabel>Slots — startContent / endContent / classNames</SlotsLabel>
+        <Input placeholder="Search components…" startContent={<SearchIcon />} />
+        <Input
+          placeholder="0.00"
+          inputMode="decimal"
+          startContent={<span className="text-sm">$</span>}
+          endContent={<span className="text-xs">USD</span>}
+        />
+        <Input
+          placeholder="username"
+          startContent={<span className="text-sm">@</span>}
+          classNames={{ base: 'border-veil-accent/50 focus-within:border-veil-accent', startContent: 'text-veil-accent' }}
+        />
       </div>
     </div>
   );
@@ -219,6 +300,14 @@ export function AlertDemo() {
         <AlertTitle>Success</AlertTitle>
         <AlertDescription>Changes saved successfully.</AlertDescription>
       </Alert>
+
+      <div className="space-y-2 border-t border-veil-border-subtle pt-4">
+        <SlotsLabel>Slots — icon / content / classNames</SlotsLabel>
+        <Alert variant="info" icon={<InfoIcon />} classNames={{ icon: 'text-veil-info mt-0.5' }}>
+          <AlertTitle>Icon slot</AlertTitle>
+          <AlertDescription>Pass an <code>icon</code> and style any slot via <code>classNames</code>.</AlertDescription>
+        </Alert>
+      </div>
     </div>
   );
 }
@@ -446,7 +535,7 @@ export function DataTableDemo() {
 }
 
 export function TreeViewDemo() {
-  const [selected, setSelected] = useState('src');
+  const [selected, setSelected] = useState<string[]>(['src']);
   const nodes = [
     {
       id: 'src', label: 'src',
@@ -468,7 +557,7 @@ export function TreeViewDemo() {
   ];
   return (
     <Card className="max-w-sm p-4">
-      <TreeView nodes={nodes} selectedId={selected} onSelect={setSelected} defaultExpandedIds={['src', 'components']} />
+      <TreeView nodes={nodes} selectedIds={selected} onSelectionChange={setSelected} defaultExpandedIds={['src', 'components']} />
     </Card>
   );
 }
@@ -832,25 +921,36 @@ export function AvatarGroupDemo() {
   );
 }
 
-export function SimpleTableDemo() {
+export function TableDemo() {
   return (
-    <SimpleTable
-      columns={[
-        { key: 'name', header: 'Name', cell: (r: Record<string, unknown>) => r.name as string },
-        { key: 'email', header: 'Email', cell: (r: Record<string, unknown>) => r.email as string },
-        { key: 'role', header: 'Role', cell: (r: Record<string, unknown>) => (
-          <Badge variant="secondary">{r.role as string}</Badge>
-        )},
-        { key: 'status', header: 'Status', cell: (r: Record<string, unknown>) => (
-          <Badge variant={r.status === 'Active' ? 'success' : 'warning'}>{r.status as string}</Badge>
-        )},
-      ]}
-      data={[
-        { name: 'Alice Chen', email: 'alice@example.com', role: 'Admin', status: 'Active' },
-        { name: 'Bob Smith', email: 'bob@example.com', role: 'Editor', status: 'Active' },
-        { name: 'Carol Jones', email: 'carol@example.com', role: 'Viewer', status: 'Offline' },
-      ]}
-    />
+    <Table striped gridlines>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Package</TableHead>
+          <TableHead>Version</TableHead>
+          <TableHead align="right">Downloads</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {[
+          { name: 'veil-ui', version: '0.1.0', downloads: '1,240' },
+          { name: 'react', version: '18.3.1', downloads: '98,200' },
+          { name: 'tailwindcss', version: '3.4.4', downloads: '44,100' },
+        ].map((r) => (
+          <TableRow key={r.name}>
+            <TableCell>{r.name}</TableCell>
+            <TableCell>{r.version}</TableCell>
+            <TableCell align="right">{r.downloads}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableCell colSpan={2}>Total</TableCell>
+          <TableCell align="right">143,540</TableCell>
+        </TableRow>
+      </TableFooter>
+    </Table>
   );
 }
 
@@ -1052,7 +1152,7 @@ function SonnerDemoInner() {
 
 
 export function FileUploadDemo() {
-  const [files, setFiles] = useState<{ id: string; name: string; size: number }[]>([]);
+  const [files, setFiles] = useState<FileUploadFile[]>([]);
   return (
     <div className="max-w-sm">
       <FileUpload files={files} onFilesChange={setFiles} multiple accept="image/*" maxSize={5 * 1024 * 1024} />
@@ -1102,7 +1202,7 @@ export function NumberInputDemo() {
 }
 
 export function ColorPickerDemo() {
-  const [color, setColor] = useState('#d4a373');
+  const [color, setColor] = useState('#2FA084');
   return (
     <div className="flex flex-col items-start gap-3">
       <ColorPicker value={color} onValueChange={setColor} />
@@ -1205,6 +1305,134 @@ export function BannerDemo() {
       <Banner variant="success">
         Your changes have been saved successfully.
       </Banner>
+    </div>
+  );
+}
+
+
+export function ThemeConfiguratorDemo() {
+  const [accent, setAccent] = useState('#2FA084');
+  const [danger, setDanger] = useState('#ef4444');
+  const [success, setSuccess] = useState('#22c55e');
+  const [radius, setRadius] = useState('8');
+
+  const customTheme = createTheme({
+    colors: {
+      accent,
+      danger,
+      success,
+    },
+    radius: {
+      base: `${radius}px`,
+      lg: `${Number(radius) + 4}px`,
+    },
+  });
+
+  return (
+    <div className="space-y-6 w-full">
+      {/* Controls */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="space-y-1.5">
+          <Label className="text-xs">Accent</Label>
+          <div className="flex items-center gap-2">
+            <input
+              type="color"
+              value={accent}
+              onChange={(e) => setAccent(e.target.value)}
+              className="h-8 w-8 rounded cursor-pointer border-0 p-0"
+            />
+            <code className="text-xs text-veil-text-muted font-mono">{accent}</code>
+          </div>
+        </div>
+        <div className="space-y-1.5">
+          <Label className="text-xs">Danger</Label>
+          <div className="flex items-center gap-2">
+            <input
+              type="color"
+              value={danger}
+              onChange={(e) => setDanger(e.target.value)}
+              className="h-8 w-8 rounded cursor-pointer border-0 p-0"
+            />
+            <code className="text-xs text-veil-text-muted font-mono">{danger}</code>
+          </div>
+        </div>
+        <div className="space-y-1.5">
+          <Label className="text-xs">Success</Label>
+          <div className="flex items-center gap-2">
+            <input
+              type="color"
+              value={success}
+              onChange={(e) => setSuccess(e.target.value)}
+              className="h-8 w-8 rounded cursor-pointer border-0 p-0"
+            />
+            <code className="text-xs text-veil-text-muted font-mono">{success}</code>
+          </div>
+        </div>
+        <div className="space-y-1.5">
+          <Label className="text-xs">Radius ({radius}px)</Label>
+          <input
+            type="range"
+            min="0"
+            max="24"
+            value={radius}
+            onChange={(e) => setRadius(e.target.value)}
+            className="w-full accent-veil-accent"
+          />
+        </div>
+      </div>
+
+      {/* Themed Preview */}
+      <ThemeProvider theme={customTheme}>
+        <div className="space-y-4 rounded-veil-lg border border-veil-border bg-veil-surface/30 p-6">
+          <div className="flex flex-wrap gap-3">
+            <Button>Default</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="destructive">Destructive</Button>
+            <Button variant="ghost">Ghost</Button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Badge>Default</Badge>
+            <Badge variant="success">Success</Badge>
+            <Badge variant="destructive">Destructive</Badge>
+            <Badge variant="warning">Warning</Badge>
+          </div>
+          <div className="flex items-center gap-4">
+            <Avatar size="md" name="Themed" status="online" />
+            <Progress value={65} className="max-w-[200px] flex-1" />
+          </div>
+          <div className="max-w-sm">
+            <Input placeholder="Themed input..." />
+          </div>
+        </div>
+      </ThemeProvider>
+    </div>
+  );
+}
+
+export function FloatingButtonDemo() {
+  return (
+    <div className="flex min-h-[240px] flex-col items-center justify-end gap-6">
+      <div className="flex items-center gap-3">
+        <FloatingButton position="static" size="sm" aria-label="Add" />
+        <FloatingButton position="static" variant="surface" badge={3} aria-label="Messages" />
+        <FloatingButton position="static" label="New post" />
+      </div>
+      <FloatingButton
+        position="static"
+        aria-label="Create"
+        actions={[
+          { id: 'doc', label: 'Document', icon: <svg viewBox="0 0 15 15" fill="none"><path d="M4 2h5l2.5 2.5V13H4V2Z" stroke="currentColor" strokeWidth="1.3" /></svg> },
+          { id: 'img', label: 'Image', icon: <svg viewBox="0 0 15 15" fill="none"><path d="M2 3.5h11v8H2v-8Z" stroke="currentColor" strokeWidth="1.3" /></svg> },
+        ]}
+      />
+    </div>
+  );
+}
+
+export function VideoPlayerDemo() {
+  return (
+    <div className="w-full max-w-xl">
+      <VideoPlayer src="./sample.mp4" poster="./sample-poster.jpg" />
     </div>
   );
 }
