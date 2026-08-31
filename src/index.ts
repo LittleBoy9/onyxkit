@@ -31,12 +31,20 @@ export {
 export {
   Card,
   CardHeader,
+  CardTitle,
+  CardDescription,
+  CardMedia,
   CardContent,
   CardFooter,
   type CardProps,
   type CardHeaderProps,
+  type CardTitleProps,
+  type CardDescriptionProps,
+  type CardMediaProps,
   type CardContentProps,
   type CardFooterProps,
+  type CardVariant,
+  type CardSize,
 } from './components/Card/Card';
 export { cardVariants } from './components/Card/Card.styles';
 

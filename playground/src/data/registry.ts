@@ -1146,77 +1146,66 @@ const [open, setOpen] = useState(false);
   {
     id: 'card',
     name: 'Card',
-    description: 'Content container with header, content, and footer slots. Use for dashboards, settings panels, and grouped content.',
+    description: 'Composable content container — header with leading media and a trailing action, title, description, media, content and footer, all sharing one size scale.',
     category: 'data-display',
-    import: "import { Card, CardHeader, CardContent, CardFooter } from 'veil-ui';",
+    import: "import { Card, CardHeader, CardTitle, CardDescription, CardMedia, CardContent, CardFooter } from 'veil-ui';",
     props: [
-      { name: 'className', type: 'string', description: 'Additional classes' },
-      { name: 'variant', type: "CardVariant", description: 'Visual style variant.' },
+      { name: 'variant', type: "'default' | 'elevated' | 'ghost' | 'outline' | 'accent'", default: "'default'", description: 'Visual treatment. `accent` tints the card that should pull focus.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Padding and type scale, inherited by the header, content and footer' },
+      { name: 'interactive', type: 'boolean', default: 'false', description: 'Hover, press and focus affordances, and makes the card keyboard-operable with Enter and Space' },
+      { name: 'action', type: 'React.ReactNode', description: 'Trailing area in the header for a menu, badge or button (CardHeader)' },
+      { name: 'media', type: 'React.ReactNode', description: 'Leading icon or avatar in the header (CardHeader)' },
+      { name: 'divider', type: 'boolean', default: 'false', description: 'Hairline under the header or above the footer (CardHeader / CardFooter)' },
+      { name: 'as', type: "'h2' | 'h3' | 'h4' | 'h5' | 'h6'", default: "'h3'", description: 'Heading level, so the card fits the page outline (CardTitle)' },
+      { name: 'ratio', type: 'string', default: "'16/9'", description: 'Aspect ratio of the media frame (CardMedia)' },
+      { name: 'position', type: "'top' | 'bottom' | 'none'", default: "'top'", description: 'Which card edge the media is flush against, so the right corners round (CardMedia)' },
       { name: 'classNames', type: "SlotClassNames<CardSlot>", description: 'Per-slot class overrides. Slots: `base`.' },
     ],
-    subComponents: ['CardHeader', 'CardContent', 'CardFooter'],
+    subComponents: ['CardHeader', 'CardTitle', 'CardDescription', 'CardMedia', 'CardContent', 'CardFooter'],
     examples: [
       {
-        id: 'basic',
-        title: 'Basic',
-        description: 'A simple card with content only.',
-        code: `import { Card, CardContent } from 'veil-ui';
-
-<Card className="max-w-sm">
-  <CardContent>
-    <p className="text-sm text-veil-text-muted">
-      Cards provide a flexible container for related content.
-    </p>
-  </CardContent>
-</Card>`,
+        id: 'anatomy',
+        title: "Anatomy",
+        description: "CardTitle and CardDescription take their size from the card, so you stop hand-rolling heading classes.",
+        code: "<Card className=\"max-w-sm\">\n  <CardHeader>\n    <CardTitle>Deployment</CardTitle>\n    <CardDescription>Last shipped 3 minutes ago</CardDescription>\n  </CardHeader>\n  <CardContent>Every push to main builds and deploys automatically.</CardContent>\n  <CardFooter divider>\n    <Button size=\"sm\">View logs</Button>\n    <Button size=\"sm\" variant=\"ghost\">Settings</Button>\n  </CardFooter>\n</Card>",
       },
       {
-        id: 'with-header-footer',
-        title: 'With Header & Footer',
-        description: 'The complete card layout with title, content, and action buttons.',
-        code: `import { Card, CardHeader, CardContent, CardFooter, Button } from 'veil-ui';
-
-<Card className="max-w-sm">
-  <CardHeader>
-    <h3 className="font-semibold text-veil-text-primary">Team Plan</h3>
-    <p className="text-sm text-veil-text-muted">$29/month per user</p>
-  </CardHeader>
-  <CardContent>
-    <ul className="space-y-2 text-sm text-veil-text-secondary">
-      <li> Unlimited projects </li>
-      <li> Priority support </li>
-      <li> Advanced analytics </li>
-    </ul>
-  </CardContent>
-  <CardFooter className="gap-2">
-    <Button size="sm">Upgrade</Button>
-    <Button size="sm" variant="outline">Learn more</Button>
-  </CardFooter>
-</Card>`,
+        id: 'variants',
+        title: "Variants",
+        description: "Five treatments, from flat to accent-tinted.",
+        code: "{(['default', 'elevated', 'outline', 'ghost', 'accent'] as const).map((v) => (\n  <Card key={v} variant={v}>\n    <CardHeader>\n      <CardTitle>{v}</CardTitle>\n      <CardDescription>variant=\"{v}\"</CardDescription>\n    </CardHeader>\n  </Card>\n))}",
+      },
+      {
+        id: 'stats',
+        title: "Metric Cards",
+        description: "The everyday dashboard card \u2014 a label, a number, and the delta in the header action.",
+        code: "<Card size=\"sm\">\n  <CardHeader action={<Badge variant=\"success\">+12%</Badge>}>\n    <CardDescription>Revenue</CardDescription>\n    <CardTitle className=\"text-2xl tabular-nums\">\u00a348.2k</CardTitle>\n  </CardHeader>\n</Card>",
+      },
+      {
+        id: 'media',
+        title: "With Media",
+        description: "CardMedia sits flush to the edge and rounds the corners on its own side.",
+        code: "<Card className=\"max-w-sm\">\n  <CardMedia ratio=\"16/9\">\n    <img src=\"/photo.jpg\" alt=\"\" />\n  </CardMedia>\n  <CardHeader>\n    <CardTitle>Northern lights</CardTitle>\n    <CardDescription>Troms\u00f8, Norway \u00b7 March 2024</CardDescription>\n  </CardHeader>\n  <CardFooter>\n    <Badge variant=\"secondary\">Travel</Badge>\n    <Badge variant=\"secondary\">Photography</Badge>\n  </CardFooter>\n</Card>",
       },
       {
         id: 'interactive',
-        title: 'Interactive',
-        description: 'Cards can contain interactive elements like inputs and switches.',
-        code: `import { Card, CardHeader, CardContent, Input, Switch, Label } from 'veil-ui';
-
-<Card className="max-w-sm">
-  <CardHeader>
-    <h3 className="font-semibold text-veil-text-primary">Settings</h3>
-  </CardHeader>
-  <CardContent className="space-y-4">
-    <div className="space-y-1.5">
-      <Label>Display name</Label>
-      <Input placeholder="Your name" />
-    </div>
-    <div className="flex items-center justify-between">
-      <Label className="mb-0">Email notifications</Label>
-      <Switch defaultChecked />
-    </div>
-  </CardContent>
-</Card>`,
+        title: "Interactive",
+        description: "Set interactive for a clickable card: it lifts on hover, presses on click, takes focus, and responds to Enter and Space.",
+        code: "<Card\n  interactive\n  variant={picked === p.name ? 'accent' : 'default'}\n  onClick={() => setPicked(p.name)}\n>\n  <CardHeader media={<Avatar name={p.name} size=\"sm\" />}>\n    <CardTitle>{p.name}</CardTitle>\n    <CardDescription>{p.role}</CardDescription>\n  </CardHeader>\n</Card>",
       },
-    ],
+      {
+        id: 'header-action',
+        title: "Header Action",
+        description: "CardHeader takes leading media and a trailing action, so the title sits between them.",
+        code: "<Card className=\"max-w-sm\">\n  <CardHeader\n    media={<Avatar name=\"Grace Hopper\" size=\"sm\" />}\n    action={<Button size=\"sm\" variant=\"ghost\">Follow</Button>}\n    divider\n  >\n    <CardTitle>Grace Hopper</CardTitle>\n    <CardDescription>Compilers, COBOL, nanoseconds</CardDescription>\n  </CardHeader>\n  <CardContent>Joined March 2024</CardContent>\n</Card>",
+      },
+      {
+        id: 'sizes',
+        title: "Sizes",
+        description: "One prop moves the padding and the type together.",
+        code: "{(['sm', 'md', 'lg'] as const).map((size) => (\n  <Card key={size} size={size}>\n    <CardHeader>\n      <CardTitle>size=\"{size}\"</CardTitle>\n      <CardDescription>Padding and type scale together.</CardDescription>\n    </CardHeader>\n  </Card>\n))}",
+      },
+    ]
   },
   {
     id: 'data-table',

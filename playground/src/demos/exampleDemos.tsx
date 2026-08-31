@@ -28,6 +28,9 @@ import {
   TabsList, TabsTrigger, TagsInput, Text, Textarea, ThemeProvider, Timeline, Toggle,
   ToggleGroup, ToggleGroupItem, Tooltip, Tour, TreeView, createTheme, useSonner,
   useToast,
+  CardTitle,
+  CardDescription,
+  CardMedia,
   FloatingButton,
   VideoPlayer,
 } from 'veil-ui';
@@ -2867,6 +2870,152 @@ export function VideoPlayerNativeDemo() {
   );
 }
 
+/* ── Card ── */
+
+const CARD_PHOTO =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#7B6BF7"/><stop offset="55%" stop-color="#A78BFA"/>
+        <stop offset="100%" stop-color="#2FA084"/></linearGradient></defs>
+      <rect width="320" height="180" fill="url(#g)"/>
+      <circle cx="250" cy="42" r="26" fill="#fff" opacity="0.35"/>
+      <path d="M0 140 L80 96 L150 132 L230 82 L320 124 L320 180 L0 180 Z" fill="#0E0F12" opacity="0.45"/>
+    </svg>`
+  );
+
+export function CardAnatomyDemo() {
+  return (
+      <Card className="max-w-sm">
+        <CardHeader>
+          <CardTitle>Deployment</CardTitle>
+          <CardDescription>Last shipped 3 minutes ago</CardDescription>
+        </CardHeader>
+        <CardContent>Every push to main builds and deploys automatically.</CardContent>
+        <CardFooter divider>
+          <Button size="sm">View logs</Button>
+          <Button size="sm" variant="ghost">Settings</Button>
+        </CardFooter>
+      </Card>
+  );
+}
+
+export function CardVariantsDemo() {
+  const variants = ['default', 'elevated', 'outline', 'ghost', 'accent'] as const;
+  return (
+      <div className="grid w-full gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {variants.map((v) => (
+          <Card key={v} variant={v}>
+            <CardHeader>
+              <CardTitle>{v}</CardTitle>
+              <CardDescription>variant=&quot;{v}&quot;</CardDescription>
+            </CardHeader>
+          </Card>
+        ))}
+      </div>
+  );
+}
+
+export function CardStatsDemo() {
+  const stats = [
+    { label: 'Revenue', value: '£48.2k', delta: '+12%', tone: 'success' as const },
+    { label: 'Active users', value: '2,318', delta: '+4.1%', tone: 'success' as const },
+    { label: 'Churn', value: '1.9%', delta: '-0.4%', tone: 'destructive' as const },
+  ];
+  return (
+      <div className="grid w-full gap-3 sm:grid-cols-3">
+        {stats.map((s) => (
+          <Card key={s.label} size="sm">
+            <CardHeader action={<Badge variant={s.tone}>{s.delta}</Badge>}>
+              <CardDescription>{s.label}</CardDescription>
+              <CardTitle className="text-2xl tabular-nums">{s.value}</CardTitle>
+            </CardHeader>
+          </Card>
+        ))}
+      </div>
+  );
+}
+
+export function CardMediaDemo() {
+  return (
+      <Card className="max-w-sm">
+        <CardMedia ratio="16/9">
+          <img src={CARD_PHOTO} alt="" />
+        </CardMedia>
+        <CardHeader>
+          <CardTitle>Northern lights</CardTitle>
+          <CardDescription>Tromsø, Norway · March 2024</CardDescription>
+        </CardHeader>
+        <CardFooter>
+          <Badge variant="secondary">Travel</Badge>
+          <Badge variant="secondary">Photography</Badge>
+        </CardFooter>
+      </Card>
+  );
+}
+
+export function CardInteractiveGridDemo() {
+  const [picked, setPicked] = useState('Ada Lovelace');
+  const people = [
+    { name: 'Ada Lovelace', role: 'Engineering' },
+    { name: 'Grace Hopper', role: 'Compilers' },
+    { name: 'Alan Turing', role: 'Research' },
+  ];
+  return (
+      <div className="w-full space-y-3">
+        <div className="grid gap-3 sm:grid-cols-3">
+          {people.map((p) => (
+            <Card
+              key={p.name}
+              interactive
+              variant={picked === p.name ? 'accent' : 'default'}
+              onClick={() => setPicked(p.name)}
+            >
+              <CardHeader media={<Avatar name={p.name} size="sm" />}>
+                <CardTitle>{p.name}</CardTitle>
+                <CardDescription>{p.role}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
+        <p className="text-[13px] text-veil-text-muted">Selected: {picked}</p>
+      </div>
+  );
+}
+
+export function CardHeaderActionDemo() {
+  return (
+      <Card className="max-w-sm">
+        <CardHeader
+          media={<Avatar name="Grace Hopper" size="sm" />}
+          action={<Button size="sm" variant="ghost">Follow</Button>}
+          divider
+        >
+          <CardTitle>Grace Hopper</CardTitle>
+          <CardDescription>Compilers, COBOL, nanoseconds</CardDescription>
+        </CardHeader>
+        <CardContent>Joined March 2024 · ８ repositories</CardContent>
+      </Card>
+  );
+}
+
+export function CardSizesDemo() {
+  const sizes = ['sm', 'md', 'lg'] as const;
+  return (
+      <div className="w-full space-y-3">
+        {sizes.map((size) => (
+          <Card key={size} size={size}>
+            <CardHeader>
+              <CardTitle>size=&quot;{size}&quot;</CardTitle>
+              <CardDescription>Padding and type scale together.</CardDescription>
+            </CardHeader>
+          </Card>
+        ))}
+      </div>
+  );
+}
+
 export const exampleDemoMap: Record<string, React.ReactNode> = {
   // Button
   'button/variants': <ButtonVariantsDemo />,
@@ -2917,9 +3066,13 @@ export const exampleDemoMap: Record<string, React.ReactNode> = {
   'progress/values': <ProgressValuesDemo />,
   'progress/indeterminate': <ProgressIndeterminateDemo />,
   // Card
-  'card/basic': <CardBasicDemo />,
-  'card/with-header-footer': <CardWithHeaderFooterDemo />,
-  'card/interactive': <CardInteractiveDemo />,
+  'card/anatomy': <CardAnatomyDemo />,
+  'card/variants': <CardVariantsDemo />,
+  'card/stats': <CardStatsDemo />,
+  'card/media': <CardMediaDemo />,
+  'card/interactive': <CardInteractiveGridDemo />,
+  'card/header-action': <CardHeaderActionDemo />,
+  'card/sizes': <CardSizesDemo />,
   // Dialog
   'dialog/confirmation': <DialogConfirmationDemo />,
   'dialog/with-form': <DialogWithFormDemo />,
