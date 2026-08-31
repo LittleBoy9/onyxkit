@@ -11,6 +11,7 @@ import {
 } from './DataTable.styles';
 import { useDataTable, toText, type DataTableColumn, type SortState } from './useDataTable';
 import { cn } from '../../utils/cn';
+import { ColumnMenu } from './ColumnMenu';
 import type { SlotClassNames } from '../../utils/slots';
 
 export type { DataTableColumn, SortState } from './useDataTable';
@@ -227,31 +228,15 @@ export function DataTable<T>({
           <div className="flex items-center gap-2">
             {toolbar}
             {columnVisibility && (
-              <details className="relative">
-                <summary className="cursor-pointer list-none rounded-veil border border-veil-border px-2.5 py-1.5 text-xs text-veil-text-secondary transition-colors hover:text-veil-text-primary">
-                  Columns
-                </summary>
-                <div className="absolute right-0 z-20 mt-1 min-w-[180px] rounded-veil border border-veil-border bg-veil-surface-elevated p-1 shadow-veil-overlay">
-                  {columns.map((c) => (
-                    <label
-                      key={c.key}
-                      className={cn(
-                        'flex cursor-pointer items-center gap-2 rounded-veil-xs px-2 py-1.5 text-xs text-veil-text-secondary hover:bg-veil-text-primary/[0.05]',
-                        c.alwaysVisible && 'cursor-not-allowed opacity-50'
-                      )}
-                    >
-                      <input
-                        type="checkbox"
-                        className={checkboxBase}
-                        checked={!t.hiddenKeys.includes(c.key)}
-                        disabled={c.alwaysVisible}
-                        onChange={() => t.toggleColumn(c.key)}
-                      />
-                      {typeof c.header === 'string' ? c.header : c.key}
-                    </label>
-                  ))}
-                </div>
-              </details>
+              <ColumnMenu
+                columns={columns.map((c) => ({
+                  key: c.key,
+                  label: typeof c.header === 'string' ? c.header : c.key,
+                  locked: c.alwaysVisible,
+                }))}
+                hiddenKeys={t.hiddenKeys}
+                onToggle={t.toggleColumn}
+              />
             )}
           </div>
         </div>
