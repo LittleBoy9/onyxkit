@@ -12,6 +12,7 @@ import {
 } from './Drawer.styles';
 import { cn } from '../../utils/cn';
 import type { SlotClassNames } from '../../utils/slots';
+import { useFocusTrap } from '../../utils/useFocusTrap';
 
 export type DrawerSlot = 'base' | 'overlay' | 'panel';
 
@@ -36,6 +37,8 @@ const closedTransforms: Record<string, string> = {
 
 export function Drawer({ open, onClose, children, side = 'right', classNames }: DrawerProps) {
   const [mounted, setMounted] = React.useState(open);
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  useFocusTrap({ open, containerRef: panelRef });
   const [visible, setVisible] = React.useState(false);
 
   React.useEffect(() => {
@@ -87,6 +90,7 @@ export function Drawer({ open, onClose, children, side = 'right', classNames }: 
         aria-hidden="true"
       />
       <div
+        ref={panelRef}
         data-slot="panel"
         role="dialog"
         aria-modal="true"

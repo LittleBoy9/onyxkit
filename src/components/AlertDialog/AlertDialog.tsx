@@ -11,6 +11,7 @@ import {
   footerBase,
 } from './AlertDialog.styles';
 import { cn } from '../../utils/cn';
+import { useFocusTrap } from '../../utils/useFocusTrap';
 
 export interface AlertDialogProps {
   open: boolean;
@@ -71,6 +72,9 @@ export interface AlertDialogContentProps extends React.HTMLAttributes<HTMLDivEle
 export const AlertDialogContent = React.forwardRef<HTMLDivElement, AlertDialogContentProps>(
   ({ children, className, classNames, ...props }, ref) => {
     const { open, onOpenChange } = useAlertDialog();
+    const panelRef = React.useRef<HTMLDivElement>(null);
+    React.useImperativeHandle(ref, () => panelRef.current as HTMLDivElement);
+    useFocusTrap({ open, containerRef: panelRef });
 
     React.useEffect(() => {
       function handleKeyDown(e: KeyboardEvent) {
@@ -99,7 +103,7 @@ export const AlertDialogContent = React.forwardRef<HTMLDivElement, AlertDialogCo
           aria-hidden="true"
         />
         <div
-          ref={ref}
+          ref={panelRef}
           role="alertdialog"
           aria-modal="true"
           data-slot="content"

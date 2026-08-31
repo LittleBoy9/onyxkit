@@ -14,6 +14,7 @@ import {
 } from './Sheet.styles';
 import { cn } from '../../utils/cn';
 import type { SlotClassNames } from '../../utils/slots';
+import { useFocusTrap } from '../../utils/useFocusTrap';
 
 export type SheetSlot = 'base' | 'overlay';
 
@@ -47,6 +48,8 @@ export interface SheetProps {
 
 export function Sheet({ open, onClose, children, classNames }: SheetProps) {
   const [mounted, setMounted] = React.useState(open);
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  useFocusTrap({ open, containerRef: panelRef });
   const [visible, setVisible] = React.useState(false);
 
   React.useEffect(() => {
@@ -86,7 +89,7 @@ export function Sheet({ open, onClose, children, classNames }: SheetProps) {
 
   return createPortal(
     <SheetContext.Provider value={{ open, visible, onClose }}>
-      <div data-slot="base" className={cn('fixed inset-0 z-50', classNames?.base)}>
+      <div ref={panelRef} data-slot="base" className={cn('fixed inset-0 z-50', classNames?.base)}>
         <div
           data-slot="overlay"
           className={cn(

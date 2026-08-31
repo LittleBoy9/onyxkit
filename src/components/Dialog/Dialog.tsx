@@ -11,6 +11,7 @@ import {
 } from './Dialog.styles';
 import { cn } from '../../utils/cn';
 import type { SlotClassNames } from '../../utils/slots';
+import { useFocusTrap } from '../../utils/useFocusTrap';
 
 export type DialogSlot = 'base' | 'overlay' | 'content';
 
@@ -26,6 +27,7 @@ export function Dialog({ open, onClose, children, classNames }: DialogProps) {
   const [mounted, setMounted] = React.useState(open);
   const [visible, setVisible] = React.useState(false);
   const contentRef = React.useRef<HTMLDivElement>(null);
+    useFocusTrap({ open, containerRef: contentRef });
 
   React.useEffect(() => {
     if (open) {
