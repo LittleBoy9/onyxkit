@@ -25,6 +25,8 @@ import { ThemeStudio } from './ThemeStudio';
 import { useReveal } from '../hooks/useReveal';
 import { useCountUp } from '../hooks/useCountUp';
 
+const componentCount = registry.filter((c) => !c.virtual).length;
+
 interface LandingPageProps {
   onExplore: () => void;
   onNavigate: (id: string) => void;
@@ -241,7 +243,7 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
             <span className="flex h-4 w-4 items-center justify-center rounded bg-onyx-accent text-[9px] font-bold text-onyx-accent-ink">
               O
             </span>
-            <span className="text-[12px] text-onyx-text-secondary">v0.1.0 — 72 components</span>
+            <span className="text-[12px] text-onyx-text-secondary">v{__ONYX_VERSION__} — {componentCount} components</span>
             <span className="h-3 w-px bg-onyx-border-strong" />
             <span className="text-[12px] text-onyx-accent">MIT</span>
           </div>
@@ -526,7 +528,7 @@ export function LandingPage({ onExplore, onNavigate }: LandingPageProps) {
               Creator
             </span>
             <span className="h-px flex-1 bg-gradient-to-r from-onyx-accent/50 to-transparent" />
-            <span className="font-mono text-[11px] tracking-wider text-onyx-text-muted">v0.1.0</span>
+            <span className="font-mono text-[11px] tracking-wider text-onyx-text-muted">v{__ONYX_VERSION__}</span>
           </div>
 
           <div className="grid items-center gap-12 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-16">

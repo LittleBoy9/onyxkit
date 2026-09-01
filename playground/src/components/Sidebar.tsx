@@ -124,7 +124,7 @@ export function Sidebar({ activeId, onSelect, onLogoClick }: SidebarProps) {
           <div className="border-t border-onyx-border-subtle px-5 py-3 flex items-center justify-between">
             {/* Derived, not written down — the hardcoded count had drifted. */}
             <p className="text-[11px] text-onyx-text-muted">{componentCount} components</p>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-onyx-surface text-onyx-text-muted border border-onyx-border-subtle">v0.1.0</span>
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-onyx-surface text-onyx-text-muted border border-onyx-border-subtle">v{__ONYX_VERSION__}</span>
           </div>
         </div>
       </aside>

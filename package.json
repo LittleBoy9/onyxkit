@@ -88,7 +88,7 @@
     "tailwind-merge": "^2.3.0"
   },
   "author": "Sounak Das (https://github.com/LittleBoy9)",
-  "homepage": "https://littleboy9.github.io/onyxkit/",
+  "homepage": "https://onyxkit.vercel.app",
   "bugs": {
     "url": "https://github.com/LittleBoy9/onyxkit/issues"
   }

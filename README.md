@@ -1,9 +1,15 @@
 # onyxkit
 
+[![npm](https://img.shields.io/npm/v/onyxkit.svg)](https://www.npmjs.com/package/onyxkit)
+[![license](https://img.shields.io/npm/l/onyxkit.svg)](./LICENSE)
+
 A lightweight React component library built on Tailwind CSS, with **no CSS-in-JS
 and no runtime style generation** — every style is a static Tailwind class string.
 
-**72 components** · dark-first with light mode · fully typed · tree-shakeable.
+### 🔗 [Live docs & demos — onyxkit.vercel.app](https://onyxkit.vercel.app)
+
+**72 components** · dark-first with light mode · fully typed · tree-shakeable ·
+works in React Server Components.
 
 ## Philosophy
 
@@ -46,6 +52,18 @@ Import the design tokens once, at your app entry:
 import 'onyxkit/styles';
 ```
 
+### Requirements
+
+| | |
+|---|---|
+| React | 18 |
+| Tailwind CSS | 3 |
+| Browsers | Any with [`color-mix()`](https://caniuse.com/mdn-css_types_color_color-mix) — Chrome/Edge 111+, Safari 16.2+, Firefox 113+ |
+
+Every colour token is read through `color-mix()`, which is what makes opacity
+modifiers like `bg-onyx-accent/10` work on any colour format. In a browser
+without it, colours will not resolve.
+
 ## Usage
 
 ```tsx
@@ -69,6 +87,13 @@ export default function App() {
 }
 ```
 
+### Server Components
+
+Every interactive component ships with a `"use client"` directive already
+applied, so you can import them straight into a Next.js App Router server
+component without wrapping them yourself. Purely presentational components carry
+no directive, so they stay on the server.
+
 ## Styling internal parts
 
 Most components accept a `classNames` map keyed by slot. Each slot also carries
@@ -91,8 +116,9 @@ a `data-slot` attribute, so you can target it from plain CSS too.
 [data-slot='startContent'] { opacity: 0.7; }
 ```
 
-Slot unions are exported for every component (`ButtonSlot`, `DialogSlot`, …), so
-the map is autocompleted and typo-checked.
+Multi-part components export their slot union (`ButtonSlot`, `DialogSlot`, …),
+so the map is autocompleted and typo-checked. Single-element components such as
+`Kbd` and `Typography` have no slots — `className` is already their whole API.
 
 ## Theming
 
@@ -133,8 +159,10 @@ ancestor. The neutrals flip; your accent carries across both modes.
 73 documented pages across seven categories — Foundation (13), Forms (19),
 Feedback (6), Navigation (6), Overlay (10), Data Display (15) and Advanced (4).
 
-Run the docs site locally to browse every component with live examples,
-copyable code and a full API reference:
+**[Browse every component with live examples, copyable code and a full API
+reference →](https://onyxkit.vercel.app)**
+
+To run the docs site locally:
 
 ```bash
 npm install
@@ -158,4 +186,4 @@ npm run build        # Rollup → dist/{esm,cjs,types,styles}
 
 ## License
 
-MIT
+MIT © [Sounak Das](https://github.com/LittleBoy9)
