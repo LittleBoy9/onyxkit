@@ -223,7 +223,7 @@ export const VideoPlayer = React.forwardRef<HTMLVideoElement, VideoPlayerProps>(
     const [menuOpen, setMenuOpen] = React.useState(false);
     const [pointerActive, setPointerActive] = React.useState(true);
     const [skipFlash, setSkipFlash] = React.useState<{ amount: number; at: number } | null>(null);
-    const hideTimer = React.useRef<number>();
+    const hideTimer = React.useRef<number | undefined>(undefined);
 
     React.useEffect(() => {
       if (state.error) onPlaybackError?.(state.error);

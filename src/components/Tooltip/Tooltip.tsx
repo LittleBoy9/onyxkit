@@ -40,7 +40,7 @@ export function Tooltip({
   const [mounted, setMounted] = useState(false);
   const triggerRef = useRef<HTMLElement | null>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
-  const delayTimer = useRef<ReturnType<typeof setTimeout>>();
+  const delayTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     if (open) {

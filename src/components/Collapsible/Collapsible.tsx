@@ -11,6 +11,7 @@ import {
 } from './Collapsible.styles';
 export type { CollapsibleVariant } from './Collapsible.styles';
 import { cn } from '../../utils/cn';
+import { inertProps } from '../../utils/inert';
 import { DisclosureIcon, type DisclosureIconKind } from '../../utils/DisclosureIcon';
 import type { SlotClassNames } from '../../utils/slots';
 
@@ -173,7 +174,7 @@ export const CollapsibleContent = React.forwardRef<HTMLDivElement, CollapsibleCo
         data-state={ctx.open ? 'open' : 'closed'}
         // Mounted so the height can transition; `inert` keeps a collapsed
         // panel out of the tab order and the accessibility tree.
-        {...(!ctx.open ? { inert: '' } : {})}
+        {...inertProps(!ctx.open)}
         className={collapsibleContentStyles(ctx.open, cn(classNames?.base, className))}
         {...props}
       >

@@ -12,6 +12,7 @@ import {
 } from './Accordion.styles';
 export type { AccordionVariant } from './Accordion.styles';
 import { cn } from '../../utils/cn';
+import { inertProps } from '../../utils/inert';
 import { DisclosureIcon, type DisclosureIconKind } from '../../utils/DisclosureIcon';
 export type { DisclosureIconKind } from '../../utils/DisclosureIcon';
 import type { SlotClassNames } from '../../utils/slots';
@@ -283,7 +284,7 @@ export const AccordionContent = React.forwardRef<HTMLDivElement, AccordionConten
         data-state={isOpen ? 'open' : 'closed'}
         // Stays mounted so the height can transition; `inert` keeps a collapsed
         // panel out of the tab order and the accessibility tree.
-        {...(!isOpen ? { inert: '' } : {})}
+        {...inertProps(!isOpen)}
         className={accordionContentStyles(isOpen, cn(classNames?.base, className))}
         {...props}
       >

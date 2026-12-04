@@ -23,6 +23,7 @@ export type {
   FloatingButtonPosition,
 } from './FloatingButton.styles';
 import { cn } from '../../utils/cn';
+import { inertProps } from '../../utils/inert';
 import type { SlotClassNames } from '../../utils/slots';
 
 export type FloatingButtonSlot =
@@ -235,7 +236,7 @@ export const FloatingButton = React.forwardRef<HTMLButtonElement, FloatingButton
             aria-orientation="vertical"
             // Kept mounted so the transition can run in both directions;
             // inert while closed so it never takes focus or clicks.
-            {...(!open ? { inert: '' } : {})}
+            {...inertProps(!open)}
             aria-hidden={!open}
             className={cn(dialListBase, opensDown ? dialListDown : dialListUp)}
           >

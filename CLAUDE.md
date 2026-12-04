@@ -10,7 +10,7 @@ Guidance for Claude Code working in this repository.
 
 ## What this project is
 
-**onyxkit** — a lightweight React 18 + TypeScript component library built on
+**onyxkit** — a lightweight React 18/19 + TypeScript component library built on
 Tailwind CSS, published to npm as `onyxkit` (currently `0.1.0`).
 > The project was originally called `veil-ui`. npm rejected that name and every
 > `veil*` variant: it strips punctuation before comparing, so `veil-ui` collides
@@ -320,6 +320,17 @@ Consequences worth knowing:
 > emitted **no CSS at all** — ~113 classes across 42 files were silently dead,
 > including the shared focus ring and the whole `destructive` Button variant.
 > Don't reintroduce the split.
+
+### React 18 and 19
+
+Both are supported (`^18 || ^19` peers). Dev dependencies stay on 18; the CI
+`react-19` job reinstalls 19 and reruns typecheck + tests. Known differences:
+
+- **`inert`**: React 18 only renders it for a string (`inert=""`), React 19
+  treats it as a boolean and drops `""`. Always spread `inertProps(cond)` from
+  `src/utils/inert.ts`; never write `inert` directly.
+- **`useRef()` needs an argument** under React 19's types:
+  `useRef<T | undefined>(undefined)`.
 
 ### The Tailwind preset is the single source of token aliases
 

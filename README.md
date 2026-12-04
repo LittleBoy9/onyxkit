@@ -68,7 +68,7 @@ import 'onyxkit/styles';
 
 | | |
 |---|---|
-| React | 18 |
+| React | 18 or 19 |
 | Tailwind CSS | 3 |
 | Browsers | Any with [`color-mix()`](https://caniuse.com/mdn-css_types_color_color-mix) — Chrome/Edge 111+, Safari 16.2+, Firefox 113+ |
 

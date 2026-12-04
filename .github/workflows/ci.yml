@@ -21,6 +21,21 @@ jobs:
       - run: npm run test
       - run: npm run build
 
+  react-19:
+    # The package supports React 18 and 19; the default devDependencies are 18,
+    # so run the type check and test suite again on 19.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+      - run: npm ci
+      - run: npm install --no-save react@19 react-dom@19 @types/react@19 @types/react-dom@19
+      - run: npm run typecheck
+      - run: npm run test
+
   playground:
     runs-on: ubuntu-latest
     steps:
