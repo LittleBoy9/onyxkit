@@ -60,6 +60,7 @@ src/
 
 playground/                     # Vite docs site — also the visual test harness
 scripts/preserve-directives.js  # Re-adds "use client" to build output
+tailwind-preset.cjs (+ .d.cts)  # Shipped Tailwind preset — source of every onyx-* theme alias
 rollup.config.js  tailwind.config.js  vitest.config.ts
 ```
 
@@ -320,12 +321,30 @@ Consequences worth knowing:
 > including the shared focus ring and the whole `destructive` Button variant.
 > Don't reintroduce the split.
 
-### Tailwind config is duplicated
+### The Tailwind preset is the single source of token aliases
 
-[tailwind.config.js](tailwind.config.js) (root) and
-[playground/tailwind.config.js](playground/tailwind.config.js) declare the same
-`onyx-*` color / radius / shadow / duration aliases. **Edit both** when adding a
-token, or the playground and library disagree.
+[tailwind-preset.cjs](tailwind-preset.cjs) maps every `--onyx-*` token to a
+Tailwind theme key (colors, radius, shadow, opacity, duration). It ships to npm
+as `onyxkit/tailwind-preset`, and the root
+[tailwind.config.js](tailwind.config.js) and
+[playground/tailwind.config.js](playground/tailwind.config.js) both load it via
+`presets`, so the library, the docs site and consumers all build against the
+same theme. **Add a token alias in the preset, nowhere else.**
+
+- It is plain CommonJS so it loads from both `import` and `require()` configs.
+  Its types are [tailwind-preset.d.cts](tailwind-preset.d.cts) — it must be
+  `.d.cts`, not `.d.ts`: the package is `"type": "module"`, so a `.d.ts` is read
+  as ESM and its `export =` breaks every consumer's typecheck.
+- Consumers need the preset **and** a `content` glob for
+  `node_modules/onyxkit/dist/**/*.js`. Before 0.2.2 the README only asked for the
+  glob, which generated zero `onyx-*` utilities: Tailwind found the class names
+  but had no theme value for them, so everything rendered unstyled.
+- [src/test/tailwind-preset.test.ts](src/test/tailwind-preset.test.ts) compiles
+  Tailwind with only the preset (as a consumer would) and checks that the token
+  utilities generate and that every token it references exists in
+  `variables.css`.
+- Root-only extras (`ink`, `iris`, `purple`) and the playground's marketing
+  keyframes stay in their own configs; components don't use them.
 
 ### Focus rings
 

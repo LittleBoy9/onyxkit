@@ -34,17 +34,29 @@ certainly already have. `clsx` and `tailwind-merge` come along automatically —
 they are imported at runtime and left external in the bundle, so they are real
 dependencies rather than something for you to install by hand.
 
-Point Tailwind at the library so it generates the classes the components use:
+Add the onyxkit preset to your Tailwind config, and point `content` at the
+library so Tailwind finds the classes the components use:
 
 ```js
 // tailwind.config.js
+import onyxkit from 'onyxkit/tailwind-preset';
+
+/** @type {import('tailwindcss').Config} */
 export default {
+  presets: [onyxkit],
   content: [
     './src/**/*.{ts,tsx}',
     './node_modules/onyxkit/dist/**/*.js',
   ],
 };
 ```
+
+You need both. The preset defines the `onyx-*` theme values (`bg-onyx-surface`,
+`rounded-onyx-lg`, `shadow-onyx-overlay`, …), and the `content` glob is what
+makes Tailwind scan onyxkit's files for them. With `content` alone, Tailwind
+finds the class names but has nothing to map them to, so the components render
+unstyled. In a CommonJS config, use
+`presets: [require('onyxkit/tailwind-preset')]`.
 
 Import the design tokens once, at your app entry:
 

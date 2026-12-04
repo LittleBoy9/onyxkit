@@ -14,6 +14,10 @@
     },
     "./styles": "./dist/styles/index.css",
     "./styles/variables": "./dist/styles/variables.css",
+    "./tailwind-preset": {
+      "types": "./tailwind-preset.d.cts",
+      "default": "./tailwind-preset.cjs"
+    },
     "./components/*": {
       "types": "./dist/types/components/*.d.ts",
       "import": "./dist/esm/components/*.js",
@@ -22,6 +26,8 @@
   },
   "files": [
     "dist",
+    "tailwind-preset.cjs",
+    "tailwind-preset.d.cts",
     "README.md",
     "LICENSE"
   ],
