@@ -1,6 +1,6 @@
 {
   "name": "onyxkit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "description": "A lightweight React UI component library built on Tailwind CSS with zero runtime overhead.",
   "main": "dist/cjs/index.js",
