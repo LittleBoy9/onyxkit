@@ -42,7 +42,10 @@ export interface OnyxColors {
 
   /** Primary accent — buttons, links, focus rings, e.g. `'#2FA084'` */
   accent?: string;
-  /** Secondary accent — selected states, highlights, e.g. `'#4A4466'` */
+  /**
+   * Secondary accent — selected states, highlights, e.g. `'#4A4466'`.
+   * Defaults to a lighter tint derived from `accent`.
+   */
   accentSecondary?: string;
   /** Text on accent background — any CSS colour. */
   accentInk?: string;

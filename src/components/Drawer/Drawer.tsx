@@ -38,7 +38,7 @@ const closedTransforms: Record<string, string> = {
 export function Drawer({ open, onClose, children, side = 'right', classNames }: DrawerProps) {
   const [mounted, setMounted] = React.useState(open);
   const panelRef = React.useRef<HTMLDivElement>(null);
-  useFocusTrap({ open, containerRef: panelRef });
+  useFocusTrap({ open: open && mounted, containerRef: panelRef });
   const [visible, setVisible] = React.useState(false);
 
   React.useEffect(() => {

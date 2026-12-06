@@ -98,3 +98,16 @@ describe('Sheet', () => {
     }
   });
 });
+
+describe('Sheet focus trap', () => {
+  it('moves focus into the panel when it opens after mounting', async () => {
+    const onClose = vi.fn();
+    const { rerender } = render(<Harness open={false} onClose={onClose} />);
+    screen.getByRole('button', { name: 'outside' }).focus();
+    rerender(<Harness open onClose={onClose} />);
+    await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+    const panel = screen.getByText('Filters').closest('[role="dialog"]') as HTMLElement;
+    expect(panel).not.toBeNull();
+    expect(panel.contains(document.activeElement)).toBe(true);
+  });
+});

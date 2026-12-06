@@ -32,8 +32,9 @@ Non-negotiable invariants — every change must preserve these:
 | **`sideEffects: false`** | No module-level side effects in `src/`. |
 
 **Design system: "Midnight Iris"** — dark-first editorial aesthetic. Ink-black
-ground, zinc surface ladder, iris-violet (`#7B6BF7`) primary with light-lavender
-(`#A78BFA`) secondary, hairline borders. Light mode ships via
+ground, zinc surface ladder, iris-violet (`#7B6BF7`) primary with a lighter
+secondary tint derived from it (`color-mix(in oklab, accent 76%, white)`; it
+was a fixed `#A78BFA` lavender up to 0.3.x), hairline borders. Light mode ships via
 `data-theme="light"` on any ancestor.
 
 ---
@@ -595,6 +596,17 @@ when directly in the way.
   its argument on every render, so the item counter inflated without bound, and
   `itemCount` was read from a ref during render. Selection is now driven by
   `data-selected` on the DOM, which the item styles already keyed off.
+- **`Dialog`'s focus trap never engaged when it opened after mounting** — the
+  normal case. The first render after `open` flips still returns `null`, so
+  `useFocusTrap({ open })` ran against an empty ref and never re-ran. It is now
+  gated on `open && mounted`. `Sheet` and `Drawer` use the same mount-then-
+  animate pattern and still have this bug.
+- **`Dialog` had no accessible name or description wiring**; `DialogTitle` /
+  `DialogDescription` now register their ids through context. **`Tabs`** had no
+  `aria-controls` / `aria-labelledby`, no roving tabindex and no arrow keys.
+- **`--onyx-accent-secondary` ignored an overridden accent.** It is derived now,
+  in both `variables.css` and `defaults.ts` (the provider emits it next to
+  `--onyx-accent`, so the `var()` resolves against the themed value).
 - **`Tabs` accepted an `orientation` prop and ignored it.** It now reaches
   `TabsList` through context and sets `data-orientation` on the root.
 - **`Carousel` autoplay** rebuilt its interval on every slide (uneven timing);

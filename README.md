@@ -163,8 +163,50 @@ const theme = createTheme({
 </ThemeProvider>;
 ```
 
+Hover/active states, the focus ring and `--onyx-accent-secondary` (a lighter
+tint used by selected/highlighted states) are derived from `--onyx-accent`, so
+one override recolours them all. Set `--onyx-accent-secondary` (or
+`colors.accentSecondary`) yourself to decouple it.
+
 **Light mode** ships built in — set `data-theme="light"` on `<html>` or any
 ancestor. The neutrals flip; your accent carries across both modes.
+
+## Dialog
+
+`Dialog` is controlled (`open` + `onClose`). It traps focus, closes on Escape or
+an overlay click, returns focus to the trigger, and is labelled by its
+`DialogTitle` and described by its `DialogDescription` automatically. With no
+title, pass `aria-label`.
+
+It portals to `document.body` by default. To render it inside a scoped subtree
+instead — an embedded demo, a shadow root, or inside a `ThemeProvider` so it
+picks up the provider's tokens — pass `container`:
+
+```tsx
+const [host, setHost] = React.useState<HTMLElement | null>(null);
+
+<div ref={setHost} className="themed-area">
+  <Dialog open={open} onClose={() => setOpen(false)} container={host}>
+    <DialogHeader>
+      <DialogTitle>Delete this project?</DialogTitle>
+      <DialogDescription>This can’t be undone.</DialogDescription>
+    </DialogHeader>
+  </Dialog>
+</div>;
+```
+
+A `container` of `null` or `undefined` falls back to `document.body`, and
+nothing is portalled during server rendering. The overlay and panel stay
+`position: fixed`, so they still cover the viewport; give the container a
+containing block (`transform: translateZ(0)` or `contain: layout`) to confine
+them to it.
+
+The panel keeps a 1rem gutter on small screens and scrolls internally when its
+content is taller than the screen. Because it is a scroll container, popups that
+render in place rather than in a portal (`Combobox`, `DropdownMenu`,
+`DatePicker`, `SearchInput`, `HoverCard`) are clipped at its edges; for a short
+dialog that needs them to overflow, opt out with
+`classNames={{ content: 'overflow-visible max-h-[none]' }}`.
 
 ## Components
 

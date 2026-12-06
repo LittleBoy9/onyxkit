@@ -21,13 +21,88 @@ export interface DialogProps {
   children: React.ReactNode;
   /** Per-slot class overrides. */
   classNames?: SlotClassNames<DialogSlot>;
+  /**
+   * Element the dialog is portalled into. Defaults to `document.body`; pass an
+   * element to render inside a scoped subtree (an embedded demo, a shadow root,
+   * a `ThemeProvider`). The overlay stays `position: fixed`, so it covers the
+   * viewport unless the container creates a containing block (e.g. `transform`
+   * or `contain: layout`).
+   */
+  container?: HTMLElement | null;
+  /** Accessible name when there is no `DialogTitle`. */
+  'aria-label'?: string;
+  /** Overrides the id wired up from `DialogTitle`. */
+  'aria-labelledby'?: string;
+  /** Overrides the id wired up from `DialogDescription`. */
+  'aria-describedby'?: string;
 }
 
-export function Dialog({ open, onClose, children, classNames }: DialogProps) {
+interface DialogContextValue {
+  titleId: string;
+  descriptionId: string;
+  setTitleId: (id: string | undefined) => void;
+  setDescriptionId: (id: string | undefined) => void;
+}
+
+const DialogContext = React.createContext<DialogContextValue | null>(null);
+
+const noopSubscribe = () => () => {};
+
+/**
+ * False during server rendering and hydration, true after. Portals cannot be
+ * server-rendered, and `document` does not exist there, so an initially open
+ * Dialog renders nothing on the server and portals in once hydrated.
+ */
+function useIsClient() {
+  return React.useSyncExternalStore(noopSubscribe, () => true, () => false);
+}
+
+// useLayoutEffect warns during server rendering on React 18; the title and
+// description register before paint on the client so the first frame a screen
+// reader sees is already labelled.
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
+
+/**
+ * Registers a DialogTitle / DialogDescription with its Dialog, so the dialog
+ * only points aria-labelledby / aria-describedby at ids that exist — including
+ * an `id` the consumer set on the part themselves.
+ */
+function usePart(kind: 'title' | 'description', id: string | undefined) {
+  const ctx = React.useContext(DialogContext);
+  const resolved = id ?? (ctx ? (kind === 'title' ? ctx.titleId : ctx.descriptionId) : undefined);
+  const register = kind === 'title' ? ctx?.setTitleId : ctx?.setDescriptionId;
+  useIsomorphicLayoutEffect(() => {
+    if (!register) return;
+    register(resolved);
+    return () => register(undefined);
+  }, [register, resolved]);
+  return resolved;
+}
+
+export function Dialog({
+  open,
+  onClose,
+  children,
+  classNames,
+  container,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
+}: DialogProps) {
   const [mounted, setMounted] = React.useState(open);
   const [visible, setVisible] = React.useState(false);
+  const [labelledBy, setTitleId] = React.useState<string | undefined>(undefined);
+  const [describedBy, setDescriptionId] = React.useState<string | undefined>(undefined);
   const contentRef = React.useRef<HTMLDivElement>(null);
-    useFocusTrap({ open, containerRef: contentRef });
+  const isClient = useIsClient();
+  const baseId = React.useId();
+  const titleId = `${baseId}-title`;
+  const descriptionId = `${baseId}-description`;
+
+  // Gated on `mounted`: on open the first render still returns null, so a trap
+  // keyed on `open` alone ran against an empty ref and never re-ran — focus
+  // stayed on the trigger and Tab walked out of the dialog.
+  useFocusTrap({ open: open && mounted, containerRef: contentRef });
 
   React.useEffect(() => {
     if (open) {
@@ -62,7 +137,13 @@ export function Dialog({ open, onClose, children, classNames }: DialogProps) {
     };
   }, [open, onClose]);
 
-  if (!mounted) return null;
+  const context = React.useMemo(
+    () => ({ titleId, descriptionId, setTitleId, setDescriptionId }),
+    [titleId, descriptionId]
+  );
+
+  if (!mounted || !isClient) return null;
+  const target = container ?? document.body;
 
   return createPortal(
     <div
@@ -85,6 +166,9 @@ export function Dialog({ open, onClose, children, classNames }: DialogProps) {
         data-slot="content"
         role="dialog"
         aria-modal="true"
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy ?? labelledBy}
+        aria-describedby={ariaDescribedBy ?? describedBy}
         className={cn(
           contentBase,
           'transition-all duration-onyx-slow',
@@ -93,10 +177,10 @@ export function Dialog({ open, onClose, children, classNames }: DialogProps) {
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        {children}
+        <DialogContext.Provider value={context}>{children}</DialogContext.Provider>
       </div>
     </div>,
-    document.body
+    target
   );
 }
 
@@ -112,8 +196,9 @@ DialogHeader.displayName = 'DialogHeader';
 export interface DialogTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {}
 
 export const DialogTitle = React.forwardRef<HTMLHeadingElement, DialogTitleProps>(
-  ({ className, ...props }, ref) => {
-    return <h2 ref={ref} data-slot="title" className={cn(titleBase, className)} {...props} />;
+  ({ className, id, ...props }, ref) => {
+    const resolvedId = usePart('title', id);
+    return <h2 ref={ref} id={resolvedId} data-slot="title" className={cn(titleBase, className)} {...props} />;
   }
 );
 DialogTitle.displayName = 'DialogTitle';
@@ -121,8 +206,9 @@ DialogTitle.displayName = 'DialogTitle';
 export interface DialogDescriptionProps extends React.HTMLAttributes<HTMLParagraphElement> {}
 
 export const DialogDescription = React.forwardRef<HTMLParagraphElement, DialogDescriptionProps>(
-  ({ className, ...props }, ref) => {
-    return <p ref={ref} data-slot="description" className={cn(descriptionBase, className)} {...props} />;
+  ({ className, id, ...props }, ref) => {
+    const resolvedId = usePart('description', id);
+    return <p ref={ref} id={resolvedId} data-slot="description" className={cn(descriptionBase, className)} {...props} />;
   }
 );
 DialogDescription.displayName = 'DialogDescription';

@@ -27,7 +27,9 @@ export const defaultTheme: ResolvedOnyxTheme = {
     textPlaceholder: '#52565E',
 
     accent: '#7B6BF7',
-    accentSecondary: '#A78BFA',
+    // Derived from the accent (matches variables.css), so a theme that only
+    // sets `accent` gets a matching secondary instead of the stock lavender.
+    accentSecondary: 'color-mix(in oklab, var(--onyx-accent) 76%, white)',
     accentInk: '#FFFFFF',
 
     danger: '#F05540',

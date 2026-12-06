@@ -987,6 +987,10 @@ const [val, setVal] = useState('account');
       { name: 'onClose', type: '() => void', description: 'Close handler', required: true },
       { name: 'children', type: 'ReactNode', description: 'Dialog content', required: true },
       { name: 'classNames', type: "SlotClassNames<DialogSlot>", description: 'Per-slot class overrides. Slots: `base`, `overlay`, `content`.' },
+      { name: 'container', type: 'HTMLElement | null', default: 'document.body', description: 'Element the dialog is portalled into. Pass one to render inside a scoped subtree (an embedded demo, a shadow root, a ThemeProvider). The overlay stays position: fixed unless the container creates a containing block.' },
+      { name: 'aria-label', type: 'string', description: 'Accessible name when there is no DialogTitle.' },
+      { name: 'aria-labelledby', type: 'string', description: 'Overrides the id wired up from DialogTitle.' },
+      { name: 'aria-describedby', type: 'string', description: 'Overrides the id wired up from DialogDescription.' },
     ],
     subComponents: ['DialogHeader', 'DialogTitle', 'DialogDescription', 'DialogFooter'],
     examples: [

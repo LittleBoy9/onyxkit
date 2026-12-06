@@ -49,7 +49,7 @@ export interface SheetProps {
 export function Sheet({ open, onClose, children, classNames }: SheetProps) {
   const [mounted, setMounted] = React.useState(open);
   const panelRef = React.useRef<HTMLDivElement>(null);
-  useFocusTrap({ open, containerRef: panelRef });
+  useFocusTrap({ open: open && mounted, containerRef: panelRef });
   const [visible, setVisible] = React.useState(false);
 
   React.useEffect(() => {

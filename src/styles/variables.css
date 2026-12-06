@@ -11,7 +11,7 @@
  * `ring-onyx-accent/70`) work on every colour token regardless of its format.
  * Do NOT use bare "r, g, b" tuples here — they are not valid CSS colors.
  *
- * Derived tokens (radius scale, accent hover/active, focus ring) are computed
+ * Derived tokens (radius scale, accent secondary/hover/active, focus ring) are computed
  * from the canonical ones, so a single knob cascades everywhere.
  *
  * Light mode: set data-theme="light" on <html> or any ancestor.
@@ -38,8 +38,11 @@
   /* ── Accent ── */
   /* Primary accent — iris violet for actions, focus, primary buttons */
   --onyx-accent: #7B6BF7;
-  /* Secondary accent — light lavender for selected / highlighted states */
-  --onyx-accent-secondary: #A78BFA;
+  /* Secondary accent — a lighter tint of the accent for selected / highlighted
+     states. Derived, so overriding --onyx-accent recolours it too (it used to be
+     a fixed lavender that stayed violet under any accent). Set it explicitly to
+     decouple the two. */
+  --onyx-accent-secondary: color-mix(in oklab, var(--onyx-accent) 76%, white);
   /* Text on accent backgrounds (white reads cleanly on the violet) */
   --onyx-accent-ink: #FFFFFF;
   /* Interaction states — derived from --onyx-accent so any accent stays coherent */

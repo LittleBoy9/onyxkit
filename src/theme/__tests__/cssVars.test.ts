@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { themeToCssVars, themeToCssString } from '../cssVars';
 import { defaultTheme } from '../defaults';
 import { mergeTheme } from '../merge';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
 
 describe('themeToCssVars', () => {
   it('maps all theme values to CSS custom properties', () => {
@@ -84,5 +87,28 @@ describe('derived tokens follow an overridden base', () => {
   it('defaults to dark', () => {
     expect(mergeTheme().mode).toBe('dark');
     expect(mergeTheme({ mode: 'light' }).mode).toBe('light');
+  });
+
+  it('derives the secondary accent from the accent unless set explicitly', () => {
+    const derived = themeToCssVars(mergeTheme({ colors: { accent: '#FF0000' } }));
+    // Emitted next to --onyx-accent on the same element, so var() resolves to
+    // the themed accent rather than :root's.
+    expect(derived['--onyx-accent-secondary']).toContain('var(--onyx-accent)');
+    expect(derived['--onyx-accent-secondary']).not.toContain('A78BFA');
+
+    const explicit = themeToCssVars(mergeTheme({ colors: { accent: '#FF0000', accentSecondary: '#00FF00' } }));
+    expect(explicit['--onyx-accent-secondary']).toBe('#00FF00');
+  });
+});
+
+describe('variables.css', () => {
+  // A string, not new URL(): under jsdom the global URL is jsdom's, which
+  // fileURLToPath rejects.
+  const css = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../styles/variables.css'), 'utf8');
+  const declared = (token: string) => css.match(new RegExp(`${token}:\\s*([^;]+);`))?.[1].trim();
+
+  it('derives --onyx-accent-secondary from --onyx-accent, matching the JS default', () => {
+    expect(declared('--onyx-accent-secondary')).toContain('var(--onyx-accent)');
+    expect(declared('--onyx-accent-secondary')).toBe(defaultTheme.colors.accentSecondary);
   });
 });
